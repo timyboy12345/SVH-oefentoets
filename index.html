@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
   <title>SVH Sociale Hygiëne — Oefenquiz (320 unieke vragen)</title>
+
+  <!-- PWA Meta Tags & Inline Icons -->
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="Oefen voor het SVH Sociale Hygiëne examen met 320 unieke A/B/C vragen, proefexamen en offline voortgang." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SVH Quiz" />
+  <link id="pwaFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='78'%3ESH%3C/text%3E%3C/svg%3E" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='78'%3ESH%3C/text%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -78,6 +89,11 @@
         </span>
       </div>
 
+      <span id="offlineBadge" class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] sm:text-xs font-bold shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+        <span>Offline</span>
+      </span>
+
       <button id="quitToMenuBtn" type="button" class="hidden text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 transition shrink-0 cursor-pointer">
         Menu
       </button>
@@ -105,6 +121,14 @@
         <p class="text-brand-50 text-xs sm:text-sm leading-relaxed max-w-2xl">
           Volledige vragenbank op basis van de officiële SVH-oefenvragen, Kennistoetsen 1 &amp; 2 en de samenvattingen (2023 &amp; 2025). Geoptimaliseerd voor elk scherm, van compacte smartphone tot desktop.
         </p>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button id="installAppBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-brand-900 hover:bg-brand-50 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            <span>📲</span><span>Installeer als app</span>
+          </button>
+          <button id="openPwaInfoBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+            <span>ℹ</span><span>App installeren / Offline</span>
+          </button>
+        </div>
       </div>
 
       <!-- Compact localStorage Stats Panel -->
@@ -340,6 +364,50 @@
       </div>
     </section>
   </main>
+
+  <!-- PWA Install / Offline Info Modal -->
+  <div id="pwaInfoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">App installeren &amp; Offline gebruik</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Gebruik de SVH Quiz als echte app op je telefoon of laptop.</p>
+        </div>
+        <button id="closePwaInfoBtn" type="button" aria-label="Sluiten" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center shrink-0 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <div class="font-bold text-slate-900 mb-1">iPhone / iPad (Safari)</div>
+          <p>Tik onderin op het <strong>Deel-icoon</strong> (vierkantje met pijl omhoog) en kies <strong>‘Zet op beginscherm’</strong>.</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <div class="font-bold text-slate-900 mb-1">Android / Chrome / Edge</div>
+          <p>Tik op de knop <strong>‘Installeer als app’</strong> (indien zichtbaar) of open het browsermenu (⋮) en kies <strong>‘App installeren’</strong> of <strong>‘Toevoegen aan startscherm’</strong>.</p>
+        </div>
+        <div class="rounded-xl bg-brand-50/70 border border-brand-200 p-3">
+          <div class="font-bold text-brand-900 mb-1">Zelf hosten (Netlify Drop / GitHub Pages)</div>
+          <p class="text-brand-800 mb-2.5">Voor maximale cross-browser offline caching op je eigen domein kun je hieronder kant-en-klare <code>manifest.json</code> en <code>sw.js</code> bestanden downloaden en naast <code>index.html</code> plaatsen:</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="downloadManifestBtn" type="button" class="px-3 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white font-semibold text-[11px] sm:text-xs transition cursor-pointer">
+              Download manifest.json
+            </button>
+            <button id="downloadSwBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-[11px] sm:text-xs transition cursor-pointer">
+              Download sw.js
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-1 flex justify-end">
+        <button id="closePwaInfoFooterBtn" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          Sluiten
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Complete question bank: 320 unique questions (all 3 options: A, B, C)
@@ -1205,6 +1273,183 @@
     // Init
     populateChapters();
     renderGlobalStatsPanel();
+
+    // ==================== PWA Setup (Manifest, Service Worker, Install, Offline) ====================
+    (function initPWA() {
+      const icon192 = "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f766e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="800" font-size="78">SH</text></svg>`
+      );
+      const icon512 = "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0f766e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="800" font-size="210">SH</text></svg>`
+      );
+
+      const manifestObj = {
+        name: "SVH Sociale Hygiëne Quiz",
+        short_name: "SVH Quiz",
+        description: "Oefen voor het SVH Sociale Hygiëne examen met 320 unieke A/B/C vragen en offline voortgang.",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f8fafc",
+        theme_color: "#0f766e",
+        lang: "nl",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: icon512, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+
+      const swSource = `const CACHE_NAME = 'svh-quiz-v1';
+const ASSETS = ['./', './index.html'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).catch(() => {}))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
+        return response;
+      }).catch(() => cached);
+    })
+  );
+});`;
+
+      // Attach dynamic Web App Manifest via Blob URL
+      try {
+        const manifestBlob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+      } catch (e) {
+        // Ignore if Blob URLs are restricted
+      }
+
+      // Register Service Worker via Blob URL (graceful fallback in restricted environments)
+      if ('serviceWorker' in navigator) {
+        try {
+          const swBlob = new Blob([swSource], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {
+            // Blob Service Workers are blocked in some browsers/sandboxes; download sw.js for hosting
+          });
+        } catch (e) {
+          // Graceful fallback
+        }
+      }
+
+      // Handle install prompt (beforeinstallprompt & appinstalled)
+      let deferredPrompt = null;
+      const installAppBtn = document.getElementById('installAppBtn');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (!isStandalone && installAppBtn) {
+          installAppBtn.classList.remove('hidden');
+        }
+      });
+
+      if (installAppBtn) {
+        installAppBtn.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          try {
+            await deferredPrompt.userChoice;
+          } catch (err) {}
+          deferredPrompt = null;
+          installAppBtn.classList.add('hidden');
+        });
+      }
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (installAppBtn) installAppBtn.classList.add('hidden');
+      });
+
+      // Online / Offline indicator
+      const offlineBadge = document.getElementById('offlineBadge');
+      function updateOnlineStatus() {
+        if (!offlineBadge) return;
+        if (navigator.onLine) {
+          offlineBadge.classList.add('hidden');
+        } else {
+          offlineBadge.classList.remove('hidden');
+        }
+      }
+      window.addEventListener('online', updateOnlineStatus);
+      window.addEventListener('offline', updateOnlineStatus);
+      updateOnlineStatus();
+
+      // Modal open/close
+      const pwaInfoModal = document.getElementById('pwaInfoModal');
+      const openPwaInfoBtn = document.getElementById('openPwaInfoBtn');
+      const closePwaInfoBtn = document.getElementById('closePwaInfoBtn');
+      const closePwaInfoFooterBtn = document.getElementById('closePwaInfoFooterBtn');
+
+      function openModal() {
+        if (pwaInfoModal) pwaInfoModal.classList.remove('hidden');
+      }
+      function closeModal() {
+        if (pwaInfoModal) pwaInfoModal.classList.add('hidden');
+      }
+
+      if (openPwaInfoBtn) openPwaInfoBtn.addEventListener('click', openModal);
+      if (closePwaInfoBtn) closePwaInfoBtn.addEventListener('click', closeModal);
+      if (closePwaInfoFooterBtn) closePwaInfoFooterBtn.addEventListener('click', closeModal);
+      if (pwaInfoModal) {
+        pwaInfoModal.addEventListener('click', (e) => {
+          if (e.target === pwaInfoModal) closeModal();
+        });
+      }
+
+      // Download helpers for ready-to-host manifest.json and sw.js
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      const downloadManifestBtn = document.getElementById('downloadManifestBtn');
+      const downloadSwBtn = document.getElementById('downloadSwBtn');
+
+      if (downloadManifestBtn) {
+        downloadManifestBtn.addEventListener('click', () => {
+          triggerDownload('manifest.json', JSON.stringify(manifestObj, null, 2), 'application/manifest+json');
+        });
+      }
+      if (downloadSwBtn) {
+        downloadSwBtn.addEventListener('click', () => {
+          triggerDownload('sw.js', swSource, 'application/javascript');
+        });
+      }
+    })();
   </script>
 </body>
 </html>
