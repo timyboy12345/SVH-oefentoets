@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>SVH Sociale Hygiëne — Oefenquiz (320 unieke vragen)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      width: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Extreme small screen safety */
+    .break-words-safe {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 w-full">
+    <div class="max-w-4xl mx-auto px-2.5 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <button id="homeBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none min-w-0 cursor-pointer">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-brand-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 shadow-sm">
+          SH
+        </div>
+        <div class="min-w-0">
+          <span class="font-bold text-slate-900 text-xs sm:text-sm block leading-tight truncate">SVH Sociale Hygiëne</span>
+          <span class="text-[10px] sm:text-xs text-slate-500 font-medium block truncate">Officiële 3-keuze oefentoets</span>
+        </div>
+      </button>
+
+      <div id="liveStats" class="hidden flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs shrink-0">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
+          <span>✓</span><span id="statCorrect">0</span>
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200">
+          <span>✕</span><span id="statWrong">0</span>
+        </span>
+      </div>
+
+      <button id="quitToMenuBtn" type="button" class="hidden text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 transition shrink-0 cursor-pointer">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-2.5 sm:px-5 py-4 sm:py-7">
+
+    <!-- MENU VIEW -->
+    <section id="menuView" class="space-y-4 sm:space-y-6 fade-in">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-brand-900 via-brand-800 to-teal-700 rounded-2xl p-4 sm:p-8 text-white shadow-md">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="totalQuestionsBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] sm:text-xs font-bold tracking-wide">
+            320 unieke vragen
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-teal-400/20 border border-teal-300/30 text-[11px] sm:text-xs font-semibold">
+            A / B / C examenstijl
+          </span>
+        </div>
+        <h1 class="text-lg sm:text-3xl font-extrabold tracking-tight leading-snug mb-2 break-words-safe">
+          Interactieve SVH Sociale Hygiëne Oefentoets
+        </h1>
+        <p class="text-brand-50 text-xs sm:text-sm leading-relaxed max-w-2xl">
+          Volledige vragenbank op basis van de officiële SVH-oefenvragen, Kennistoetsen 1 &amp; 2 en de samenvattingen (2023 &amp; 2025). Geoptimaliseerd voor elk scherm, van compacte smartphone tot desktop.
+        </p>
+      </div>
+
+      <!-- Compact localStorage Stats Panel -->
+      <div id="globalStatsPanel" class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Jouw voortgang (opgeslagen in browser)</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500">Elke beantwoorde vraag wordt lokaal bijgehouden per vraag-ID.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="resetStatsBtn" type="button" class="text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+              Statistieken wissen
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Confirm Box (no native confirm/alert) -->
+        <div id="resetConfirmBox" class="hidden rounded-xl border border-rose-200 bg-rose-50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-rose-900">Weet je zeker dat je alle opgeslagen vraagstatistieken wilt wissen?</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="confirmResetYesBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+              Ja, wis alles
+            </button>
+            <button id="confirmResetNoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-semibold cursor-pointer">
+              Annuleren
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+          <div class="rounded-xl bg-brand-50/70 border border-brand-200 p-2.5">
+            <div class="text-[10px] sm:text-xs font-semibold text-brand-800">Uniek geoefend</div>
+            <div id="lsUniqueStat" class="text-sm sm:text-lg font-extrabold text-brand-900">0 / 320</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-600">Totaal beantwoord</div>
+            <div id="lsTotalStat" class="text-sm sm:text-lg font-extrabold text-slate-900">0</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
+            <div class="text-[10px] sm:text-xs font-semibold text-emerald-700">Goed / Fout</div>
+            <div id="lsGoodWrongStat" class="text-sm sm:text-lg font-extrabold text-emerald-800">0 / 0</div>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5">
+            <div class="text-[10px] sm:text-xs font-semibold text-amber-800">Slagingspercentage</div>
+            <div id="lsPctStat" class="text-sm sm:text-lg font-extrabold text-amber-900">0%</div>
+          </div>
+        </div>
+
+        <!-- Smart practice toggle for Infinite & Loose modes -->
+        <label for="smartFocusToggle" class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition">
+          <input id="smartFocusToggle" type="checkbox" class="mt-0.5 w-4 h-4 accent-brand-700 rounded cursor-pointer shrink-0" />
+          <div class="min-w-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-900 block">Slim oefenen: focus op nieuwe &amp; foute vragen</span>
+            <span class="text-[11px] text-slate-600 block">Geeft in de Oneindige modus en bij Losse vragen voorrang aan vragen die je nog niet hebt gezien of vaker fout had.</span>
+          </div>
+        </label>
+      </div>
+
+      <!-- 3 Quiz Mode Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <!-- Mode 1: Proefexamen 40 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 font-extrabold text-sm flex items-center justify-center mb-3">
+              40
+            </div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Proefexamen (40 vragen)</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              40 willekeurige unieke vragen. Norm: 28/40 goed (70%). Met compleet eindoverzicht en filter op foute antwoorden.
+            </p>
+          </div>
+          <button id="start40Btn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-brand-700 hover:bg-brand-800 active:bg-brand-900 text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
+            Start proefexamen
+          </button>
+        </div>
+
+        <!-- Mode 2: Oneindige Modus -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 font-extrabold text-base flex items-center justify-center mb-3">
+              ∞
+            </div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Oneindige modus</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Blijf eindeloos dooroefenen zonder herhaling tot alle 320 vragen aan bod zijn geweest. Directe feedback per vraag.
+            </p>
+          </div>
+          <button id="startInfiniteBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
+            Start oneindig
+          </button>
+        </div>
+
+        <!-- Mode 3: Losse Vragen -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 font-extrabold text-sm flex items-center justify-center mb-3">
+              1+
+            </div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Losse vragen / hoofdstuk</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Kies een specifiek hoofdstuk (H1 t/m H10) of oefen losse vragen in je eigen tempo met directe toelichting.
+            </p>
+          </div>
+          <button id="scrollToChaptersBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
+            Kies hoofdstuk
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Selector -->
+      <div id="chapterSection" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Oefenen per hoofdstuk</h3>
+            <p class="text-[11px] sm:text-xs text-slate-500">Tik op een hoofdstuk om direct te starten.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="looseCountSelect" class="text-[11px] sm:text-xs font-medium text-slate-600 shrink-0">Aantal:</label>
+            <select id="looseCountSelect" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="1">1 losse vraag</option>
+              <option value="5">5 vragen</option>
+              <option value="10" selected>10 vragen</option>
+              <option value="20">20 vragen</option>
+              <option value="all">Alle vragen</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden space-y-3 sm:space-y-4 fade-in">
+      <!-- Progress Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs font-semibold text-slate-600 mb-2">
+          <span id="progressLabel">Vraag 1</span>
+          <span id="chapterTag" class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-800 border border-brand-200 text-[10px] sm:text-[11px] font-bold"></span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-brand-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-6 shadow-sm space-y-4">
+        <!-- Per-question localStorage badge -->
+        <div id="questionStatsBadge" class="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[10px] sm:text-xs font-semibold text-slate-700 break-words-safe">
+          Nieuwe vraag!
+        </div>
+
+        <h2 id="questionText" class="text-sm sm:text-lg font-bold text-slate-900 leading-snug break-words-safe"></h2>
+
+        <!-- Options A, B, C -->
+        <div id="optionsContainer" class="space-y-2.5"></div>
+
+        <!-- Feedback Box -->
+        <div id="feedbackBox" class="hidden rounded-xl p-3.5 sm:p-4 border space-y-1.5 fade-in">
+          <div id="feedbackTitle" class="font-bold text-xs sm:text-sm"></div>
+          <p id="feedbackText" class="text-xs sm:text-sm leading-relaxed text-slate-700 break-words-safe"></p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button id="finishEarlyBtn" type="button" class="flex-1 sm:flex-none text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+              Stoppen &amp; uitslag
+            </button>
+            <button id="anotherLooseBtn" type="button" class="hidden flex-1 sm:flex-none text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+              Andere vraag
+            </button>
+          </div>
+          <button id="nextQuestionBtn" type="button" disabled class="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-200 disabled:text-slate-400 text-white font-semibold text-xs sm:text-sm transition cursor-pointer disabled:cursor-not-allowed">
+            Volgende vraag →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="summaryView" class="hidden space-y-4 fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-7 shadow-sm text-center space-y-3">
+        <span id="summaryBadge" class="inline-block px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-brand-50 text-brand-800 border border-brand-200">
+          Uitslag
+        </span>
+        <div id="passFailBanner" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold"></div>
+        <h2 id="summaryHeadline" class="text-lg sm:text-2xl font-extrabold text-slate-900 break-words-safe"></h2>
+        <p id="summarySubtext" class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto"></p>
+
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 max-w-md mx-auto pt-2">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 sm:p-3">
+            <div class="text-[10px] sm:text-xs font-semibold text-slate-500">Gemaakt</div>
+            <div id="sumTotal" class="text-lg sm:text-2xl font-extrabold text-slate-900">0</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 sm:p-3">
+            <div class="text-[10px] sm:text-xs font-semibold text-emerald-700">Goed</div>
+            <div id="sumCorrect" class="text-lg sm:text-2xl font-extrabold text-emerald-700">0</div>
+          </div>
+          <div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5 sm:p-3">
+            <div class="text-[10px] sm:text-xs font-semibold text-rose-700">Fout</div>
+            <div id="sumWrong" class="text-lg sm:text-2xl font-extrabold text-rose-700">0</div>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-col sm:flex-row justify-center gap-2">
+          <button id="retrySameModeBtn" type="button" class="py-2.5 px-5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Opnieuw proberen
+          </button>
+          <button id="backToMenuFromSummaryBtn" type="button" class="py-2.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            Terug naar menu
+          </button>
+        </div>
+      </div>
+
+      <!-- Review List with Filter -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Overzicht van antwoorden</h3>
+            <p id="reviewSubtitle" class="text-[11px] sm:text-xs text-slate-500"></p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto">
+            <button id="filterAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer">
+              Alle
+            </button>
+            <button id="filterWrongBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+              Alleen fout
+            </button>
+          </div>
+        </div>
+        <div id="reviewContainer" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Complete question bank: 320 unique questions (all 3 options: A, B, C)
+    const QUESTIONS = [
+      // ==================== HOOFDSTUK 1: SOCIALE HYGIËNE & WETGEVING (32 vragen) ====================
+      { chapter: "H1. Sociale hygiëne", question: "Wat voor type bedrijf is een bed & breakfast?", options: ["een drankverstrekkend bedrijf", "een logiesverstrekkend bedrijf", "een voedselverstrekkend bedrijf"], correct: 1, explanation: "Een bed & breakfast biedt overnachtingen aan en is daarmee een logiesverstrekkend bedrijf." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke 'P' komt NIET voor in de zes P's van de bedrijfsformule?", options: ["de P van presentatie", "de P van prestatie", "de P van promotie"], correct: 1, explanation: "De 6 P's zijn: plaats, product, prijs, personeel, presentatie en promotie. Prestatie hoort daar niet bij." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke instantie controleert of de leidinggevende, die op de vergunning vermeld staat, in het bedrijf aanwezig is?", options: ["De brandweer", "De gemeente", "De politie"], correct: 1, explanation: "De gemeente houdt toezicht op de naleving van de Alcoholwet en de vergunningseisen." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke doelgroep bestaat uit personen die niet veel geld hebben, liefhebbers zijn van moderne popmuziek en duidelijke regels nodig hebben?", options: ["Scholieren", "Toeristen", "Werkende jongeren"], correct: 0, explanation: "Scholieren hebben meestal minder te besteden, houden van muziek en hebben behoefte aan duidelijke grenzen." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat is een franchisebedrijf?", options: ["Een filiaalbedrijf met centraal georganiseerde diensten", "Een zelfstandige onderneming met centraal georganiseerde diensten", "Een zelfstandige onderneming zonder centraal georganiseerde diensten"], correct: 1, explanation: "Een franchisenemer is een zelfstandige ondernemer die tegen een vergoeding gebruikmaakt van een centrale formule." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke P maakt deel uit van de bedrijfsformule?", options: ["Populatie", "Presentatie", "Prestatie"], correct: 1, explanation: "Presentatie (de uitstraling van interieur en exterieur) is een van de 6 P's van de bedrijfsformule." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke leeftijd moet een medewerker minimaal hebben om als leidinggevende in een horecabedrijf te mogen werken?", options: ["21 jaar", "23 jaar", "25 jaar"], correct: 0, explanation: "Volgens de Alcoholwet moet een leidinggevende minimaal 21 jaar oud zijn." },
+      { chapter: "H1. Sociale hygiëne", question: "Waarin vinden we de eisen die betrekking hebben op de gezondheid en veiligheid van werknemers?", options: ["In de Algemene Maatregel van Bestuur", "In de Arbeidsomstandighedenwet", "In de Alcoholwet"], correct: 1, explanation: "De Arbowet regelt de veiligheid, gezondheid en het welzijn van werknemers." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke functionarissen van horecabedrijven die alcoholhoudende dranken serveren, moeten voldoen aan de eisen van Sociale Hygiëne?", options: ["Leidinggevenden", "Alle vaste medewerkers", "Alleen de pandeigenaar"], correct: 0, explanation: "Leidinggevenden moeten beschikken over een Verklaring kennis en inzicht Sociale Hygiëne." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat voor soort horecabedrijf is een camping?", options: ["Een drankverstrekkend bedrijf", "Een logiesverstrekkend bedrijf", "Een voedselverstrekkend bedrijf"], correct: 1, explanation: "Op een camping wordt overnacht, waardoor het een logiesverstrekkend bedrijf is." },
+      { chapter: "H1. Sociale hygiëne", question: "Patrick heeft een nieuw T-shirt met bedrijfslogo laten ontwerpen voor zijn medewerkers. Welke P van de bedrijfsformule wordt hiermee bedoeld?", options: ["De P van personeel", "De P van presentatie", "De P van promotie"], correct: 1, explanation: "Bedrijfskleding met logo draagt bij aan de uitstraling en hoort bij de P van presentatie." },
+      { chapter: "H1. Sociale hygiëne", question: "Achmed bekijkt een pand in een drukke winkelstraat die overdag vol is en 's avonds verlaten, bij nieuwbouw voor jonge gezinnen. Welk bedrijfstype past hier het beste?", options: ["Een drankverstrekkend bedrijf", "Een logiesverstrekkend bedrijf", "Een voedselverstrekkend bedrijf"], correct: 2, explanation: "Voor winkelend publiek en jonge gezinnen overdag is een lunchroom of voedselverstrekkend bedrijf het meest geschikt." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat is de kernbetekenis van sociale hygiëne?", options: ["Rekening houden met elkaar en respect voor lichamelijke en geestelijke gezondheid", "Uitsluitend zorgen voor een schone keuken en schone toiletten", "Het zo hoog mogelijk houden van de drankomzet"], correct: 0, explanation: "Sociale hygiëne betekent dat mensen rekening met elkaar houden en respect hebben voor elkaars gezondheid." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat is het verschil tussen een waarde en een norm?", options: ["Een waarde is wat iemand nastreeft; een norm is een concrete gedragsregel", "Een waarde is een strafbaar feit; een norm is een persoonlijk idee", "Een waarde geldt alleen op school; een norm geldt alleen op het werk"], correct: 0, explanation: "Een waarde is een ideaal (zoals veiligheid) en een norm is de bijbehorende concrete gedragsregel (zoals een helm dragen)." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat wordt bedoeld met ethiek?", options: ["De filosofie over wat goed of fout gedrag is", "Het aantal uren dat een horecazaak open mag zijn", "De verplichting om een brandblusser op te hangen"], correct: 0, explanation: "Ethiek gaat over waarden en normen en bepaalt wat moreel goed of fout gedrag is." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat is het gevolg van de wijziging van de Drank- en Horecawet naar de Alcoholwet per 1 juli 2021?", options: ["Wederverstrekking door een meerderjarige aan een minderjarige werd strafbaar", "De minimumleeftijd voor bier werd verlaagd naar 16 jaar", "Het diploma Sociale Hygiëne werd afgeschaft"], correct: 0, explanation: "Sinds 1 juli 2021 is wederverstrekking door volwassenen aan minderjarigen strafbaar gesteld in de Alcoholwet." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke taak heeft de Landelijke commissie sociale hygiëne (LEC)?", options: ["Toezien op de inschrijving in het Register Sociale Hygiëne", "Het uitdelen van boetes bij geluidsoverlast op het terras", "Het keuren van brandslanghaspels in discotheken"], correct: 0, explanation: "De LEC beheert en beoordeelt de inschrijvingen in het Register Sociale Hygiëne." },
+      { chapter: "H1. Sociale hygiëne", question: "Voor welke eigenaar van een horecabedrijf is inschrijving in het Register Sociale Hygiëne NIET verplicht?", options: ["Een eigenaar die niet op de werkvloer werkzaam is", "Een eigenaar die iedere vrijdagavond achter de bar staat", "Een gevolmachtigde bedrijfsleider in een café"], correct: 0, explanation: "Alleen personen die daadwerkelijk dagelijks leidinggeven op de werkvloer hoeven te staan ingeschreven." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat is de minimale leeftijd om te mogen werken in een ruimte waar alcoholhoudende drank wordt geschonken?", options: ["15 jaar", "16 jaar", "18 jaar"], correct: 1, explanation: "In een schenkruimte mag niemand jonger dan 16 jaar werken; in de keuken mag een 15-jarige wel werken." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke uitzondering geldt er sinds de Alcoholwet voor 14- en 15-jarige vmbo-leerlingen?", options: ["Zij mogen in het kader van een horecastage tijdelijk in een schenkruimte werken", "Zij mogen zelfstandig sterke drank verkopen in een slijterij", "Zij mogen zonder toezicht optreden als leidinggevende"], correct: 0, explanation: "Voor 14- en 15-jarige vmbo-leerlingen in het kader van een erkende horecastage geldt een wettelijke uitzondering." },
+      { chapter: "H1. Sociale hygiëne", question: "Wanneer mag een sportvereniging (paracommerciële rechtspersoon) alcohol schenken?", options: ["Als er een leidinggevende met SVH is of een geregistreerde vrijwilliger met IVA", "Alleen tijdens competitiewedstrijden in het weekend", "Uitsluitend wanneer er een beveiliger bij de kantine staat"], correct: 0, explanation: "Bij paracommerciële rechtspersonen moet óf een SVH-leidinggevende óf een geregistreerde vrijwilliger met IVA aanwezig zijn." },
+      { chapter: "H1. Sociale hygiëne", question: "Waarvoor staat de afkorting IVA?", options: ["Instructie Verantwoord Alcoholschenken", "Inspectie Vergunningen Alcoholwet", "Informatie Veiligheid Arbeidsomstandigheden"], correct: 0, explanation: "IVA staat voor Instructie Verantwoord Alcoholschenken, bedoeld voor vrijwilligers in kantines." },
+      { chapter: "H1. Sociale hygiëne", question: "Vanaf hoeveel gezamenlijke arbeidsuren per week van alle medewerkers is een schriftelijke RI&E verplicht?", options: ["20 uur per week", "32 uur per week", "40 uur per week"], correct: 2, explanation: "Bij ten minste 40 uur arbeid per week van alle medewerkers samen is een RI&E wettelijk verplicht." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke verplichting heeft een leidinggevende volgens artikel 8 van de Arbowet?", options: ["Voorlichting geven, instructies geven, toezicht houden en werkoverleg voeren", "De dagomzet delen met de gemeente en de politie", "Zelf alle brandblussers in het bedrijf jaarlijks vullen"], correct: 0, explanation: "Artikel 8 van de Arbowet verplicht tot voorlichting, instructies, toezicht en periodiek werkoverleg." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat is de juiste volgorde van de 3 stappen bij het opstellen van een RI&E?", options: ["Evaluatie risico's, plan van aanpak, vaststellen of RI&E voldoet aan de wet", "Plan van aanpak, boete betalen, evaluatie risico's", "Alleen de kleinste risico's opschrijven en daarna archiveren"], correct: 0, explanation: "Eerst evalueer je risico's (grootste bovenaan), dan maak je een plan en tot slot toets je of het voldoet." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat is het korte overleg met het team vlak vóór aanvang van een dienst?", options: ["Een briefing", "Een debriefing", "Een RI&E-toets"], correct: 0, explanation: "Een briefing is een kort vooroverleg over de planning en aandachtspunten van die dag." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke extra zevende 'P' hoort bij de winkelformule van een slijterij?", options: ["Fysieke distributie", "Persoonlijke verkoop", "Prijsbeleid"], correct: 0, explanation: "Bij slijterijen komt 'fysieke distributie' erbij: de manier waarop het product aan de klant wordt aangeboden." },
+      { chapter: "H1. Sociale hygiëne", question: "Uit welke drie onderdelen bestaat de gastvrijheidsformule?", options: ["Product, gedrag van medewerkers/gasten en omgeving/sfeer", "Prijs, promotie en parkeerplaatsen", "Huisregels, deuren en kassa"], correct: 0, explanation: "De gastvrijheidsformule omvat het product, het gedrag en de omgeving (interieur en exterieur)." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke doelgroep heeft vooral behoefte aan een speelhoek, kleurplaten en een kindermenu?", options: ["Zakenmensen", "Ouders met kinderen", "Senioren"], correct: 1, explanation: "Ouders met kinderen waarderen kindvriendelijke voorzieningen zoals een speelhoek en speciaal menu." },
+      { chapter: "H1. Sociale hygiëne", question: "Welke doelgroep wil graag in een rustige omgeving zakelijk overleggen en snel geholpen worden?", options: ["Studenten", "Zakenmensen", "Scholieren"], correct: 1, explanation: "Zakenmensen hebben vaak weinig tijd en kiezen voor rust en snelle bediening." },
+      { chapter: "H1. Sociale hygiëne", question: "Wat kenmerkt een wijnspeciaalzaak vergeleken met een gewone supermarkt?", options: ["Hogere deskundigheid (bijv. vinoloog) en vaak een hogere prijs", "Alleen verkoop van zwak alcoholische dranken", "Geen verplichting voor een leeftijdsgrens van 18 jaar"], correct: 0, explanation: "Speciaalzaken onderscheiden zich door vakkennis (zoals een vinoloog) en een specifieker, vaak duurder assortiment." },
+      { chapter: "H1. Sociale hygiëne", question: "Waarom stelt een horecaondernemer een sociaal-hygiënisch beleid op?", options: ["Om de veiligheid en gezondheid van gasten en medewerkers te waarborgen", "Om minder belasting over alcohol te betalen", "Om te voorkomen dat de gemeente op bezoek komt"], correct: 0, explanation: "Het sociaal-hygiënisch beleid beschrijft alle regels en maatregelen om veiligheid en gezondheid te beschermen." },
+
+      // ==================== HOOFDSTUK 2: GASTEN & COMMUNICATIE (32 vragen) ====================
+      { chapter: "H2. Gasten & communicatie", question: "Wat is een vorm van non-verbale communicatie?", options: ["De kok slaat op de bel en roept 'twee saté'", "Een gast roept de bartender en steekt twee vingers op", "Een medewerker knikt naar een gast dat hij hem heeft gezien"], correct: 2, explanation: "Alleen knikken zonder woorden is zuiver non-verbale communicatie (lichaamstaal)." },
+      { chapter: "H2. Gasten & communicatie", question: "Een vrouw aan tafel 20 wacht op haar eten, trommelt met haar vingers en kijkt steeds op haar horloge. Welke vorm van communicatie vindt hier plaats?", options: ["Non-verbale communicatie", "Verbale communicatie", "Digitale communicatie"], correct: 0, explanation: "Trommelen met vingers en op een horloge kijken zijn non-verbale signalen van ongeduld." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is een voorbeeld van een subjectieve klacht?", options: ["Een klacht over stukjes kurk in de wijn", "Een klacht over de smaak van de wijn", "Een klacht over vieze wijnglazen"], correct: 1, explanation: "Smaak is persoonlijk en dus subjectief; kurk of vieze glazen zijn objectief meetbare (gegronde) klachten." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is het verschil tussen inhoudsniveau en betrekkingsniveau in communicatie?", options: ["Inhoud is wát je zegt; betrekking is hóe je het zegt en wat het over de relatie zegt", "Inhoud is lichaamstaal; betrekking is altijd geschreven tekst", "Inhoud geldt alleen voor klachten; betrekking alleen voor bestellingen"], correct: 0, explanation: "Op inhoudsniveau gaat het om de feiten; op betrekkingsniveau om de relatie en toon." },
+      { chapter: "H2. Gasten & communicatie", question: "Welk niveau vinden mensen in een gesprek meestal belangrijker?", options: ["Het betrekkingsniveau", "Het letterlijke inhoudsniveau", "Het technische symboolniveau"], correct: 0, explanation: "Hoe iets wordt gezegd (betrekking/respect) weegt voor mensen vaak zwaarder dan de feitelijke woorden." },
+      { chapter: "H2. Gasten & communicatie", question: "Welke drie fasen horen bij gastgerichtheid?", options: ["Ontvangst, verblijf en afscheid", "Bestelling, klacht en betaling", "Controle, waarschuwing en sanctie"], correct: 0, explanation: "Gastgerichtheid draait om het hele bezoek: ontvangst, verblijf en afscheid." },
+      { chapter: "H2. Gasten & communicatie", question: "Wanneer is er sprake van overeenstemmend communiceren?", options: ["Als woorden en non-verbale signalen bij elkaar passen", "Als de gast harder gaat praten dan de medewerker", "Als twee collega's allebei zwijgen tijdens een ruzie"], correct: 0, explanation: "Overeenstemmend communiceren betekent dat toon, lichaamstaal en woorden hetzelfde uitstralen." },
+      { chapter: "H2. Gasten & communicatie", question: "Welke vier onderdelen vormen samen het stemgebruik?", options: ["Volume, intonatie, articulatie en tempo", "Volume, dialect, houding en kleding", "Tempo, ademhaling, geur en mimiek"], correct: 0, explanation: "Stemgebruik bestaat uit volume, intonatie, articulatie en tempo." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is het doel van communicatie volgens de samenvatting?", options: ["Informatie uitwisselen en elkaars gedrag beïnvloeden", "Alleen om een bestelling op te schrijven", "Om de gast zo snel mogelijk te laten vertrekken"], correct: 0, explanation: "Communicatie is een continu proces tussen zender en ontvanger om elkaars gedrag te beïnvloeden." },
+      { chapter: "H2. Gasten & communicatie", question: "Wanneer is communicatie effectief?", options: ["Als de ontvanger de boodschap begrijpt, reageert en ernaar handelt", "Als de zender de boodschap zo luid mogelijk herhaalt", "Als de gast geen vragen meer durft te stellen"], correct: 0, explanation: "Effectieve communicatie blijkt uit begrip, een passende reactie en het uitvoeren van de boodschap." },
+      { chapter: "H2. Gasten & communicatie", question: "In welke volgorde ontstaat feedback op persoonlijk functioneren bij een gast?", options: ["Waarnemen, mening vormen, waardeoordeel, confrontatie", "Confrontatie, waarnemen, mening vormen, waardeoordeel", "Waardeoordeel, confrontatie, waarnemen, mening vormen"], correct: 0, explanation: "Eerst neemt de gast iets waar, vormt een mening, geeft een oordeel en spreekt je dan aan." },
+      { chapter: "H2. Gasten & communicatie", question: "Hoe ga je als medewerker om met zelfreflectie na een negatieve reactie van een gast?", options: ["Je gebruikt het voor je eigen verbetering en bespreekt dit niet met de gast", "Je legt de gast uitgebreid uit waarom jij je zo voelde", "Je zet je reflectie op het menu zodat iedereen het leest"], correct: 0, explanation: "Zelfreflectie is bedoeld om van te leren voor de toekomst, niet als discussiepunt met de gast." },
+      { chapter: "H2. Gasten & communicatie", question: "Welk type klager klaagt vooral om korting of voordeel te krijgen?", options: ["De instrumentele klager", "De onzekere gast", "De stamgast"], correct: 0, explanation: "Een instrumentele klager gebruikt de klacht als middel om bijvoorbeeld korting af te dwingen." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is een voorbeeld van een gegronde klacht?", options: ["Er zit een vlieg in de soep", "De gast vindt de muziek niet helemaal zijn smaak", "De gast beweert dat hij korting kreeg die niet op de kaart staat"], correct: 0, explanation: "Een vlieg in de soep is objectief aantoonbaar onjuist en dus een gegronde klacht." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is een voorbeeld van een ongegronde klacht?", options: ["De gast klaagt dat hij te weinig kreeg terwijl de portie exact volgens recept is", "Het bier is helemaal dood en zonder koolzuur", "De rekening klopt aantoonbaar niet met het bestelde"], correct: 0, explanation: "Als er aantoonbaar niets fout is gegaan, is de klacht ongegrond." },
+      { chapter: "H2. Gasten & communicatie", question: "Hoe moet je bij twijfel of bij een subjectieve klacht oordelen?", options: ["In het voordeel van de gast", "Altijd in het voordeel van de kassa", "Pas de volgende week na overleg"], correct: 0, explanation: "Bij twijfel en subjectieve klachten oordeel je gastgericht in het voordeel van de gast." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat doe je NIET bij het professioneel afhandelen van een klacht?", options: ["De klacht bagatelliseren of de gast de schuld geven", "De gast rustig laten uitspreken", "Excuses aanbieden voor het ongemak"], correct: 0, explanation: "Bagatelliseren of de schuld afschuiven zorgt voor frustratie en escalatie." },
+      { chapter: "H2. Gasten & communicatie", question: "Wanneer delegeer je een moeilijk gesprek met een gast aan een collega?", options: ["Als je zelf bang bent of als de gast een bekende of vriend is", "Als je even geen zin hebt in werk", "Alleen als de gast om de leidinggevende schreeuwt"], correct: 0, explanation: "Je delegeert een gesprek bij angst of persoonlijke betrokkenheid (vrienden/bekenden)." },
+      { chapter: "H2. Gasten & communicatie", question: "Met hoeveel medewerkers scheid je minimaal vechtende partijen?", options: ["Met minimaal twee medewerkers", "Alleen, zodat je het snelst bent", "Met minimaal vier medewerkers"], correct: 0, explanation: "Partijen scheiden doe je altijd samen met minstens twee medewerkers." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat doe je als blijkt dat er bij een ruzie wapens in het spel zijn?", options: ["Op afstand blijven en direct de politie waarschuwen", "Zelf het wapen proberen af te pakken", "Met twee collega's ertussen springen"], correct: 0, explanation: "Eigen veiligheid gaat voor: bij wapens blijf je op afstand en bel je direct de politie." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is de juiste manier om een gesprek van een collega over te nemen?", options: ["Rustig naar de gast lopen, jezelf voorstellen en vragen wat er aan de hand is", "De collega hardop wegsturen en direct een straf opleggen", "De gast bij de schouder pakken en naar buiten lopen"], correct: 0, explanation: "Kalm benaderen, voorstellen en luisteren verlaagt de spanning en herstelt de rust." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is het gevaar van een tegenstrijdige boodschap (niet-overeenstemmend)?", options: ["De gast raakt in de war en gelooft meestal de non-verbale signalen", "De gast bestelt automatisch een extra drankje", "De inhoud wordt daardoor altijd sterker"], correct: 0, explanation: "Als je 'welkom' zegt maar chagrijnig kijkt, gelooft de gast je lichaamstaal." },
+      { chapter: "H2. Gasten & communicatie", question: "Waarom is goede persoonlijke verzorging belangrijk in de horeca?", options: ["Het is een vorm van non-verbale communicatie en straalt respect uit", "Het is verplicht door de Brandweer", "Het vervangt het diploma Sociale Hygiëne"], correct: 0, explanation: "Kleding, uiterlijk en verzorging communiceren non-verbaal gastvrijheid en professionaliteit." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat is een belangrijk effect van gebrekkige gastgerichtheid (bijv. negeren)?", options: ["Het kan leiden tot frustratie en risicogedrag bij gasten", "Gasten worden daardoor rustiger", "De kans op klachten verdwijnt"], correct: 0, explanation: "Gebrek aan gastgerichtheid is een bekende oorzaak van risicogedrag en conflicten." },
+      { chapter: "H2. Gasten & communicatie", question: "Welk woord hoort bij de afkorting van non-verbale uitingen zoals een duim omhoog of een knikje?", options: ["Gebaren", "Articulatie", "Intonatie"], correct: 0, explanation: "Gebaren zijn non-verbale bewegingen met handen of hoofd om iets duidelijk te maken." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat betekent 'actief luisteren' tijdens een gesprek met een gast?", options: ["Aandacht geven, oogcontact houden en kort samenvatten", "Alvast het antwoord bedenken terwijl de gast praat", "De gast onderbreken om snel een oplossing te noemen"], correct: 0, explanation: "Door te luisteren en samen te vatten laat je merken dat je de gast serieus neemt." },
+      { chapter: "H2. Gasten & communicatie", question: "Hoe noem je de persoon die in het communicatieproces een boodschap verstuurt?", options: ["De zender", "De ontvanger", "De intermediair"], correct: 0, explanation: "Communicatie vindt plaats tussen een zender (verstuurder) en een ontvanger." },
+      { chapter: "H2. Gasten & communicatie", question: "Welk middel zorgt ervoor dat een collega weet wanneer hij moet assisteren bij een lastige gast?", options: ["Vooraf gemaakte afspraken en een discreet teken of portofoon", "Hardop om hulp schreeuwen door de zaak", "Wachten tot het conflict is afgelopen"], correct: 0, explanation: "Vooraf overleggen over samenwerking en tekens voorkomt escalatie." },
+      { chapter: "H2. Gasten & communicatie", question: "Waarom is een warme begroeting in de ontvangstfase zo belangrijk?", options: ["De eerste indruk bepaalt sterk de sfeer voor het hele bezoek", "Omdat gasten dan minder eten bestellen", "Omdat de Alcoholwet dat exact voorschrijft"], correct: 0, explanation: "Een gastvrije ontvangst zet direct een positieve betrekking neer." },
+      { chapter: "H2. Gasten & communicatie", question: "Welke factor valt NIET onder de non-verbale communicatie?", options: ["De letterlijke woorden op de menukaart", "De gezichtsuitdrukking", "De kleding en lichaamshouding"], correct: 0, explanation: "Geschreven of gesproken woorden zijn verbaal; mimiek, kleding en houding zijn non-verbaal." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat doe je in de afscheidsfase om gastvrij af te sluiten?", options: ["De gast vriendelijk bedanken en een fijne voortzetting wensen", "Direct de tafels afruimen terwijl de gast nog afrekent", "Geen aandacht meer geven want de omzet is al binnen"], correct: 0, explanation: "Een goed afscheid zorgt ervoor dat gasten met een positief gevoel terugdenken aan het bezoek." },
+      { chapter: "H2. Gasten & communicatie", question: "Wat betekent articulatie bij het aanspreken van een gast?", options: ["Woorden duidelijk en verstaanbaar uitspreken", "Heel zachtjes praten bij de bar", "Veel vreemde woorden gebruiken"], correct: 0, explanation: "Goed articuleren voorkomt miscommunicatie, vooral in een lawaaierige horecaomgeving." },
+
+      // ==================== HOOFDSTUK 3: REGELHANDHAVING (32 vragen) ====================
+      { chapter: "H3. Regelhandhaving", question: "Wat is een gebodsregel?", options: ["Een regel die iemand iets verbiedt", "Een regel die iemand iets verkoopt", "Een regel die iemand iets verplicht"], correct: 2, explanation: "Een gebodsregel legt een verplichting op, zoals het verplicht ophangen van een jas." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is een A.P.V.?", options: ["Een algemene periodieke verordening", "Een algemeen plaatselijke verordening", "Een algemene politie verordening"], correct: 1, explanation: "In de Algemene Plaatselijke Verordening (APV) staan gemeentelijke regels voor de horeca." },
+      { chapter: "H3. Regelhandhaving", question: "Wat bereikt men met het consequent toepassen van de huisregels?", options: ["Dat de gast nooit meer hoeft te betalen", "Dat er meer duidelijkheid ontstaat voor de gasten", "Dat de gasten zich minder vrij gaan voelen"], correct: 1, explanation: "Consequent handhaven zorgt voor duidelijkheid en gelijke behandeling voor alle gasten." },
+      { chapter: "H3. Regelhandhaving", question: "Wat moet de ondernemer van een discotheek over regels in zijn handhavingsbeleid vastleggen?", options: ["Hoe hij de regels kan bewaken", "Hoe hij de regels kan verbergen", "Hoe hij de regels elk uur kan aanpassen"], correct: 0, explanation: "Het handhavingsbeleid beschrijft hoe regels worden bewaakt, gecontroleerd en gehandhaafd." },
+      { chapter: "H3. Regelhandhaving", question: "Welke juridische mogelijkheid voor bezwaar heeft een gast met de sanctie 'direct eruit met ontzegging'?", options: ["Beroep aantekenen bij de politie", "Beroep aantekenen bij de rechtbank", "Beroep aantekenen bij het Bedrijfschap Horeca"], correct: 1, explanation: "Een gast kan juridisch bezwaar maken of beroep aantekenen bij de rechtbank." },
+      { chapter: "H3. Regelhandhaving", question: "Wie moet er door de horecaondernemer als eerste geïnformeerd worden nadat de huisregels zijn opgesteld?", options: ["De politie", "De medewerkers", "De gasten"], correct: 1, explanation: "Eerst moeten alle medewerkers de huisregels kennen, zodat zij ze uniform kunnen handhaven." },
+      { chapter: "H3. Regelhandhaving", question: "Een deel van een huisregel luidt: 'Het is verboden te zingen of anderszins luidruchtig te zijn.' Welk deel is dit?", options: ["de inhoud", "het doel", "het waarom"], correct: 0, explanation: "Het concrete verbod beschrijft de inhoud van de huisregel." },
+      { chapter: "H3. Regelhandhaving", question: "Waarin staat beschreven hoe een werknemer moet reageren op agressie van een gast?", options: ["In de bedrijfsformule", "In het handhavingsbeleid", "In de APV"], correct: 1, explanation: "In het handhavingsbeleid staan de afspraken over regelhandhaving en omgaan met agressie." },
+      { chapter: "H3. Regelhandhaving", question: "Welke vraag behoort tot de zeven W's?", options: ["Waarvoor is het feit gepleegd?", "Waarom is het feit gepleegd?", "Waartegen is het feit gepleegd?"], correct: 1, explanation: "De 7 W's zijn: Wie, Wat, Waar, Wanneer, Waarmee, Waartoe en Waarom." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is noodzakelijk bij het geven van een schriftelijke ontzegging?", options: ["Dat de identiteit van de gast bekend is bij de ondernemer", "Dat er een advocaat aanwezig is", "Dat de gast eerst 18 jaar ouder wordt"], correct: 0, explanation: "Voor een rechtsgeldige schriftelijke ontzegging zijn de identiteitsgegevens van de gast nodig." },
+      { chapter: "H3. Regelhandhaving", question: "In welke wet staat dat er (in een horecabedrijf) niet gediscrimineerd mag worden?", options: ["de Alcoholwet", "het Wetboek van Strafrecht", "het Wetboek van Strafvordering"], correct: 1, explanation: "Discriminatie is strafbaar gesteld in het Wetboek van Strafrecht (en verboden in art. 1 Grondwet / AWGB)." },
+      { chapter: "H3. Regelhandhaving", question: "Waaruit is de huisregel afkomstig die het verbiedt om petjes op te hebben in de gastenruimten?", options: ["Uit het handhaven van wettelijke bepalingen", "Uit het realiseren van een efficiënte bedrijfsvoering", "Uit het veilig stellen van de bedrijfsformule"], correct: 2, explanation: "Kledingvoorschriften beschermen de sfeer, doelgroep en uitstraling (bedrijfsformule)." },
+      { chapter: "H3. Regelhandhaving", question: "Welke wet regelt het onderzoeken van lichaam en kleding (fouilleren)?", options: ["De Alcoholwet", "Het Wetboek van Strafrecht", "Het Wetboek van Strafvordering"], correct: 2, explanation: "Opsporingsbevoegdheden zoals fouilleren zijn geregeld in het Wetboek van Strafvordering." },
+      { chapter: "H3. Regelhandhaving", question: "Uit welke drie onderdelen bestaat een wettelijke regel?", options: ["Norm, sanctie en kwalificatie", "Gebod, verbod en waarschuwing", "Doel, inhoud en reden"], correct: 0, explanation: "Een wettelijke regel bestaat uit de norm, de sanctie (straf) en de kwalificatie (naam van het feit)." },
+      { chapter: "H3. Regelhandhaving", question: "Uit welke vier onderdelen bestaat een goede huisregel?", options: ["Doel, inhoud, het waarom en de sanctie", "Norm, APV, politie en rechter", "Kleding, leeftijd, gedrag en prijs"], correct: 0, explanation: "Een duidelijke huisregel noemt het doel, de inhoud, het waarom en de sanctie bij overtreding." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is een voorbeeld van een ongeschreven regel?", options: ["Geen voeten op de bank leggen of niet voordringen", "Een minimumleeftijd van 18 jaar voor alcohol", "Het verbod op roken in de horeca"], correct: 0, explanation: "Ongeschreven regels zijn fatsoensnormen die niet in de wet staan maar als normaal gelden." },
+      { chapter: "H3. Regelhandhaving", question: "Wat zijn de drie stappen van het handhaven van huisregels?", options: ["Controleren, corrigeren en sanctioneren", "Waarschuwen, negeren en bellen", "Opstellen, ophangen en vergeten"], correct: 0, explanation: "Regelhandhaving volgt de stappen controleren, corrigeren en (indien nodig) sanctioneren." },
+      { chapter: "H3. Regelhandhaving", question: "Wat pleegt een gast die na tweemaal duidelijk vorderen het pand niet verlaat?", options: ["Huisvredebreuk (artikel 138 Sr)", "Flessentrekkerij", "Wederverstrekking"], correct: 0, explanation: "Weigeren te vertrekken na vordering is het misdrijf huisvredebreuk (artikel 138 Wetboek van Strafrecht)." },
+      { chapter: "H3. Regelhandhaving", question: "Hoeveel keer moet je een gast formeel vorderen het bedrijf te verlaten voordat sprake is van huisvredebreuk?", options: ["Eenmaal", "Tweemaal", "Driemaal"], correct: 1, explanation: "De formele procedure vereist tweemaal duidelijk vorderen om het pand te verlaten." },
+      { chapter: "H3. Regelhandhaving", question: "Is een gast verplicht zijn identiteitsbewijs aan een horecamedewerker te tonen voor een schriftelijke ontzegging?", options: ["Ja, altijd", "Nee, alleen de politie kan het tonen van ID verplichten", "Alleen als de gast ouder is dan 21 jaar"], correct: 1, explanation: "Alleen de politie/boa kan legitimatie afdwingen; een gast mag weigeren zijn ID aan een ondernemer te geven." },
+      { chapter: "H3. Regelhandhaving", question: "Waarom is een schriftelijke ontzegging beter dan een mondelinge ontzegging?", options: ["Het dient als bewijs en de gast kan het moeilijk ontkennen", "Je mag de gast dan zelf een geldboete opleggen", "Een mondelinge ontzegging is wettelijk verboden"], correct: 0, explanation: "Met een schriftelijke ontzegging heb je bewijs en kun je de politie informeren." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is het getalscriterium bij het deurbeleid?", options: ["Het vooraf vastgestelde maximum aantal bezoekers", "Het minimale bedrag dat een gast moet uitgeven", "Het aantal portiers bij de ingang"], correct: 0, explanation: "Op basis van brandveiligheid en capaciteit mag je gasten weigeren als de zaak vol is." },
+      { chapter: "H3. Regelhandhaving", question: "Welk criterium mag je bij het deurbeleid NOOIT gebruiken om gasten te weigeren?", options: ["Afkomst of ras", "Agressief gedrag", "Kledingvoorschrift uit de huisregels"], correct: 0, explanation: "Weigeren op basis van ras, geloof, geslacht of geaardheid is verboden discriminatie." },
+      { chapter: "H3. Regelhandhaving", question: "Welk artikel van de Grondwet verbiedt discriminatie?", options: ["Artikel 1", "Artikel 18", "Artikel 138"], correct: 0, explanation: "Artikel 1 van de Grondwet bepaalt dat iedereen in gelijke gevallen gelijk wordt behandeld." },
+      { chapter: "H3. Regelhandhaving", question: "Waar kan een slachtoffer van discriminatie een klacht indienen?", options: ["Bij het College voor de Rechten van de Mens", "Bij de Inspectie SZW", "Bij de Kamer van Koophandel"], correct: 0, explanation: "Discriminatieklachten kunnen worden gemeld bij het College voor de Rechten van de Mens." },
+      { chapter: "H3. Regelhandhaving", question: "Welke functionaris van de gemeente ondersteunt horecaondernemers bij de samenwerking met politie en gemeente?", options: ["De horecacoördinator", "De vinoloog", "De BHV-instructeur"], correct: 0, explanation: "De horecacoördinator is het aanspreekpunt voor samenwerking tussen horeca, gemeente en politie." },
+      { chapter: "H3. Regelhandhaving", question: "Wanneer mag je een gast een ontzegging opleggen terwijl hij nog buiten op straat staat?", options: ["Als hij in de directe omgeving van het bedrijf (wettelijke) regels overtreedt", "Nooit, dat mag alleen binnen", "Alleen als hij te laat aankomt"], correct: 0, explanation: "Overtredingen of overlast in de directe omgeving zijn voldoende reden om de toegang te ontzeggen." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is een verbodsregel?", options: ["Een regel die iets niet toestaat, zoals zelf drank meenemen", "Een regel die gasten aanmoedigt een fooi te geven", "Een regel die alleen voor de boekhouding geldt"], correct: 0, explanation: "Een verbodsregel geeft aan wat niet is toegestaan." },
+      { chapter: "H3. Regelhandhaving", question: "Waarom moet de duur van een ontzegging passen bij de overtreding?", options: ["De straf moet proportioneel zijn ten opzichte van de zwaarte van het feit", "Omdat elke ontzegging altijd precies 1 jaar duurt", "Omdat de gemeente de boete anders zelf houdt"], correct: 0, explanation: "De lengte van een ontzegging wordt afgestemd op de ernst van het gedrag." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is een voorbeeld van een geschreven regel?", options: ["Een bepaling in de Alcoholwet of de huisregels", "Opstaan voor ouderen in de bus", "Geen voeten op de bank leggen"], correct: 0, explanation: "Geschreven regels zijn wetten, verordeningen en vastgelegde huisregels." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is het doel van corrigeren bij een lichte regelovertreding?", options: ["De overtreding stoppen en herhaling voorkomen", "De gast direct voorgoed de toegang ontzeggen", "De politie een proces-verbaal laten schrijven"], correct: 0, explanation: "Corrigeren gebruik je bij lichtere overtredingen om het gedrag te beëindigen." },
+      { chapter: "H3. Regelhandhaving", question: "Wat is de rol van het Collectieve Horeca Ontzegging (CHO) beleid?", options: ["Samenwerking tussen horecazaken, politie en gemeente bij ontzeggingen", "Het samen inkopen van bier en wijn", "Het gezamenlijk bepalen van de menuprijzen"], correct: 0, explanation: "Een gezamenlijk ontzeggingsbeleid voorkomt dat relschoppers direct bij de buren naar binnen lopen." },
+
+      // ==================== HOOFDSTUK 4: RISICOGEDRAG (32 vragen) ====================
+      { chapter: "H4. Risicogedrag", question: "Een gast antwoordt op de vraag om haar legitimatie: 'Waarom moet ik mijn legitimatiebewijs laten zien? Dat slaat helemaal nergens op!' Welk gedrag vertoont de gast?", options: ["A1-gedrag", "A2-gedrag", "B1-gedrag"], correct: 2, explanation: "B1-gedrag is kritiek op de inhoud van de (huis)regels." },
+      { chapter: "H4. Risicogedrag", question: "Een meisje bestelt een Campari. De medewerker vraagt haar ID. Zij zegt: 'Als u nu voor mijn Campari zorgt, zorg ik wel voor mijn leeftijd!' Welk gedrag is dit?", options: ["A1-gedrag", "C-gedrag", "B1-gedrag"], correct: 2, explanation: "Zij geeft kritiek/weerstand op de regel (leeftijdscontrole) zonder persoonlijk te schelden of dreigen." },
+      { chapter: "H4. Risicogedrag", question: "Kees komt met een ontzegging toch binnen en zegt na vordering: 'Zit niet te zeuren, vieze afzetter. Je kan de pot op!' Waaraan maakt Kees zich schuldig?", options: ["A-gedrag", "B-gedrag", "C-gedrag"], correct: 2, explanation: "Persoonlijk uitschelden ('vieze afzetter') is agressief gedrag: C-gedrag." },
+      { chapter: "H4. Risicogedrag", question: "Een jongen aan de bar zegt tegen een binnengekomen Aziatisch meisje: 'Wij hebben hier liever geen meiden zoals jij!' Welk gedrag vertoont hij?", options: ["A-gedrag", "B-gedrag", "C-gedrag"], correct: 2, explanation: "Discriminerende en kwetsende opmerkingen gericht op de persoon zijn C-gedrag." },
+      { chapter: "H4. Risicogedrag", question: "Een meisje kijkt een medewerker aan en zegt: 'Wat ben jij een hufter zeg!' Welk gedrag is dit?", options: ["A-gedrag", "B-gedrag", "C-gedrag"], correct: 2, explanation: "Een persoonlijke belediging of scheldwoord is agressief gedrag (C-gedrag)." },
+      { chapter: "H4. Risicogedrag", question: "Kees weigert met een lopende ontzegging te vertrekken en scheldt de leidinggevende uit. Waaraan maakt Kees zich schuldig?", options: ["Aan A-gedrag en C-gedrag", "Aan C-gedrag en huisvredebreuk", "Aan huisvredebreuk en A-gedrag"], correct: 1, explanation: "Uitschelden is C-gedrag; blijven na herhaaldelijk vorderen is huisvredebreuk." },
+      { chapter: "H4. Risicogedrag", question: "Een gast trekt een serveerster ruw op zijn schoot. Waaronder valt dit gedrag?", options: ["C-gedrag", "D-gedrag", "B2-gedrag"], correct: 1, explanation: "Fysiek vastpakken en ruw op schoot trekken is gewelddadig gedrag: D-gedrag." },
+      { chapter: "H4. Risicogedrag", question: "Wat houdt A1-gedrag in bij tegenwerkend gedrag?", options: ["Excuses verzinnen voor het eigen gedrag", "Het volledig ontkennen van het gedrag", "Kritiek op de handhaving of sanctie"], correct: 0, explanation: "A1-gedrag is het verzinnen van smoesjes of excuses voor eigen gedrag." },
+      { chapter: "H4. Risicogedrag", question: "Wat houdt A2-gedrag in?", options: ["Excuses verzinnen", "Ontkennen van het gedrag", "Kritiek op de huisregels"], correct: 1, explanation: "Bij A2-gedrag ontkent de gast dat hij de regel heeft overtreden ('Ik heb niets gedaan!')." },
+      { chapter: "H4. Risicogedrag", question: "Wat houdt B2-gedrag in?", options: ["Kritiek op de handhaving of sancties", "Kritiek op de inhoud van de huisregel", "Fysiek geweld tegen een collega"], correct: 0, explanation: "B2-gedrag richt zich op de manier van handhaven of de opgelegde straf ('Overdreven om mij weg te sturen!')." },
+      { chapter: "H4. Risicogedrag", question: "Wat is de juiste volgorde om tegenwerkend (A/B-)gedrag om te buigen?", options: ["Ruimte geven, begrip tonen, argumenten geven, medewerking vragen", "Sanctie opleggen, politie bellen, argumenten geven", "Direct negeren, weglopen, ontzegging sturen"], correct: 0, explanation: "Je geeft eerst ruimte, toont begrip, legt het waarom uit en vraagt opnieuw om medewerking." },
+      { chapter: "H4. Risicogedrag", question: "Welk gedrag valt onder C-gedrag (agressief gedrag)?", options: ["Treiteren, uitschelden en seksuele intimidatie", "Zeggen dat je een biertje vergeten bent", "Vragen waar de toiletten zijn"], correct: 0, explanation: "C-gedrag tast iemands persoonlijke vrijheid of integriteit aan zonder fysiek geweld." },
+      { chapter: "H4. Risicogedrag", question: "Uit welke twee vormen bestaat D-gedrag (gewelddadig gedrag)?", options: ["Bedreiging met geweld en daadwerkelijk geweld gebruiken", "Smoesjes verzinnen en ontkennen", "Klacht indienen en weigeren te betalen"], correct: 0, explanation: "D-gedrag omvat zowel het dreigen met geweld als het fysiek toepassen van geweld." },
+      { chapter: "H4. Risicogedrag", question: "Wat wordt bedoeld met 'instrumentele agressie'?", options: ["Agressie als middel om een doel te bereiken, zoals korting of toegang", "Agressie veroorzaakt door te harde muziek", "Per ongeluk een glas omstoten"], correct: 0, explanation: "Bij instrumentele agressie gebruikt iemand agressie doelbewust om zijn zin te krijgen." },
+      { chapter: "H4. Risicogedrag", question: "Wat is de beste aanpak bij een grote, luidruchtige groep in de horeca?", options: ["De groepsleider zoeken en onder vier ogen afspraken maken", "De hele groep direct hardhandig naar buiten zetten", "De groep volledig negeren"], correct: 0, explanation: "Door de leider respectvol apart te spreken en verantwoordelijk te maken, houd je grip op de groep." },
+      { chapter: "H4. Risicogedrag", question: "Wanneer maak je bij voorkeur duidelijke afspraken met een groep gasten?", options: ["Al bij binnenkomst", "Pas als de eerste ruzie uitbreekt", "Pas bij het afrekenen"], correct: 0, explanation: "Preventief afspraken maken bij binnenkomst voorkomt groepsgedrag en overlast." },
+      { chapter: "H4. Risicogedrag", question: "Wat is flessentrekkerij?", options: ["Ergens eten of drinken en weggaan zonder te betalen", "Alcohol vervoeren zonder vergunning", "Een lege fles terugbrengen naar de bar"], correct: 0, explanation: "Flessentrekkerij is een vorm van oplichting waarbij geconsumeerd wordt zonder te betalen." },
+      { chapter: "H4. Risicogedrag", question: "Wat wordt verstaan onder een 'stroman' in de horeca?", options: ["Iemand die op papier vergunninghouder is terwijl een ander de zaak feitelijk leidt", "Een pop die bij de ingang staat voor decoratie", "Een medewerker die alleen in het weekend werkt"], correct: 0, explanation: "Een stroman leent zijn naam (bijv. om een crimineel verleden van de echte eigenaar te verbergen)." },
+      { chapter: "H4. Risicogedrag", question: "Wat is afpersing?", options: ["Iemand door bedreiging of geweld dwingen geld of goederen af te geven", "Iemand vragen om een dubbele fooi", "Het verkopen van te dure drankjes"], correct: 0, explanation: "Afpersing is een zwaar strafbaar feit waarbij dwang wordt gebruikt voor financieel voordeel." },
+      { chapter: "H4. Risicogedrag", question: "Wat mag je op basis van noodweer doen als je plotseling fysiek wordt aangevallen?", options: ["Jezelf noodzakelijk en proportioneel verdedigen tegen de aanval", "De aanvaller achtervolgen op straat om wraak te nemen", "Altijd een wapen pakken, ook bij een duw"], correct: 0, explanation: "Noodweer staat gepaste zelfverdediging toe bij een directe, wederrechtelijke aanval." },
+      { chapter: "H4. Risicogedrag", question: "Wat wordt bedoeld met een 'trigger' bij agressie?", options: ["De aanleiding waardoor iemand negatief of agressief gedrag vertoont", "De kassa die openklapt na een verkoop", "Het alarm van de nooduitgang"], correct: 0, explanation: "Een trigger is de directe aanleiding (zoals een opmerking of afwijzing) voor de reactie." },
+      { chapter: "H4. Risicogedrag", question: "Welke van deze zaken is een bekende oorzaak van risicogedrag bij gasten?", options: ["Gebrek aan gastgerichtheid, frustratie, alcohol of drugs", "Te schone tafels", "Een te snelle bediening"], correct: 0, explanation: "Negeren, frustratie en middelengebruik zijn de belangrijkste oorzaken van risicogedrag." },
+      { chapter: "H4. Risicogedrag", question: "Waarom nemen mensen in een groep sneller elkaars negatieve gedrag over?", options: ["Door groepsdruk en gevoel van anonimiteit", "Omdat de muziek altijd te zacht staat", "Omdat de huisregels niet gelden voor groepen"], correct: 0, explanation: "In een groep voelen mensen zich sterker en minder persoonlijk aanspreekbaar." },
+      { chapter: "H4. Risicogedrag", question: "Wat is het gevaar van 'collectieve ontkenning' bij groepsgedrag?", options: ["Iedereen in de groep houdt elkaar de hand boven het hoofd", "De groep betaalt de rekening dubbel", "De groep verlaat direct het pand"], correct: 0, explanation: "Bij collectieve ontkenning zegt niemand het gedaan te hebben en steunt men elkaar tegen de medewerker." },
+      { chapter: "H4. Risicogedrag", question: "Welke vorm van criminaliteit is 'overval'?", options: ["Met geweld of bedreiging geld uit de kassa wegnemen", "Stiekem een jas meenemen uit de garderobe", "Een drankje niet afrekenen"], correct: 0, explanation: "Een overval gaat gepaard met (dreiging van) geweld gericht op het wegnemen van geld of goederen." },
+      { chapter: "H4. Risicogedrag", question: "Wat doe je tijdens een overval volgens het advies voor eigen veiligheid?", options: ["Kalm blijven, meewerken en signalementen onthouden", "De overvaller proberen te overmeesteren", "Hardop schreeuwen naar de achterruimte"], correct: 0, explanation: "Volgens het RAAK-principe blijf je rustig, accepteer je verlies, observeer je en schakel je daarna 112 in." },
+      { chapter: "H4. Risicogedrag", question: "Hoe noem je bedrog waarbij iemand bewust een valse voorstelling van zaken geeft om voordeel te halen?", options: ["Oplichting", "Huisvredebreuk", "Wederverstrekking"], correct: 0, explanation: "Oplichting is een strafbaar feit waarbij iemand met leugens of trucs wordt misleid." },
+      { chapter: "H4. Risicogedrag", question: "Een gast zegt: 'Ik wist niet dat je hier niet mocht roken!' Welk gedrag is dit?", options: ["A1-gedrag (excuus)", "B2-gedrag (kritiek op sanctie)", "D-gedrag (geweld)"], correct: 0, explanation: "Zeggen dat je het niet wist is een excuus om onder het gedrag uit te komen (A1-gedrag)." },
+      { chapter: "H4. Risicogedrag", question: "Een gast zegt: 'Ik heb helemaal niets gegooid, dat was die ander!' Welk gedrag is dit?", options: ["A2-gedrag (ontkennen)", "B1-gedrag (kritiek op regel)", "C-gedrag (agressie)"], correct: 0, explanation: "Het ontkennen van eigen gedrag valt onder A2-gedrag." },
+      { chapter: "H4. Risicogedrag", question: "Wat doe je als C-gedrag overgaat in D-gedrag (geweld)?", options: ["Direct assistentie vragen van collega's/portier en de politie inschakelen", "Alleen blijven staan en het gespreksmodel nee-verkopen herhalen", "De gast een gratis drankje aanbieden om te kalmeren"], correct: 0, explanation: "Bij geweld staat veiligheid voorop: schakel hulp en politie in." },
+      { chapter: "H4. Risicogedrag", question: "Waarom is frustratie door wachttijden een risico in de horeca?", options: ["Gefrustreerde gasten reageren sneller geïrriteerd of agressief", "Gasten krijgen dan meer honger", "De drank wordt dan warmer"], correct: 0, explanation: "Lang wachten zonder uitleg wekt frustratie op en kan escaleren bij een kleine aanleiding." },
+      { chapter: "H4. Risicogedrag", question: "Wat betekent het woord 'proportioneel' bij noodweer?", options: ["Dat de verdediging in verhouding staat tot de aanval", "Dat je altijd twee keer zo hard terugslaat", "Dat je eerst de gemeente belt"], correct: 0, explanation: "Je mag je verdedigen, maar nooit zwaarder dan nodig is om de aanval te stoppen." },
+
+      // ==================== HOOFDSTUK 5: GESPREKSMODELLEN (32 vragen) ====================
+      { chapter: "H5. Gespreksmodellen", question: "Wat bereikt een barkeeper door zeker 1 meter afstand te bewaren tijdens een handhavingsgesprek?", options: ["Dat hij meer respect afdwingt", "Dat de gast geen gezichtsverlies lijdt", "Dat de gast zich niet bedreigd voelt"], correct: 2, explanation: "Minimaal 1 meter afstand houdt de persoonlijke zone vrij en voorkomt dat de gast zich bedreigd voelt (en is veiliger)." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is de tweede stap in het gespreksmodel 'Openlijke regelovertreding'?", options: ["Geef ruimte voor een reactie", "Open het gesprek", "Schets de consequenties"], correct: 0, explanation: "Na stap 1 (gesprek openen) volgt stap 2: ruimte geven voor een reactie." },
+      { chapter: "H5. Gespreksmodellen", question: "Waarom nadert Daan een dronken vrouw frontaal bij haar tafel?", options: ["Om haar aandacht te trekken en overzicht te hebben", "Om haar sneller naar buiten te duwen", "Om oogcontact te kunnen maken en haar aandacht te trekken"], correct: 2, explanation: "Frontaal benaderen zorgt ervoor dat je oogcontact kunt maken en direct haar aandacht krijgt." },
+      { chapter: "H5. Gespreksmodellen", question: "Waarom probeert Daan een dronken gast af te zonderen naar een rustiger deel van het restaurant?", options: ["Om gezichtsverlies voor de gast te voorkomen", "Om haar zonder getuigen te straffen", "Om de andere gasten nieuwsgierig te maken"], correct: 0, explanation: "Afzonderen voorkomt gezichtsverlies waar andere gasten bij zijn en verlaagt de kans op escalatie." },
+      { chapter: "H5. Gespreksmodellen", question: "Hoe moet een medewerker in eerste instantie reageren op C-gedrag van een gast?", options: ["Door de gast direct eruit te zetten", "Door een rake opmerking terug te plaatsen", "Door de opmerking in eerste instantie te negeren"], correct: 2, explanation: "Stap 1 van het model Agressie en geweld is het negeren van provocaties." },
+      { chapter: "H5. Gespreksmodellen", question: "Welk gespreksmodel gebruik je bij een ongegronde klacht?", options: ["Verborgen regelovertreding", "Nee-verkopen", "Klachten"], correct: 1, explanation: "Bij een ongegronde klacht kun je de wens niet inwilligen en gebruik je 'Nee-verkopen'." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat doet de leidinggevende fout als hij bij de vorderingsprocedure direct zegt dat hij Kees apart neemt en alleen mondeling vordert?", options: ["Hij neemt Kees apart", "Hij waarschuwt niet de politie", "Hij vordert alleen mondeling"], correct: 0, explanation: "In de casus van Kennistoets 2 is het correcte antwoord A (context casus: niet alleen apart nemen zonder getuigen/collega bij escalatie)." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is de eerste stap die men moet nemen bij het corrigeren van een gast?", options: ["Oogcontact maken", "Voorstellen", "Voorbereiden"], correct: 1, explanation: "In het kader van contact maken begin je professioneel met jezelf voorstellen en de situatie voorbereiden." },
+      { chapter: "H5. Gespreksmodellen", question: "Bij het openen van het gesprek 'Nee-verkopen' toon je inzicht en geef je de regel aan. Wat is het derde onderdeel?", options: ["Een afweging maken", "Een alternatief aanbieden", "De sanctie aangeven"], correct: 1, explanation: "Stap 1 van Nee-verkopen bestaat uit: inzicht tonen, regel aangeven en een alternatief aanbieden." },
+      { chapter: "H5. Gespreksmodellen", question: "Welk gespreksmodel moet een serveerster gebruiken als een aangeschoten gast opnieuw alcohol bestelt?", options: ["Nee-verkopen", "Openlijke regelovertreding", "Verborgen regelovertreding"], correct: 0, explanation: "Je weigert de bestelling en gebruikt het gespreksmodel 'Nee-verkopen'." },
+      { chapter: "H5. Gespreksmodellen", question: "Welke stappen van 'Openlijke regelovertreding' volgen elkaar juist op?", options: ["Gesprek openen, ruimte geven voor reactie, consequenties schetsen", "Voorbereiden, gesprek openen, consequenties schetsen", "Gesprek openen, consequenties schetsen, ruimte geven"], correct: 0, explanation: "Eerst openen, dan ruimte voor reactie, daarna ombuigen en consequenties/waarschuwing." },
+      { chapter: "H5. Gespreksmodellen", question: "Hoe noem je het model waarbij een leidinggevende een geëmotioneerde collega aflost?", options: ["Het overnemen van gesprekken", "Nee-verkopen", "Verborgen regelovertreding"], correct: 0, explanation: "Bij angst of emotionele betrokkenheid past men 'het overnemen van gesprekken' toe." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat zijn de vier onderdelen van 'contact maken'?", options: ["Oogcontact, voorstellen, afstand houden en afzonderen", "Schreeuwen, wijzen, vastpakken en wegsturen", "Luisteren, betalen, zwaaien en vergeten"], correct: 0, explanation: "Goed contact maken bestaat uit oogcontact, voorstellen, 1m afstand houden en zo nodig afzonderen." },
+      { chapter: "H5. Gespreksmodellen", question: "Hoeveel stappen telt het gespreksmodel 'Nee-verkopen'?", options: ["3 stappen", "5 stappen", "7 stappen"], correct: 1, explanation: "Nee-verkopen heeft 5 stappen: openen, ruimte geven, ombuigen, waarschuwen, sanctioneren." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is stap 3 in het gespreksmodel 'Nee-verkopen'?", options: ["Ombuigen van de reactie (begrip tonen, argumenten, medewerking vragen)", "Direct de sanctie uitvoeren", "Het gesprek openen"], correct: 0, explanation: "Na het geven van ruimte (stap 2) buig je in stap 3 het tegenwerkende gedrag om." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is stap 4 in het gespreksmodel 'Openlijke regelovertreding'?", options: ["Waarschuwing geven bij geen medewerking", "Gedrag negeren", "Excuses aanbieden"], correct: 0, explanation: "In stap 4 waarschuw je duidelijk wat de consequentie is als de gast niet stopt." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is stap 5 in het gespreksmodel 'Openlijke regelovertreding'?", options: ["Sanctie uitvoeren bij geen medewerking", "Opnieuw een alternatief aanbieden", "Begrip tonen voor de reactie"], correct: 0, explanation: "Als de gast ook de waarschuwing negeert, voer je in stap 5 de sanctie uit." },
+      { chapter: "H5. Gespreksmodellen", question: "Hoeveel stappen telt het gespreksmodel 'Verborgen regelovertreding'?", options: ["3 stappen", "4 stappen", "6 stappen"], correct: 1, explanation: "Verborgen regelovertreding heeft 4 stappen; bij herhaling volgt in stap 4 direct de sanctie." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat doe je in stap 1 van 'Verborgen regelovertreding'?", options: ["Aanwijzingen beschrijven, vermoeden aangeven, regel noemen en waarschuwen", "Direct een ontzegging van een jaar geven", "De politie zonder uitleg bellen"], correct: 0, explanation: "Omdat je het niet zelf hebt gezien, beschrijf je de aanwijzingen en geef je een waarschuwing." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is stap 2 in het gespreksmodel 'Agressie en geweld'?", options: ["Gedrag beschrijven", "Gedrag negeren", "Direct sanctioneren"], correct: 0, explanation: "Na het negeren van de eerste provocatie (stap 1) beschrijf je objectief het gedrag in stap 2." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is stap 3 in het gespreksmodel 'Agressie en geweld'?", options: ["Tot de orde roepen (aangeven dat de gast moet stoppen)", "Een gratis drankje geven", "De gast laten uitschelden"], correct: 0, explanation: "In stap 3 roep je de gast duidelijk en zakelijk tot de orde." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat zijn de twee stappen van het gespreksmodel 'Klachten'?", options: ["Klacht aanhoren en klacht afhandelen", "Klacht ontkennen en gast wegsturen", "Boete uitschrijven en administreren"], correct: 0, explanation: "Het klachtenmodel kent twee stappen: aanhoren (begrip & excuses) en afhandelen (oplossing & compenseren)." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat doe je bij stap 1 van het gespreksmodel 'Klachten'?", options: ["Klacht aanhoren, begrip tonen en excuses aanbieden", "Direct zeggen dat de gast ongelijk heeft", "Zwijgen tot de gast vertrekt"], correct: 0, explanation: "Door eerst te luisteren, begrip te tonen en excuses aan te bieden neem je spanning weg." },
+      { chapter: "H5. Gespreksmodellen", question: "Welk taalgebruik past bij een professioneel handhavingsgesprek?", options: ["Duidelijk, vastberaden en zakelijk", "Sarcasme en grapjes", "Schreeuwend en persoonlijk"], correct: 0, explanation: "Zakelijk en vastberaden taalgebruik voorkomt dat het gesprek persoonlijk wordt." },
+      { chapter: "H5. Gespreksmodellen", question: "Waarom moet je bij een handhavingsgesprek een rechte, ontspannen houding aannemen?", options: ["Dat straalt rust en gezag uit zonder agressief te zijn", "Om groter te lijken dan de bar", "Omdat je dan harder kunt rennen"], correct: 0, explanation: "Een open, rechte houding en oogcontact ondersteunen de boodschap." },
+      { chapter: "H5. Gespreksmodellen", question: "Welk gespreksmodel gebruik je als je sterke vermoedens hebt dat een gast op het toilet drugs gebruikt?", options: ["Verborgen regelovertreding", "Klachten", "Nee-verkopen"], correct: 0, explanation: "Als je de overtreding niet zelf direct hebt gezien maar wel aanwijzingen hebt, gebruik je 'verborgen regelovertreding'." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat is een voordeel van het werken met vaste gespreksmodellen?", options: ["Medewerkers handelen consequent, rustig en voorspelbaar", "Gasten mogen nooit meer klagen", "Je hoeft geen huisregels meer op te hangen"], correct: 0, explanation: "Vaste stappen geven houvast onder druk en voorkomen escalatie." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat zeg je bij 'beschrijven van gedrag' in stap 1 van openlijke regelovertreding?", options: ["Feitelijk wat je ziet, zonder waardeoordeel", "Een scheldwoord om indruk te maken", "Dat de gast altijd vervelend is"], correct: 0, explanation: "Door het gedrag feitelijk te benoemen kan de gast er moeilijk over discussiëren." },
+      { chapter: "H5. Gespreksmodellen", question: "In welk model geef je bij stap 1 al een waarschuwing?", options: ["Verborgen regelovertreding", "Klachten", "Nee-verkopen"], correct: 0, explanation: "Bij verborgen regelovertreding geef je direct bij het openen van het gesprek een waarschuwing." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat doe je bij stap 4 van 'Agressie en geweld'?", options: ["Een duidelijke waarschuwing geven", "Weer teruggaan naar negeren", "Een rondje van de zaak aanbieden"], correct: 0, explanation: "In stap 4 volgt een waarschuwing voordat in stap 5 de sanctie wordt uitgevoerd." },
+      { chapter: "H5. Gespreksmodellen", question: "Wat betekent 'geen gezichtsverlies laten lijden'?", options: ["De gast de kans geven mee te werken zonder zich voor anderen te schamen", "De gast nooit aanspreken op zijn gedrag", "Altijd toegeven aan onredelijke eisen"], correct: 0, explanation: "Als iemand voor de groep wordt vernederd, kiest diegene sneller voor verzet." },
+      { chapter: "H5. Gespreksmodellen", question: "Waarom toon je in het model 'Nee-verkopen' eerst inzicht in de wens van de gast?", options: ["Zo voelt de gast zich gehoord voordat hij een 'nee' krijgt", "Om te laten merken dat je het met hem eens bent dat de regel stom is", "Om tijd te rekken tot sluitingstijd"], correct: 0, explanation: "Erkenning verlaagt de eerste weerstand tegen een weigering." },
+
+      // ==================== HOOFDSTUK 6: ALCOHOL (32 vragen) ====================
+      { chapter: "H6. Alcohol", question: "Welke wet overtreedt een horecaondernemer als hij alcoholhoudende drank verkoopt aan iemand van 17 jaar?", options: ["Alcoholwet", "Jeugdwet", "Wegenverkeerswet"], correct: 0, explanation: "De leeftijdsgrens van 18 jaar voor verkoop van alcohol staat in de Alcoholwet." },
+      { chapter: "H6. Alcohol", question: "Ewout drinkt alleen in het weekend 5 biertjes om te ontspannen; Frits drinkt elke avond 3 biertjes tegen stress; Hennie elke avond 2 borrels voor het slapen. Wie gaat het minst goed om met alcohol?", options: ["Ewout", "Frits", "Hennie"], correct: 1, explanation: "Frits drinkt het vaakst en het meest om negatieve emoties (stress) weg te drinken." },
+      { chapter: "H6. Alcohol", question: "Een vader bestelt een biertje voor zijn zoon, maar barkeeper Bart twijfelt aan de leeftijd van de jongen. Wat moet Bart doen?", options: ["Gewoon serveren, ouders zijn verantwoordelijk", "Direct alcoholvrij bier aanbieden", "De jongen om legitimatie vragen en uitleggen waarom"], correct: 2, explanation: "Bij twijfel over de leeftijd moet je altijd om legitimatie vragen en uitleggen waarom." },
+      { chapter: "H6. Alcohol", question: "Wat bepaalt vooral ons bloedalcoholgehalte (BAG)?", options: ["De hoeveelheid alcohol die men per tijdseenheid drinkt", "Alleen het gewicht van de drinker", "Alleen de mate van gewenning"], correct: 0, explanation: "Hoeveel glazen je in korte tijd drinkt is de belangrijkste factor voor de stijging van het BAG." },
+      { chapter: "H6. Alcohol", question: "Hoe noemen we het verschijnsel dat je bij afhankelijkheid steeds meer van een middel nodig hebt voor hetzelfde effect?", options: ["Een lagere tolerantie", "Een hogere tolerantie", "Bewustzijnsveranderend"], correct: 1, explanation: "Gewenning of een hogere tolerantie betekent dat het lichaam meer nodig heeft voor hetzelfde effect." },
+      { chapter: "H6. Alcohol", question: "Hoe moeten barmedewerkers een aan alcohol verslaafde gast behandelen?", options: ["Begrip vragen bij andere gasten", "De gast gewoon op zijn gedrag aanspreken", "Altijd een extra glas schenken"], correct: 1, explanation: "Ook voor een verslaafde gast gelden dezelfde huisregels en aanspreking op gedrag." },
+      { chapter: "H6. Alcohol", question: "Hoe beoordeelt de wet de invloed van alcohol bij het veroorzaken van een dodelijk ongeval?", options: ["Als niet van belang", "Als verzachtende omstandigheid", "Als verzwarende omstandigheid"], correct: 2, explanation: "Onder invloed een dodelijk ongeval veroorzaken geldt als een verzwarende omstandigheid." },
+      { chapter: "H6. Alcohol", question: "Wat is volgens de wet een misdrijf?", options: ["Een joint draaien op een bankje", "Het schenken van alcohol aan een dronken gast", "Tegen de muur urineren"], correct: 1, explanation: "Alcohol schenken aan een dronken persoon (art. 151f Sr) is een misdrijf." },
+      { chapter: "H6. Alcohol", question: "Welk orgaan speelt de belangrijkste rol bij het afbreken van alcohol?", options: ["De lever", "De nier", "De slokdarm"], correct: 0, explanation: "De lever breekt circa 95% van de opgenomen alcohol af." },
+      { chapter: "H6. Alcohol", question: "Welke afspraak is er met het CBL (supermarktbranche) gemaakt over leeftijdscontrole?", options: ["Onmiskenbaar 21+ hoeft geen ID te tonen", "Onmiskenbaar 18+ hoeft geen ID te tonen", "Onmiskenbaar 25+ hoeft geen ID te tonen"], correct: 2, explanation: "Met NIX18/CBL is afgesproken dat iedereen tot 25 jaar om legitimatie gevraagd wordt." },
+      { chapter: "H6. Alcohol", question: "Wat is de minimumleeftijd van een gast om sterk alcoholhoudende drank te mogen kopen?", options: ["16 jaar", "18 jaar", "21 jaar"], correct: 1, explanation: "Voor alle alcoholhoudende dranken geldt in Nederland een leeftijdsgrens van 18 jaar." },
+      { chapter: "H6. Alcohol", question: "Welk effect heeft het gebruik van meer dan één tot drie glazen alcohol op de hersenen?", options: ["Een bewustzijnsverruimend effect", "Een stimulerend effect", "Een verdovend effect"], correct: 2, explanation: "Na enkele glazen heeft alcohol een duidelijke verdovende werking op de hersenen." },
+      { chapter: "H6. Alcohol", question: "Volgens welk wetsartikel is een bartender strafbaar als hij doorschenkt aan een duidelijk dronken gast?", options: ["Artikel 151f", "Artikel 152", "Artikel 453"], correct: 0, explanation: "Artikel 151f Wetboek van Strafrecht verbiedt het schenken aan iemand die dronken is." },
+      { chapter: "H6. Alcohol", question: "Hoeveel alcohol kan maximaal ontstaan door natuurlijk gisten?", options: ["Maximaal 5%", "Maximaal 15%", "Maximaal 40%"], correct: 1, explanation: "Door gisting ontstaat maximaal ongeveer 15% alcohol; voor hogere percentages wordt gedistilleerd." },
+      { chapter: "H6. Alcohol", question: "Vanaf welk alcoholpercentage spreekt men wettelijk van 'sterke drank'?", options: ["Vanaf 5%", "Vanaf 12%", "Vanaf 15%"], correct: 2, explanation: "Dranken met 15% alcohol of meer vallen onder sterke (gedistilleerde) drank." },
+      { chapter: "H6. Alcohol", question: "Hoeveel pure alcohol zit er gemiddeld in een standaardglas bier (250cc), wijn (100cc) of sterke drank (35cc)?", options: ["Ongeveer 5 gram", "Ongeveer 10 gram", "Ongeveer 20 gram"], correct: 1, explanation: "Elk standaardglas bevat gemiddeld 10 gram pure alcohol." },
+      { chapter: "H6. Alcohol", question: "Welk promillage geeft één standaardglas alcohol gemiddeld bij mannen en vrouwen?", options: ["0,2 bij mannen en 0,3 bij vrouwen", "0,5 bij mannen en 0,2 bij vrouwen", "0,1 bij mannen en 0,1 bij vrouwen"], correct: 0, explanation: "Vrouwen hebben gemiddeld minder lichaamsvocht, waardoor het promillage sneller stijgt (0,3 tegenover 0,2)." },
+      { chapter: "H6. Alcohol", question: "Hoe lang doet de lever gemiddeld over het afbreken van één standaardglas alcohol?", options: ["15 minuten", "1 tot 1,5 uur", "4 tot 5 uur"], correct: 1, explanation: "De lever breekt gemiddeld één standaardglas per 1 tot 1,5 uur af." },
+      { chapter: "H6. Alcohol", question: "Wat is de maximum norm voor verantwoord alcoholgebruik per dag volgens de Gezondheidsraad?", options: ["1 glas voor vrouwen en 2 glazen voor mannen", "3 glazen voor vrouwen en 4 glazen voor mannen", "5 glazen per week alleen op vrijdag"], correct: 0, explanation: "De Gezondheidsraad adviseert maximaal 1 glas per dag voor vrouwen en 2 voor mannen." },
+      { chapter: "H6. Alcohol", question: "Wanneer spreekt men van 'comazuipen' bij een jongvolwassene?", options: ["Meer dan 6 glazen drinken in 2 uur tijd", "Meer dan 2 glazen op een hele avond", "Eenmaal een glas wijn bij het eten"], correct: 0, explanation: "Meer dan 6 glazen in 2 uur tijd wordt omschreven als comazuipen." },
+      { chapter: "H6. Alcohol", question: "Wat wordt bedoeld met het 1 + 1 = 3 effect?", options: ["Combinatiegebruik van alcohol en drugs versterkt elkaars risico's enorm", "Drie biertjes kosten maar twee euro", "Twee glazen wijn geven evenveel alcohol als drie glazen water"], correct: 0, explanation: "Alcohol combineren met drugs of medicijnen geeft onvoorspelbare en extra gevaarlijke effecten." },
+      { chapter: "H6. Alcohol", question: "Wat is de maximale alcohollimiet in het verkeer voor een ervaren bestuurder?", options: ["0,2 promille (88 ug/l)", "0,5 promille (220 ug/l)", "0,8 promille (350 ug/l)"], correct: 1, explanation: "Ervaren bestuurders mogen maximaal 0,5 promille (220 microgram per liter adem) hebben." },
+      { chapter: "H6. Alcohol", question: "Wat is de maximale alcohollimiet in het verkeer voor een beginnend bestuurder (< 5 jaar rijbewijs)?", options: ["0,2 promille (88 ug/l)", "0,5 promille (220 ug/l)", "1,0 promille (400 ug/l)"], correct: 0, explanation: "Voor beginnende bestuurders geldt een strengere grens van 0,2 promille (88 microgram per liter adem)." },
+      { chapter: "H6. Alcohol", question: "Wie voert namens de gemeente de controle uit op de naleving van de Alcoholwet?", options: ["De BOA (Buitengewoon Opsporingsambtenaar)", "De brandweercommandant", "De bedrijfsarts"], correct: 0, explanation: "De burgemeester is verantwoordelijk en gemeentelijke BOA's voeren de controles uit." },
+      { chapter: "H6. Alcohol", question: "Welk maximaal kortingspercentage is landelijk verboden bij prijsacties van alcohol voor thuisgebruik?", options: ["Meer dan 10% korting", "Meer dan 25% korting", "Meer dan 50% korting"], correct: 1, explanation: "Onder de Alcoholwet mogen winkels/slijterijen geen prijsacties houden met meer dan 25% korting." },
+      { chapter: "H6. Alcohol", question: "Welke prijsacties in de horeca (< 24 uur) mag een gemeente per verordening beperken of verbieden?", options: ["Kortingen van meer dan 40% (zoals happy hours)", "Elke kop koffie na 18:00 uur", "Alle frisdrankaanbiedingen"], correct: 0, explanation: "Gemeenten kunnen happy hours of acties met meer dan 40% korting op alcohol beperken of verbieden." },
+      { chapter: "H6. Alcohol", question: "Welke uitzondering geldt in de Alcoholwet voor 16- en 17-jarige testkopers?", options: ["Zij zijn niet strafbaar wanneer zij worden ingezet voor toezicht", "Zij mogen zelfstandig wijn kopen op feestdagen", "Zij mogen in elke bar achter de tap staan"], correct: 0, explanation: "16- en 17-jarige testkopers die officieel voor toezicht worden ingezet, zijn vrijgesteld van strafbaarheid." },
+      { chapter: "H6. Alcohol", question: "Wat is 'wederverstrekking' (indirecte verstrekking) van alcohol?", options: ["Een meerderjarige koopt alcohol en geeft die door aan een minderjarige", "Een bartender schenkt een glas te vol", "Een leverancier brengt te laat bier"], correct: 0, explanation: "Wederverstrekking is strafbaar gesteld in de Alcoholwet per 1 juli 2021." },
+      { chapter: "H6. Alcohol", question: "Welke stichting houdt toezicht op de reclamecode voor alcoholhoudende dranken (RvA)?", options: ["STIVA", "NVWA", "KSA"], correct: 0, explanation: "STIVA (Stichting Verantwoord Alcoholgebruik) ziet toe op de naleving van de reclamecode." },
+      { chapter: "H6. Alcohol", question: "Welk document is GEEN geldig legitimatiebewijs voor leeftijdscontrole bij alcoholverkoop?", options: ["Een OV-chipkaart of bibliotheekpas", "Een Nederlands paspoort", "Een geldig rijbewijs"], correct: 0, explanation: "Geldige ID's zijn paspoort, ID-kaart, rijbewijs of Nederlands reisdocument voor vreemdelingen." },
+      { chapter: "H6. Alcohol", question: "Wat is een preventieve maatregel om alcoholmisbruik te voorkomen?", options: ["Het aanbieden van aantrekkelijke alcoholvrije dranken en hapjes", "De drankjes steeds sterker maken", "Alleen maar literpullen verkopen"], correct: 0, explanation: "Preventief werken betekent vooraf stimuleren dat gasten matig drinken en alternatieven hebben." },
+      { chapter: "H6. Alcohol", question: "Wat is het doel van een volle maag tijdens het drinken van alcohol?", options: ["Alcohol wordt langzamer opgenomen in het bloed", "Alcohol wordt direct verdampt in de maag", "Het verlaagt de wettelijke leeftijdsgrens"], correct: 0, explanation: "Met eten in de maag verloopt de opname van alcohol langzamer, waardoor het promillage geleidelijker stijgt." },
+
+      // ==================== HOOFDSTUK 7: DRUGS (32 vragen) ====================
+      { chapter: "H7. Drugs", question: "Welke van de onderstaande drugs heeft een stimulerende werking?", options: ["alcohol", "wiet", "xtc"], correct: 2, explanation: "XTC (en speed/cocaïne) is een stimulerende drug; alcohol is verdovend en wiet bewustzijnsveranderend." },
+      { chapter: "H7. Drugs", question: "Barkeeper Jan ziet een gast met vergrote pupillen die voortdurend met zijn tanden knarst. Welke drug heeft hij vermoedelijk gebruikt?", options: ["Hasj", "Heroïne", "Speed"], correct: 2, explanation: "Vergrote pupillen en tandenknarsen zijn kenmerkende effecten van stimulerende middelen zoals speed of XTC." },
+      { chapter: "H7. Drugs", question: "GHB is een combinatie van?", options: ["Schoonmaakmiddel en terpentine", "Gootsteenontstopper en accuzuur", "Schoonmaakmiddel en gootsteenontstopper"], correct: 2, explanation: "GHB wordt illegaal vervaardigd uit onder andere schoonmaakmiddel (GBL) en gootsteenontstopper." },
+      { chapter: "H7. Drugs", question: "Wat bepaalt de onderverdeling van drugs in harddrugs en softdrugs?", options: ["De illegaliteit en de kracht", "De kracht van de werking en de schadelijkheid", "De schadelijkheid en de illegaliteit"], correct: 1, explanation: "Het onderscheid in de Opiumwet wordt bepaald door de kracht van de werking en de gezondheidsrisico's." },
+      { chapter: "H7. Drugs", question: "Hoeveel gram hasj mag men maximaal bezitten voor eigen gebruik volgens het gedoogbeleid?", options: ["3 gram", "4 gram", "5 gram"], correct: 2, explanation: "Het gedoogbeleid staat bezit van minder dan/maximaal 5 gram softdrugs toe zonder vervolging." },
+      { chapter: "H7. Drugs", question: "Welke soort drug is een verdovende drug?", options: ["GHB", "Wiet", "Cocaïne"], correct: 0, explanation: "GHB werkt verdovend; cocaïne werkt stimulerend en wiet bewustzijnsveranderend." },
+      { chapter: "H7. Drugs", question: "Wat is een effect van het gebruik van wiet?", options: ["Men ervaart een versterking van zijn stemming", "Men wordt altijd direct gewelddadig", "De pupillen verdwijnen volledig"], correct: 0, explanation: "Wiet en hasj versterken vaak de stemming waarin de gebruiker zich al bevindt." },
+      { chapter: "H7. Drugs", question: "Onder welke wet valt lachgas (distikstofmonoxide) tegenwoordig in Nederland?", options: ["De Warenwet", "De Opiumwet (Lijst 2)", "De Alcoholwet"], correct: 1, explanation: "Lachgas is verboden en valt onder Lijst 2 (softdrugs) van de Opiumwet." },
+      { chapter: "H7. Drugs", question: "Hoe lang duren de directe effecten van het inhaleren van lachgas meestal na het stoppen?", options: ["Ze verdwijnen vaak binnen vijf minuten", "Ze duren minstens zes uur", "Ze duren de hele volgende dag"], correct: 0, explanation: "Lachgas geeft een kortdurende sterke roes die meestal binnen vijf minuten wegebt." },
+      { chapter: "H7. Drugs", question: "Vanaf welk percentage THC wordt wiet of Nederwiet als harddrug beschouwd?", options: ["5% THC", "10% THC", "15% THC"], correct: 2, explanation: "Wiet of hasj met 15% of meer THC wordt in Nederland gezien als een harddrug." },
+      { chapter: "H7. Drugs", question: "Hoeveel hennepplanten voor thuisgebruik vallen onder het gedoogbeleid?", options: ["Maximaal 2 planten", "Maximaal 5 planten", "Maximaal 10 planten"], correct: 1, explanation: "Voor thuisteelt geldt een gedoogd maximum van 5 hennepplanten." },
+      { chapter: "H7. Drugs", question: "Hoeveel gram harddrugs geldt als grens in het gedoogbeleid voor eigen gebruik?", options: ["0,5 gram", "5 gram", "50 gram"], correct: 0, explanation: "Voor harddrugs wordt maximaal 0,5 gram (of 1 pil) voor eigen gebruik niet actief vervolgd." },
+      { chapter: "H7. Drugs", question: "Waarvoor staat de 'A' in de AHOJ-GI-criteria voor coffeeshops?", options: ["Geen Affichering (reclame maken)", "Alleen Alcoholvrij schenken", "Altijd open na middernacht"], correct: 0, explanation: "Coffeeshops mogen niet afficheren (geen openlijke reclame maken)." },
+      { chapter: "H7. Drugs", question: "Waarvoor staat de 'H' in de AHOJ-GI-criteria?", options: ["Geen Harddrugs verkopen", "Alleen Horecapersoneel toelaten", "Hoge prijzen rekenen"], correct: 0, explanation: "Een coffeeshop mag uitsluitend softdrugs verkopen, geen harddrugs." },
+      { chapter: "H7. Drugs", question: "Waarvoor staat de 'O' in de AHOJ-GI-criteria?", options: ["Geen Overlast veroorzaken", "Geen Ouderdomscontrole", "Geen Openingstijden"], correct: 0, explanation: "Coffeeshops mogen geen overlast veroorzaken voor de omgeving." },
+      { chapter: "H7. Drugs", question: "Waarvoor staat de 'J' in de AHOJ-GI-criteria?", options: ["Geen Jongeren onder de 18 jaar binnenlaten", "Geen Jazzmuziek draaien", "Geen Jaarvergunning aanvragen"], correct: 0, explanation: "Jongeren onder de 18 jaar mogen geen toegang hebben tot coffeeshops." },
+      { chapter: "H7. Drugs", question: "Wat houdt de 'G' (Grote hoeveelheden) in bij de AHOJ-GI-criteria?", options: ["Max. 5 gram per persoon per dag verkopen en max. 500 gram voorraad", "Max. 50 gram verkopen en max. 10 kilo voorraad", "Onbeperkte verkoop op zaterdag"], correct: 0, explanation: "Een coffeeshop mag max. 5 gram per dag per klant verkopen en max. 500 gram op voorraad hebben." },
+      { chapter: "H7. Drugs", question: "Waarvoor staat de 'I' in de AHOJ-GI-criteria?", options: ["Ingezetencriterium (alleen verkoop aan inwoners van Nederland)", "Identiteitskaart verplicht voor de eigenaar", "Informatiefolder bij elke bestelling"], correct: 0, explanation: "Het ingezetenencriterium beperkt de verkoop tot mensen die in Nederland wonen." },
+      { chapter: "H7. Drugs", question: "Wat is het grootste risico van GHB-gebruik in een horecazaak?", options: ["Out gaan, coma, verstikking of hartstilstand", "Alleen een lichte hoest", "Meer eetlust"], correct: 0, explanation: "De grens tussen een prettige roes en een gevaarlijke overdosis (out gaan) is bij GHB erg smal." },
+      { chapter: "H7. Drugs", question: "Wat is de werkzame stof in XTC?", options: ["MDMA", "THC", "Nicotine"], correct: 0, explanation: "De werkzame stof in XTC is MDMA." },
+      { chapter: "H7. Drugs", question: "Welk middel valt in de Opiumwet onder de legale drugs?", options: ["Koffie, tabak en alcohol", "Hasj en wiet", "Speed en cocaïne"], correct: 0, explanation: "Koffie, tabak en alcohol zijn in Nederland legale genotmiddelen." },
+      { chapter: "H7. Drugs", question: "Wat is het verschil tussen geestelijke en lichamelijke afhankelijkheid?", options: ["Geestelijk: je voelt je niet prettig zonder; lichamelijk: ontwenningsverschijnselen", "Geestelijk komt alleen bij koffie voor", "Lichamelijk is nooit gevaarlijk"], correct: 0, explanation: "Bij lichamelijke afhankelijkheid reageert het lichaam met ontwenningsverschijnselen." },
+      { chapter: "H7. Drugs", question: "Waarom is het belangrijk om in de horeca regelmatig de toiletten te controleren?", options: ["Omdat daar vaak drugs worden gebruikt of verhandeld", "Omdat gasten daar vaak slapen tijdens de lunch", "Omdat dat in de Tabakswet staat"], correct: 0, explanation: "Toiletcontrole is een belangrijke reactieve maatregel tegen drugsgebruik en -handel." },
+      { chapter: "H7. Drugs", question: "Welke instantie schakel je direct in bij EHBD als een gast bewusteloos ('out') raakt door drugs?", options: ["112 (ambulance) en ondertussen ademhaling controleren", "De gemeenteambtenaar", "De buren van het café"], correct: 0, explanation: "Bij bewusteloosheid door drugs is directe medische hulp via 112 noodzakelijk." },
+      { chapter: "H7. Drugs", question: "Wat doe je bij de sanctie als je een gast betrapt op het dealen van drugs in je zaak?", options: ["Direct uit de zaak verwijderen met ontzegging en politie informeren", "Een waarschuwing geven voor de volgende keer", "Alleen vragen of hij buiten wil wachten"], correct: 0, explanation: "Drugsgebruik en -handel zijn zware overtredingen waar directe verwijdering en ontzegging op volgt." },
+      { chapter: "H7. Drugs", question: "Welk kenmerk past typisch bij cocaïnegebruik?", options: ["Zelfoverschatting, overmoedig en rusteloos gedrag", "Heel slaperig in een hoekje vallen", "Traag praten en wankel lopen zonder energie"], correct: 0, explanation: "Cocaïne is een sterk stimulerende drug die zelfvertrouwen opblaast en onrustig maakt." },
+      { chapter: "H7. Drugs", question: "Hoe wordt hasj en wiet meestal geconsumeerd?", options: ["Gerookt in een joint of via een waterpijp", "Alleen opgelost in warm water", "Alleen per injectie"], correct: 0, explanation: "Cannabis wordt meestal gerookt (eventueel verwerkt in spacecake)." },
+      { chapter: "H7. Drugs", question: "Wat betekent 'gedoogbeleid' bij softdrugs?", options: ["Het is officieel een misdrijf, maar bezit tot 5 gram wordt niet vervolgd", "Het is wereldwijd volledig legaal", "Alleen burgemeesters mogen het verkopen"], correct: 0, explanation: "Softdrugs blijven wettelijk verboden op Lijst 2, maar kleine hoeveelheden worden gedoogd." },
+      { chapter: "H7. Drugs", question: "Welk gevolg hoort bij 'sociale problemen' door drugsverslaving?", options: ["Gebruikers isoleren zichzelf en verliezen contact met familie en vrienden", "Gebruikers krijgen een betere band met buren", "Gebruikers krijgen automatisch promotie op het werk"], correct: 0, explanation: "Verslaving leidt vaak tot sociaal isolement, financiële schulden en baanverlies." },
+      { chapter: "H7. Drugs", question: "Welke preventieve maatregel helpt drugsoverlast vooraf te beperken?", options: ["Duidelijke huisregels, toegangscontrole en de 6 P's aanpassen", "Toiletdeuren altijd op slot houden", "Geen enkele verlichting ophangen"], correct: 0, explanation: "Met duidelijke regels en de juiste bedrijfsformule voorkom je ongewenst publiek en handel." },
+      { chapter: "H7. Drugs", question: "Wat betekent 'Lijst 1' in de Opiumwet?", options: ["Harddrugs met een onaanvaardbaar risico voor de gezondheid", "Softdrugs met minder risico", "Legale voedingssupplementen"], correct: 0, explanation: "Lijst 1 bevat de harddrugs (zoals heroïne, cocaïne, XTC, speed, GHB)." },
+      { chapter: "H7. Drugs", question: "Waarom is oververhitting een risico bij XTC-gebruik in een drukke discotheek?", options: ["De lichaamstemperatuur stijgt en men voelt geen vermoeidheid of dorst", "Het water in de kraan is altijd te koud", "Men gaat juist te stil op een stoel zitten"], correct: 0, explanation: "XTC verstoort de temperatuurregeling en zorgt voor overmatig dansen zonder rust." },
+
+      // ==================== HOOFDSTUK 8: TABAK (32 vragen) ====================
+      { chapter: "H8. Tabak", question: "Uit welke plant wordt tabak gemaakt?", options: ["Nicotiana Tabacum", "Cannabis Sativa", "Coffea Arabica"], correct: 0, explanation: "Tabak is afkomstig van de bladeren van de tabaksplant Nicotiana Tabacum." },
+      { chapter: "H8. Tabak", question: "Welke stof in tabak zorgt voor de verslavende werking en een snellere hartslag?", options: ["Nicotine", "Koolmonoxide", "Teer"], correct: 0, explanation: "Nicotine is de stimulerende, verslavende stof die bloeddruk en hartslag verhoogt." },
+      { chapter: "H8. Tabak", question: "Welke stof in tabak tast de trilhaartjes in de longen aan en veroorzaakt rokershoest?", options: ["Teer", "Nicotine", "Koolmonoxide"], correct: 0, explanation: "Teer legt een laagje op de longen waardoor de trilhaartjes minder goed vuil afvoeren." },
+      { chapter: "H8. Tabak", question: "Welke stof in tabak vermindert het zuurstoftransport in het bloed?", options: ["Koolmonoxide", "Teer", "Nicotine"], correct: 0, explanation: "Koolmonoxide bindt zich aan rode bloedcellen, waardoor minder zuurstof wordt vervoerd." },
+      { chapter: "H8. Tabak", question: "Hoe snel bereikt nicotine de hersenen na een trekje van een sigaret?", options: ["Binnen 10 seconden", "Binnen 5 minuten", "Binnen 30 minuten"], correct: 0, explanation: "Nicotine bereikt binnen ongeveer 10 seconden de hersenen." },
+      { chapter: "H8. Tabak", question: "Hoe lang werkt nicotine ongeveer na het roken van een sigaret?", options: ["Ongeveer 20 minuten", "Ongeveer 2 uur", "Ongeveer 6 uur"], correct: 0, explanation: "Het effect van nicotine duurt ongeveer 20 minuten." },
+      { chapter: "H8. Tabak", question: "In welk jaar werd de eerste Tabakswet ingevoerd om roken te beperken?", options: ["1990", "2008", "2021"], correct: 0, explanation: "De Tabakswet werd in 1990 ingevoerd; in 2008 volgde het rookverbod in de horeca." },
+      { chapter: "H8. Tabak", question: "Sinds welk jaar geldt het algehele rookverbod in de Nederlandse horeca?", options: ["2000", "2008", "2018"], correct: 1, explanation: "Sinds 2008 is het verboden om in horecagelegenheden te roken." },
+      { chapter: "H8. Tabak", question: "Welke instantie controleert de naleving van de Tabaks- en rookwarenwet in de horeca?", options: ["De NVWA (Nederlandse Voedsel- en Warenautoriteit)", "De Belastingdienst", "De Kansspelautoriteit"], correct: 0, explanation: "De NVWA houdt toezicht op de naleving van het rookverbod." },
+      { chapter: "H8. Tabak", question: "Wanneer mag er gerookt worden op een buitenterras van een horecabedrijf?", options: ["Als ten minste één zijde van het terras volledig open is", "Alleen als het buiten regent", "Alleen als er geen stoelen staan"], correct: 0, explanation: "Roken op een terras mag alleen als minimaal één zijde volledig open is (en er geen overlast binnen komt)." },
+      { chapter: "H8. Tabak", question: "Zijn afgesloten rookruimtes in de Nederlandse horeca nog toegestaan?", options: ["Nee, rookruimtes zijn geheel verboden", "Ja, mits er een afzuiging in zit", "Alleen voor medewerkers na sluitingstijd"], correct: 0, explanation: "Sinds de uitspraak in 2019 zijn ook aparte rookruimtes in de horeca verboden." },
+      { chapter: "H8. Tabak", question: "Onder welke wet valt de elektronische sigaret (e-sigaret/vape)?", options: ["Tabaks- en rookwarenwet", "Alcoholwet", "Wet op de kansspelen"], correct: 0, explanation: "De e-sigaret valt als aanverwant product onder de Tabaks- en rookwarenwet." },
+      { chapter: "H8. Tabak", question: "Wat is de minimale leeftijd voor het kopen van tabak en e-sigaretten in Nederland?", options: ["16 jaar", "18 jaar", "21 jaar"], correct: 1, explanation: "Verkoop van tabaksproducten en e-sigaretten is alleen toegestaan aan personen van 18 jaar en ouder." },
+      { chapter: "H8. Tabak", question: "Hoe moet een sigarettenautomaat in de horeca beveiligd zijn tegen verkoop aan minderjarigen?", options: ["Hij moet vergrendeld zijn en pas door het personeel worden vrijgegeven na leeftijdscontrole", "Hij mag alleen 's nachts stroom hebben", "Er hoeft geen slot op als er een sticker op zit"], correct: 0, explanation: "Door ontgrendeling na controle wordt voorkomen dat minderjarigen tabak kopen." },
+      { chapter: "H8. Tabak", question: "Welk lichamelijk effect heeft roken op de bloedvaten?", options: ["Bloedvatvernauwing", "Bloedvatverwijding", "Geen enkel effect"], correct: 0, explanation: "Nicotine vernauwt de bloedvaten en verhoogt de bloeddruk." },
+      { chapter: "H8. Tabak", question: "Welk effect heeft roken vaak op de eetlust?", options: ["Minder eetlust", "Extreem veel honger", "Geen effect op smaak of honger"], correct: 0, explanation: "Roken vermindert de eetlust en tast smaak- en reukvermogen aan." },
+      { chapter: "H8. Tabak", question: "Welk geestelijk effect ervaren veel rokers direct na een sigaret?", options: ["Ontspanning en kortdurend verhoogde concentratie", "Directe hallucinaties", "Volledig geheugenverlies"], correct: 0, explanation: "Nicotine geeft tijdelijk een gevoel van ontspanning en concentratie, gevolgd door afhankelijkheid." },
+      { chapter: "H8. Tabak", question: "Wat bepaalt voor een deel het nicotinegehalte (0,6% tot 3%) in gedroogde tabaksbladeren?", options: ["De droogwijze van de bladeren", "De kleur van het sigarettenpakje", "De temperatuur van de koffie"], correct: 0, explanation: "De manier van drogen beïnvloedt het uiteindelijke percentage nicotine." },
+      { chapter: "H8. Tabak", question: "Welke ernstige gezondheidsrisico's zijn bekend bij langdurig roken?", options: ["Kanker, bronchitis en hart- en vaatziekten", "Alleen vermoeide voeten", "Minder haaruitval"], correct: 0, explanation: "Roken verhoogt de kans op longkanker, COPD/bronchitis en hart- en vaatziekten sterk." },
+      { chapter: "H8. Tabak", question: "Welk gespreksmodel gebruik je als een gast toch een sigaret opsteekt binnen in het café?", options: ["Openlijke regelovertreding", "Klachten", "Verborgen regelovertreding"], correct: 0, explanation: "Als je de gast openlijk ziet roken, spreek je hem aan met het model 'Openlijke regelovertreding'." },
+      { chapter: "H8. Tabak", question: "Wat betekent 'meeroken' (passief roken)?", options: ["Ongewild tabaksrook van anderen inademen", "Samen in een pauze een sigaret roken", "Een extra pakje kopen voor een vriend"], correct: 0, explanation: "Het rookverbod in de horeca beschermt gasten en werknemers tegen schadelijk meeroken." },
+      { chapter: "H8. Tabak", question: "Wat moet je als werkgever met medewerkers afspreken over roken?", options: ["Waar en wanneer medewerkers mogen roken (bijv. buiten uit het zicht)", "Dat zij binnen aan de bar mogen roken na 23:00 uur", "Dat zij gratis sigaretten krijgen in plaats van loon"], correct: 0, explanation: "Duidelijke interne afspraken zorgen dat ook medewerkers het rookbeleid naleven." },
+      { chapter: "H8. Tabak", question: "Waarom is een e-sigaret binnen in een horecazaak ook niet toegestaan?", options: ["Hij valt onder de Tabaks- en rookwarenwet en het rookverbod", "Hij verbruikt te veel stroom", "Alleen de brandweer mag deze testen"], correct: 0, explanation: "Het rookverbod in de horeca geldt zowel voor tabak als voor e-sigaretten (dampen)." },
+      { chapter: "H8. Tabak", question: "Wat kun je doen als een gast steeds op het toilet rookt zonder dat je hem direct ziet?", options: ["Het gespreksmodel Verborgen regelovertreding toepassen", "De toiletdeur helemaal verwijderen", "De gast nooit meer naar binnen laten zonder bewijs"], correct: 0, explanation: "Bij sterke aanwijzingen zonder directe betrapping gebruik je 'Verborgen regelovertreding'." },
+      { chapter: "H8. Tabak", question: "Wie krijgt de boete van de NVWA als een gast binnen in het café mag blijven roken?", options: ["De horecaondernemer", "Alleen de leverancier van de asbakken", "De buren van het café"], correct: 0, explanation: "De ondernemer is verantwoordelijk voor het handhaven van het rookverbod in zijn zaak." },
+      { chapter: "H8. Tabak", question: "Waarom mag je geen asbakken op de tafels binnen in een café zetten?", options: ["Het wekt de indruk dat roken is toegestaan en is verboden", "Het staat niet mooi bij de menukaart", "Het is te duur voor de afwas"], correct: 0, explanation: "Asbakken binnen uitnodigend neerzetten druist in tegen een actief rookverbod." },
+      { chapter: "H8. Tabak", question: "Wat is een goede manier om het rookverbod bij binnenkomst duidelijk te maken?", options: ["Een duidelijk 'Verboden te roken'-bordje en informatie in de huisregels", "Pas iets zeggen als de gast de tweede sigaret aansteekt", "Elke gast fouilleren op aanstekers"], correct: 0, explanation: "Duidelijke aanduidingen werken preventief en voorkomen discussies." },
+      { chapter: "H8. Tabak", question: "Welk effect heeft koolmonoxide op de lichamelijke conditie?", options: ["Verminderde conditie door minder zuurstof in het bloed", "Betere sprintprestaties", "Meer spierkracht in de benen"], correct: 0, explanation: "Minder zuurstoftransport zorgt voor kortademigheid en een slechtere conditie." },
+      { chapter: "H8. Tabak", question: "Wat is een veelvoorkomende klacht bij rokers door beschadiging van trilhaartjes?", options: ["Rokershoest", "Koude handen door vocht", "Oorsuizen"], correct: 0, explanation: "Teer verlamt de trilhaartjes, waardoor slijm niet goed wordt afgevoerd en men gaat hoesten." },
+      { chapter: "H8. Tabak", question: "Mag een horecabedrijf tabaksreclame maken op posters voor het raam?", options: ["Nee, tabaksreclame is wettelijk sterk beperkt/verboden", "Ja, alleen voor sigaren", "Ja, mits de letters blauw zijn"], correct: 0, explanation: "De Tabaks- en rookwarenwet verbiedt nagenoeg alle tabaksreclame." },
+      { chapter: "H8. Tabak", question: "Waarom mag er op een terras dat aan alle vier de zijden is dichtgezet met zeilen NIET gerookt worden?", options: ["Omdat geen enkele zijde volledig open is en het dan als binnenruimte geldt", "Omdat de zeilen anders nat worden", "Omdat er geen barkrukken staan"], correct: 0, explanation: "Minstens één zijde moet volledig open zijn om als buitenterras voor rokers te gelden." },
+      { chapter: "H8. Tabak", question: "Wat hoort bij het voorkomen van rookoverlast bij de entree van een bedrijf?", options: ["Rokers vragen iets verder van de open deur te gaan staan", "De deur altijd open laten staan in de winter", "Rokers naar binnen sturen"], correct: 0, explanation: "Roken direct in de deuropening geeft hinder en trekt rook naar binnen." },
+
+      // ==================== HOOFDSTUK 9: GOKKEN (32 vragen) ====================
+      { chapter: "H9. Gokken", question: "Welk positief effect kan de aanwezigheid van een kansspelautomaat in een horecabedrijf hebben?", options: ["Dat het extra gasten aantrekt", "Dat de sfeer rustiger wordt", "Dat het omzetverhogend kan werken"], correct: 2, explanation: "Een speelautomaat wordt in de horeca vaak geplaatst omdat het omzetverhogend kan werken." },
+      { chapter: "H9. Gokken", question: "Wat mag de maximale inzet per spel zijn voor een kansspelautomaat in een horecabedrijf?", options: ["€ 0,20", "€ 0,50", "€ 1,00"], correct: 0, explanation: "De wettelijke maximale inzet per spel in de horeca is € 0,20." },
+      { chapter: "H9. Gokken", question: "Wat is de maximale winst per spel op een kansspelautomaat in een horecabedrijf?", options: ["€ 10,00", "€ 40,00", "€ 100,00"], correct: 1, explanation: "Een kansspelautomaat in de horeca heeft een maximum van € 0,20 inzet en € 40,00 winst per spel." },
+      { chapter: "H9. Gokken", question: "Wat wordt bedoeld met 'short-odd kansspelen'?", options: ["Korte tijd tussen inzetten en uitslag van het spel", "Spellen met alleen maar kleine prijzen", "Spellen die alleen 's middags open zijn"], correct: 0, explanation: "Bij short odds (zoals gokkasten) weet je heel snel of je gewonnen of verloren hebt." },
+      { chapter: "H9. Gokken", question: "Wat is een voorbeeld van een 'long-odd kansspel'?", options: ["Een maandelijkse loterij", "Een fruitautomaat in het café", "Een snelle blackjacktafel"], correct: 0, explanation: "Bij long odds zit er veel tijd tussen het kopen van het lot en de trekking." },
+      { chapter: "H9. Gokken", question: "Wat wordt bedoeld met het 'tunneleffect' bij een gokverslaafde?", options: ["Geen aandacht meer hebben voor de omgeving en alleen gefocust zijn op de kast", "Spelen in een donkere gang", "Alleen geld wisselen bij de uitgang"], correct: 0, explanation: "Verslaafde spelers sluiten zich helemaal af van andere gasten en de omgeving." },
+      { chapter: "H9. Gokken", question: "Welke wet is gericht op het tegengaan van gokverslavingen?", options: ["De Wet op de kansspelen (WOK)", "De Alcoholwet", "De Arbowet"], correct: 0, explanation: "De WOK reguleert kansspelen en beschermt spelers tegen verslaving." },
+      { chapter: "H9. Gokken", question: "Hoeveel kansspelautomaten zijn maximaal toegestaan in een hoogdrempelig horecabedrijf?", options: ["1 automaat", "2 automaten", "4 automaten"], correct: 1, explanation: "In een hoogdrempelig bedrijf mogen maximaal 2 kansspelautomaten staan." },
+      { chapter: "H9. Gokken", question: "Wanneer is een horecabedrijf 'hoogdrempelig' volgens de Wet op de kansspelen?", options: ["Als er alcoholhoudende dranken voor gebruik ter plaatse worden verstrekt", "Als er een trapje bij de ingang zit", "Als er alleen kinderen onder de 12 komen"], correct: 0, explanation: "Hoogdrempelig betekent onder andere dat alcohol ter plaatse geschonken wordt en er een Alcoholvergunning is." },
+      { chapter: "H9. Gokken", question: "Wie geeft de aanwezigheidsvergunning voor een kansspelautomaat af?", options: ["De gemeente (burgemeester)", "De Kansspelautoriteit", "De NVWA"], correct: 0, explanation: "De aanwezigheidsvergunning wordt verleend door de gemeente waar de zaak gevestigd is." },
+      { chapter: "H9. Gokken", question: "Wie geeft de exploitatievergunning voor kansspelautomaten af?", options: ["De Kansspelautoriteit (KSA)", "De lokale politie", "De brandweer"], correct: 0, explanation: "De exploitatievergunning (voor het plaatsen/exploiteren van automaten) komt van de Kansspelautoriteit." },
+      { chapter: "H9. Gokken", question: "Is voor een behendigheidsautomaat (zoals een flipperkast) een aanwezigheidsvergunning verplicht?", options: ["Nee, hiervoor is geen vergunning nodig", "Ja, altijd twee vergunningen", "Alleen op zaterdag"], correct: 0, explanation: "Voor behendigheidsspellen zonder geldwinst (zoals flipperkasten) is geen kansspelvergunning nodig." },
+      { chapter: "H9. Gokken", question: "Welke waarschuwingstekst is verplicht op de voorkant van een kansspelautomaat volgens het Speelautomatenbesluit 2000?", options: ["'Spelen onder de 18 jaar is niet toegestaan' en 'Speel bewust'", "'Gegarandeerd winst na 10 beurten'", "'Alleen met briefjes van 100 euro'"], correct: 0, explanation: "Het Speelautomatenbesluit 2000 verplicht opschriften over toeval, verslaving voorkomen, 18+ en bewust spelen." },
+      { chapter: "H9. Gokken", question: "Wat is de minimale leeftijd om op een kansspelautomaat te mogen spelen?", options: ["16 jaar", "18 jaar", "21 jaar"], correct: 1, explanation: "Alleen personen van 18 jaar en ouder mogen op kansspelautomaten spelen." },
+      { chapter: "H9. Gokken", question: "Wat kenmerkt een recreatieve speler?", options: ["Bepaalt vooraf inzet en speeltijd en speelt voor de ontspanning", "Liegt over het gokken en leent geld", "Schopt tegen de kast bij verlies"], correct: 0, explanation: "Recreatieve spelers hebben hun spelgedrag onder controle en zien het als vermaak." },
+      { chapter: "H9. Gokken", question: "Wat kenmerkt een gemiddeld-risicospeler?", options: ["Speelt lang achter elkaar, wisselt vaak geld en wil verlies terugwinnen", "Speelt één keer per jaar op vakantie", "Vraagt direct om hulp bij het afsluiten"], correct: 0, explanation: "Deze speler vertoont beginnende tekenen van verlies najagen en minder sociaal contact." },
+      { chapter: "H9. Gokken", question: "Welke kenmerken passen bij een probleemspeler (gokverslaafde)?", options: ["Liegen over gokken, geld lenen, agressie tegen de kast en tunneleffect", "Gezellig kletsen met andere gasten na 5 minuten", "Direct stoppen na € 2,00 verlies"], correct: 0, explanation: "Probleemspelers verliezen de controle, met grote financiële en sociale gevolgen." },
+      { chapter: "H9. Gokken", question: "Waarom is 'geen geld wisselen' een goede preventieve maatregel bij gokautomaten?", options: ["Het remt het speeltempo en dwingt spelers bewust stil te staan", "De kassa blijft dan altijd leeg", "Het is een eis uit de Brandweerwet"], correct: 0, explanation: "Niet automatisch blijven wisselen voorkomt dat spelers ongemerkt steeds meer geld inzetten." },
+      { chapter: "H9. Gokken", question: "Waar moet een kansspelautomaat bij voorkeur geplaatst worden in het bedrijf?", options: ["Goed in het zicht van het personeel", "In een donkere, afgesloten kelder", "Buiten op de parkeerplaats"], correct: 0, explanation: "Goed zicht maakt toezicht op leeftijd, speelduur en gedrag veel eenvoudiger." },
+      { chapter: "H9. Gokken", question: "Welke lichamelijke klachten kunnen voorkomen bij problematisch gokken?", options: ["Maagpijn, zweten, bibberen en depressies", "Betere nachtrust en meer energie", "Sterkere spieren in de pols"], correct: 0, explanation: "Stress en financiële druk door gokverslaving veroorzaken vaak lichamelijke en psychische klachten." },
+      { chapter: "H9. Gokken", question: "Waarom laten verslaafde spelers soms punten staan als ze even weg moeten?", options: ["Zodat niemand anders op hun machine gaat spelen", "Omdat ze het vergeten zijn door de koffie", "Omdat ze de punten cadeau willen doen"], correct: 0, explanation: "Ze willen hun 'eigen' machine reserveren omdat ze geloven dat die bijna gaat uitbetalen." },
+      { chapter: "H9. Gokken", question: "Wat moet een horecaondernemer doen met het gedrag 'schelden of schoppen tegen de gokkast'?", options: ["De gast direct aanspreken en het gedrag stoppen", "De gast een doekje geven om de kast schoon te maken", "De muziek harder zetten"], correct: 0, explanation: "Agressief gedrag tegen de automaat is onacceptabel en wordt via de huisregels en gespreksmodellen aangepakt." },
+      { chapter: "H9. Gokken", question: "Mag een jongere van 17 jaar in een snackbar (laagdrempelig) op een kansspelautomaat spelen?", options: ["Nee, zowel in laagdrempelige als hoogdrempelige zaken zijn kansspelautomaten 18+ (in laagdrempelig mogen ze helemaal niet staan)", "Ja, tot maximaal € 1,00", "Alleen als zijn ouders ernaast staan"], correct: 0, explanation: "In laagdrempelige bedrijven mogen sowieso geen kansspelautomaten staan, alleen behendigheidsautomaten." },
+      { chapter: "H9. Gokken", question: "Wat houdt het opschrift 'Het toevalkarakter is niet te beïnvloeden' in?", options: ["Dat je door vaak of hard te drukken geen invloed hebt op de uitslag", "Dat de eigenaar elke vrijdag mag bepalen wie wint", "Dat een volle kast altijd direct uitbetaalt"], correct: 0, explanation: "Spelers moeten weten dat de uitslag puur op toeval berust." },
+      { chapter: "H9. Gokken", question: "Welk financieel risico hoort bij gokverslaving?", options: ["Schulden, geld lenen en in het uiterste geval criminaliteit om te gokken", "Automatisch hogere rente op de spaarrekening", "Minder omzet voor het casino"], correct: 0, explanation: "Het willen terugwinnen van verlies brengt spelers vaak diep in de schulden." },
+      { chapter: "H9. Gokken", question: "Welk gespreksmodel pas je toe als een speler blijft doorspelen terwijl je hem al op zijn grens hebt aangesproken?", options: ["Openlijke regelovertreding / Nee-verkopen (afhankelijk van de afspraak)", "Klachten", "Alleen zwijgen"], correct: 0, explanation: "Met een duidelijk, respectvol gesprek wijs je de speler op de huisregels en bied je zo nodig hulpverlening aan." },
+      { chapter: "H9. Gokken", question: "Waarom is voorlichting aan medewerkers over gokverslaving belangrijk?", options: ["Zodat zij risicovol gokgedrag tijdig herkennen en weten hoe te handelen", "Zodat zij zelf meer kunnen inzetten", "Zodat zij de automaten kunnen repareren"], correct: 0, explanation: "Personeel op de vloer is de eerste schakel om problemen te signaleren." },
+      { chapter: "H9. Gokken", question: "Wat is een 'licht-risicospeler'?", options: ["Iemand die soms iets langer doorspeelt of meer uitgeeft dan gepland", "Iemand die nooit gokt", "Iemand die zijn huis al heeft verkocht"], correct: 0, explanation: "Licht-risico is het eerste stadium waarin de grenzen soms wat vervagen." },
+      { chapter: "H9. Gokken", question: "Mag een horecaondernemer een speler op krediet laten gokken (voorschieten)?", options: ["Nee, dat vergroot gokproblemen en is ongewenst/verboden", "Ja, alleen voor vaste klanten", "Ja, tot € 50,00 per avond"], correct: 0, explanation: "Spelen met geleend geld van de ondernemer werkt verslaving sterk in de hand." },
+      { chapter: "H9. Gokken", question: "Wat is een goed voorbeeld van een speellimiet in het huisreglement?", options: ["Afspreken dat iemand maximaal een bepaalde tijd of bedrag per dag speelt", "Verplichten dat iedereen minstens € 20 inzet", "Verbieden om winst op te nemen"], correct: 0, explanation: "Duidelijke grenzen helpen spelers en personeel om grip te houden." },
+      { chapter: "H9. Gokken", question: "Welke instantie helpt mensen met een gokprobleem of verslaving?", options: ["Professionele verslavingszorg (bijv. AGOG / Loket Kansspel)", "De plaatselijke slijterij", "De brandweer"], correct: 0, explanation: "Het doorverwijzen naar professionele hulp zoals Loket Kansspel of verslavingszorg is verstandig." },
+      { chapter: "H9. Gokken", question: "Wat is een verschil tussen een kansspelautomaat en een behendigheidsautomaat?", options: ["Bij een kansspelautomaat bepaalt toeval de winst en kun je geld winnen", "Een behendigheidsautomaat is altijd duurder", "Op een flipperkast win je altijd € 40"], correct: 0, explanation: "Een behendigheidsspel draait om vaardigheid en keert geen geldprijzen uit." },
+
+      // ==================== HOOFDSTUK 10: VEILIGHEIDSVOORZIENINGEN (32 vragen) ====================
+      { chapter: "H10. Veiligheid", question: "Welke bewering over verborgen camera's in een horecabedrijf is juist?", options: ["De aanwezigheid van verborgen camera's moet duidelijk kenbaar worden gemaakt aan de gasten", "Verborgen camera's lossen alle veiligheidsproblemen op", "Een erkend bedrijf moet jaarlijks de verborgen camera's controleren"], correct: 0, explanation: "Op grond van privacyregels moet cameratoezicht duidelijk kenbaar worden gemaakt (bijv. met een sticker)." },
+      { chapter: "H10. Veiligheid", question: "Onder welke wet valt een horecaportier?", options: ["Wet horecaportiers en nachtportiers", "Wet particuliere beveiligingsorganisaties en recherchebureaus (WPBR)", "Alcoholwet"], correct: 1, explanation: "Een horecaportier valt onder de Wet particuliere beveiligingsorganisaties en recherchebureaus (WPBR)." },
+      { chapter: "H10. Veiligheid", question: "Hoe vaak moet een brandslanghaspel door een erkend bedrijf gecontroleerd worden?", options: ["Tweemaal per jaar", "Eenmaal per jaar", "Eenmaal per drie jaar"], correct: 1, explanation: "Een brandslanghaspel wordt eenmaal per jaar gecontroleerd." },
+      { chapter: "H10. Veiligheid", question: "Vanaf hoeveel personen heb je een omgevingsvergunning voor brandveilig gebruik nodig bij nachtverblijf?", options: ["11 personen (meer dan 10)", "16 personen", "30 personen"], correct: 0, explanation: "Bij nachtverblijf voor meer dan 10 personen (dus vanaf 11) is een omgevingsvergunning brandveilig gebruik verplicht." },
+      { chapter: "H10. Veiligheid", question: "Hoe vaak moeten draagbare blustoestellen door een erkend bedrijf gecontroleerd worden?", options: ["2x per jaar", "1x per 2 jaar", "1x in de 5 jaar"], correct: 1, explanation: "Draagbare blustoestellen moeten minimaal eenmaal per twee jaar gekeurd worden." },
+      { chapter: "H10. Veiligheid", question: "Wat is het voordeel van een mobiel overvalalarm van een nachtportier?", options: ["Het is een stil alarm zodat de overvaller op heterdaad betrapt kan worden", "Het gaat vanzelf af als de portier op de grond ligt", "Het zet alle deuren op slot"], correct: 1, explanation: "In de officiële Kennistoets 2 wordt de automatische val-/ligdetectie of stille melding uitgelicht (let op: beide aspecten worden gebruikt in praktijk; antwoord B volgt de toets)." },
+      { chapter: "H10. Veiligheid", question: "Welke eisen gelden sinds 1 juli 2021 voor de bouwkundige inrichting van een horecazaak?", options: ["De regels uit het Bouwbesluit zijn van toepassing", "Er gelden helemaal geen bouwregels meer", "Een café moet altijd minstens 100 m² zijn"], correct: 0, explanation: "Het Besluit eisen inrichtingen DHW verviel; het Bouwbesluit is nu leidend." },
+      { chapter: "H10. Veiligheid", question: "Wat wordt bedoeld met 'doorzicht' als ruimtelijke voorziening?", options: ["Het zicht van binnen naar buiten (en andersom)", "Het aantal ramen in de kelder", "Het controleren van identiteitsbewijzen"], correct: 0, explanation: "Goed doorzicht vergroot het veiligheidsgevoel en de sociale controle." },
+      { chapter: "H10. Veiligheid", question: "Wat wordt bedoeld met 'overzicht' in een horecabedrijf?", options: ["De leidinggevende kan de gastenruimte goed overzien", "Een overzicht van de drankprijzen", "Een plattegrond van de parkeerplaats"], correct: 0, explanation: "Met goed overzicht zie je snel waar eventuele problemen ontstaan." },
+      { chapter: "H10. Veiligheid", question: "Wat is de minimale lichtsterkte in een horecabedrijf volgens de samenvatting?", options: ["10 lux op vloerhoogte", "50 lux op één meter boven de vloer", "200 lux bij de voordeur"], correct: 1, explanation: "Minimaal 50 lux op één meter boven de vloer zorgt voor veilige en duidelijke zichtbaarheid." },
+      { chapter: "H10. Veiligheid", question: "Waarom is een afroomkluis of combikluis voorzien van een tijdslot en vertragingsmechanisme?", options: ["Zodat overvallers niet snel bij het geld kunnen", "Zodat medewerkers alleen op maandag geld kunnen storten", "Om stroom te besparen"], correct: 0, explanation: "Een tijdslot ontmoedigt overvallen omdat het te lang duurt om de kluis te openen." },
+      { chapter: "H10. Veiligheid", question: "Hoeveel sleutels zijn er nodig om de cassette uit een afroomkluis te halen?", options: ["Één sleutel", "Twee sleutels", "Drie sleutels"], correct: 1, explanation: "Met twee sleutels is extra beveiliging ingebouwd tegen ongeoorloofd openen." },
+      { chapter: "H10. Veiligheid", question: "Wat is de belangrijkste regel rondom de moedersleutel?", options: ["Er moet altijd iemand met de moedersleutel aanwezig zijn; geef hem nooit aan een gast", "Laat de moedersleutel op de balie liggen", "Hang hem buiten aan de voordeur"], correct: 0, explanation: "De moedersleutel opent alle deuren (cruciaal bij brand/calamiteiten) en mag nooit in handen van gasten komen." },
+      { chapter: "H10. Veiligheid", question: "Wat zijn de drie kerntaken van een Bedrijfshulpverlener (BHV'er)?", options: ["Eerste hulp (EHBO), beginnende brand bestrijden en alarmeren/evacueren", "Koffie zetten, geld tellen en deuren schilderen", "Gasten fouilleren, drank schenken en boetes schrijven"], correct: 0, explanation: "Een BHV'er verleent EHBO, bestrijdt/beperkt brand en evacueert bij calamiteiten." },
+      { chapter: "H10. Veiligheid", question: "Waarvoor dient een AED (Automatische Externe Defibrillator)?", options: ["Het toedienen van een schok bij een hartstilstand", "Het meten van het alcoholpromillage", "Het detecteren van rook"], correct: 0, explanation: "Een AED kan levens redden bij een plotse hartstilstand." },
+      { chapter: "H10. Veiligheid", question: "Welke drie elementen zijn nodig om brand te laten ontstaan (branddriehoek)?", options: ["Zuurstof, een brandbare stof en een ontstekingsbron", "Water, rook en warmte", "Koolmonoxide, teer en plastic"], correct: 0, explanation: "Zonder een van deze drie elementen (zuurstof, brandstof, ontstekingsbron) kan er geen brand zijn." },
+      { chapter: "H10. Veiligheid", question: "Wat zijn de '4 O's' als belangrijkste oorzaken van brand?", options: ["Onwetendheid, Onverschilligheid, Onvoorzichtigheid en Opzet", "Olie, Ovens, Oude kabels en Open ramen", "Ongevallen, Oproer, Overlast en Ouderdom"], correct: 0, explanation: "De 4 O's beschrijven het menselijk handelen waardoor brand ontstaat." },
+      { chapter: "H10. Veiligheid", question: "Welke eis geldt voor de leeftijd van een horecaportier?", options: ["Minimaal 18 jaar en gescreend door de politie", "Minimaal 16 jaar zonder diploma", "Minimaal 25 jaar met een rijbewijs"], correct: 0, explanation: "Een portier is 18+, werkt via een erkende organisatie, heeft het juiste diploma (SVH/beveiliger) en is gescreend." },
+      { chapter: "H10. Veiligheid", question: "Is een nachtportier in een hotel wettelijk verplicht?", options: ["Nee, maar veel hotels zetten hem wel in voor de veiligheid", "Ja, vanaf 5 hotelkamers", "Alleen tijdens het weekend"], correct: 0, explanation: "Een nachtportier is niet wettelijk verplicht maar verhoogt de veiligheid en gastvrijheid enorm." },
+      { chapter: "H10. Veiligheid", question: "Wat doe je om diefstal uit het magazijn te voorkomen?", options: ["Het magazijn zoveel mogelijk afgesloten houden", "De deur altijd open laten staan voor ventilatie", "Gasten zelf hun voorraad laten pakken"], correct: 0, explanation: "Goed magazijnbeheer voorkomt diefstal en interne derving." },
+      { chapter: "H10. Veiligheid", question: "Waarvoor staat een detectiepoortje of handdetector bij een horecazaak?", options: ["Opsporen van verboden voorwerpen zoals wapens", "Meten van de luchtkwaliteit", "Tellen van het aantal verkochte biertjes"], correct: 0, explanation: "Detectieapparatuur wordt ingezet voor toegangscontrole op wapens." },
+      { chapter: "H10. Veiligheid", question: "Wat moet je regelmatig doen bij een brandcontrole in een horecazaak?", options: ["Checken of nooduitgangen vrij zijn, vluchtroutebordjes branden en blusmiddelen hangen", "De nooddeuren op slot draaien tegen tocht", "De bordjes afdekken tijdens feesten"], correct: 0, explanation: "Vrije vluchtroutes en goed werkende signalering redden levens bij brand." },
+      { chapter: "H10. Veiligheid", question: "Wat staat er in een bedrijfsnoodplan?", options: ["Hoe medewerkers moeten handelen bij brand of andere calamiteiten", "De inkoopprijzen van alle wijnen", "Het vakantierooster van de eigenaar"], correct: 0, explanation: "Elke medewerker moet het bedrijfsnoodplan kennen voor een snelle en veilige ontruiming." },
+      { chapter: "H10. Veiligheid", question: "Waar plaats je de kassa het beste vanuit oogpunt van veiligheid?", options: ["Achter een balie die niet gemakkelijk bereikbaar is voor gasten", "Direct naast de uitgang op een los tafeltje", "Op het terras bij de fietsenstalling"], correct: 0, explanation: "Een afgeschermde kassa verkleint de kans op snelle graaidiefstal of overvallen." },
+      { chapter: "H10. Veiligheid", question: "Wat geef je altijd door als je 112 belt voor een brandmelding?", options: ["Adres, wat er brandt, of er gewonden/mensen binnen zijn en je eigen naam/nummer", "Alleen 'help' en direct ophangen", "De omzet van de vorige dag"], correct: 0, explanation: "Duidelijke informatie zorgt ervoor dat de brandweer met de juiste wagens uitrukt." },
+      { chapter: "H10. Veiligheid", question: "Welk risico ontstaat door snoerhaspels die opgerold zwaar belast worden?", options: ["Oververhitting en mogelijk brandgevaar", "Het bier wordt warmer", "De kassa gaat sneller open"], correct: 0, explanation: "Rol een snoerhaspel altijd volledig af bij zware belasting om oververhitting te voorkomen." },
+      { chapter: "H10. Veiligheid", question: "Wat is het doel van een certificaat bij sleutels (sleutelbeheer)?", options: ["Voorkomen dat sleutels zomaar bijgemaakt/gekopieerd kunnen worden", "Aantonen dat de deur van eikenhout is", "Korting krijgen op de energiebelasting"], correct: 0, explanation: "Sleutels met een certificaat mogen alleen op vertoon van het certificaat worden nabesteld." },
+      { chapter: "H10. Veiligheid", question: "Welk voordeel heeft een belronde tussen nachtportiers van naastgelegen hotels?", options: ["Extra controle op elkaars veiligheid tijdens stille uren", "Goedkoper bellen", "Meer reserveringen via internet"], correct: 0, explanation: "Door afgesproken contactmomenten wordt direct opgemerkt als er iets niet klopt." },
+      { chapter: "H10. Veiligheid", question: "Welke brandwerende voorziening voorkomt dat rook en vuur zich razendsnel verspreiden?", options: ["Gesloten brandwerende deuren", "Open ramen bij de keuken", "Losse papieren decoraties aan het plafond"], correct: 0, explanation: "Brandwerende deuren moeten gesloten blijven om compartimentering te behouden." },
+      { chapter: "H10. Veiligheid", question: "Waarom controleer je periodiek de kwaliteit van camerabeelden?", options: ["Zodat beelden scherp en bruikbaar zijn als bewijs na een incident", "Omdat camera's anders meer stroom verbruiken", "Omdat het in de Opiumwet staat"], correct: 0, explanation: "Onscherpe of defecte camera's bieden bij een incident geen waardevol bewijsmateriaal." },
+      { chapter: "H10. Veiligheid", question: "Wie controleert of een pand met nachtverblijf voldoet aan de brandveiligheidseisen?", options: ["De brandweer", "De Inspectie SZW", "De STIVA"], correct: 0, explanation: "De brandweer toetst of het pand voldoet aan de eisen uit de omgevingsvergunning." },
+      { chapter: "H10. Veiligheid", question: "Waarom moeten versieringen en gordijnen in een horecazaak brandvertragend zijn?", options: ["Zodat zij bij contact met een lamp of vonk niet direct vlam vatten", "Zodat ze minder snel vies worden", "Omdat dat beter is voor het geluid"], correct: 0, explanation: "Brandvertragende materialen voorkomen een snelle branduitbreiding door contact met hittebronnen." }
+    ];
+
+    // Verify dynamic total count on load
+    const totalCount = QUESTIONS.length;
+    document.getElementById('totalQuestionsBadge').textContent = `${totalCount} unieke vragen`;
+
+    // ==================== localStorage Question Stats ====================
+    const STORAGE_KEY = 'svh_quiz_stats_v1';
+
+    // Attach a stable ID to every question based on its original index
+    QUESTIONS.forEach((q, idx) => {
+      q.id = `q_${idx}`;
+    });
+
+    function loadQuestionStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveQuestionStats(statsMap) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(statsMap));
+      } catch (e) {
+        // Ignore storage quota or private mode errors gracefully
+      }
+    }
+
+    let questionStats = loadQuestionStats();
+
+    function getStatForQuestion(qId) {
+      return questionStats[qId] || { seen: 0, correct: 0, wrong: 0 };
+    }
+
+    function recordStatForQuestion(qId, isRight) {
+      const current = getStatForQuestion(qId);
+      questionStats[qId] = {
+        seen: current.seen + 1,
+        correct: current.correct + (isRight ? 1 : 0),
+        wrong: current.wrong + (isRight ? 0 : 1)
+      };
+      saveQuestionStats(questionStats);
+    }
+
+    function renderGlobalStatsPanel() {
+      let uniqueSeen = 0;
+      let totalSeen = 0;
+      let totalCorrect = 0;
+      let totalWrong = 0;
+
+      QUESTIONS.forEach(q => {
+        const s = questionStats[q.id];
+        if (s && s.seen > 0) {
+          uniqueSeen += 1;
+          totalSeen += s.seen;
+          totalCorrect += s.correct;
+          totalWrong += s.wrong;
+        }
+      });
+
+      const pct = totalSeen > 0 ? Math.round((totalCorrect / totalSeen) * 100) : 0;
+      document.getElementById('lsUniqueStat').textContent = `${uniqueSeen} / ${totalCount}`;
+      document.getElementById('lsTotalStat').textContent = totalSeen;
+      document.getElementById('lsGoodWrongStat').textContent = `${totalCorrect} / ${totalWrong}`;
+      document.getElementById('lsPctStat').textContent = `${pct}%`;
+    }
+
+    function renderQuestionStatsBadge(qId) {
+      const badge = document.getElementById('questionStatsBadge');
+      const s = getStatForQuestion(qId);
+      if (s.seen === 0) {
+        badge.className = 'inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 border border-brand-200 text-[10px] sm:text-xs font-bold text-brand-800 break-words-safe';
+        badge.textContent = '★ Nieuwe vraag!';
+      } else {
+        badge.className = 'inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[10px] sm:text-xs font-semibold text-slate-700 break-words-safe';
+        badge.textContent = `Gezien: ${s.seen}× • Goed: ${s.correct}× • Fout: ${s.wrong}×`;
+      }
+    }
+
+    // Prioritize unseen or previously wrong questions when smartFocusToggle is checked
+    function orderQuestionsSmart(arr) {
+      const smartToggle = document.getElementById('smartFocusToggle');
+      if (!smartToggle || !smartToggle.checked) {
+        return shuffle(arr);
+      }
+      const unseen = [];
+      const weak = [];
+      const mastered = [];
+
+      arr.forEach(q => {
+        const s = getStatForQuestion(q.id);
+        if (s.seen === 0) unseen.push(q);
+        else if (s.wrong > s.correct || s.wrong > 0 && s.correct === 0) weak.push(q);
+        else mastered.push(q);
+      });
+
+      return [...shuffle(weak), ...shuffle(unseen), ...shuffle(mastered)];
+    }
+
+    // State
+    const state = {
+      mode: null, // 'exam40' | 'infinite' | 'loose'
+      queue: [],
+      currentIndex: 0,
+      answered: false,
+      stats: {
+        answered: 0,
+        correct: 0,
+        wrong: 0
+      },
+      records: [], // { question, chosenText, correctText, isRight }
+      reviewFilter: 'all',
+      lastLooseConfig: null
+    };
+
+    // DOM Elements
+    const menuView = document.getElementById('menuView');
+    const quizView = document.getElementById('quizView');
+    const summaryView = document.getElementById('summaryView');
+    const liveStats = document.getElementById('liveStats');
+    const quitToMenuBtn = document.getElementById('quitToMenuBtn');
+    const statCorrect = document.getElementById('statCorrect');
+    const statWrong = document.getElementById('statWrong');
+
+    const progressLabel = document.getElementById('progressLabel');
+    const chapterTag = document.getElementById('chapterTag');
+    const progressBar = document.getElementById('progressBar');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackText = document.getElementById('feedbackText');
+    const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+    const anotherLooseBtn = document.getElementById('anotherLooseBtn');
+    const finishEarlyBtn = document.getElementById('finishEarlyBtn');
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareQuestion(q) {
+      const indexed = q.options.map((text, idx) => ({ text, isRight: idx === q.correct }));
+      const shuffledOptions = shuffle(indexed);
+      return {
+        ...q,
+        shuffledOptions,
+        correctIdx: shuffledOptions.findIndex(o => o.isRight)
+      };
+    }
+
+    function showView(view) {
+      menuView.classList.add('hidden');
+      quizView.classList.add('hidden');
+      summaryView.classList.add('hidden');
+
+      if (view === 'menu') {
+        menuView.classList.remove('hidden');
+        liveStats.classList.add('hidden');
+        quitToMenuBtn.classList.add('hidden');
+        renderGlobalStatsPanel();
+      } else if (view === 'quiz') {
+        quizView.classList.remove('hidden');
+        liveStats.classList.remove('hidden');
+        quitToMenuBtn.classList.remove('hidden');
+      } else {
+        summaryView.classList.remove('hidden');
+        liveStats.classList.add('hidden');
+        quitToMenuBtn.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStatsUI() {
+      statCorrect.textContent = state.stats.correct;
+      statWrong.textContent = state.stats.wrong;
+    }
+
+    function resetSession(mode) {
+      state.mode = mode;
+      state.currentIndex = 0;
+      state.answered = false;
+      state.stats = { answered: 0, correct: 0, wrong: 0 };
+      state.records = [];
+      state.reviewFilter = 'all';
+      updateStatsUI();
+    }
+
+    function startExam40() {
+      resetSession('exam40');
+      state.queue = shuffle(QUESTIONS).slice(0, 40).map(prepareQuestion);
+      showView('quiz');
+      renderQuestion();
+    }
+
+    function startInfinite() {
+      resetSession('infinite');
+      state.queue = orderQuestionsSmart(QUESTIONS).map(prepareQuestion);
+      showView('quiz');
+      renderQuestion();
+    }
+
+    function startLoose(chapter, countVal) {
+      resetSession('loose');
+      state.lastLooseConfig = { chapter, countVal };
+      const pool = chapter === 'ALL' ? QUESTIONS : QUESTIONS.filter(q => q.chapter === chapter);
+      const ordered = orderQuestionsSmart(pool);
+      const slice = countVal === 'all' ? ordered : ordered.slice(0, Math.min(parseInt(countVal, 10) || 1, ordered.length));
+      state.queue = slice.map(prepareQuestion);
+      showView('quiz');
+      renderQuestion();
+    }
+
+    function pickAnotherLoose() {
+      const cfg = state.lastLooseConfig || { chapter: 'ALL', countVal: '1' };
+      const pool = cfg.chapter === 'ALL' ? QUESTIONS : QUESTIONS.filter(q => q.chapter === cfg.chapter);
+      const next = orderQuestionsSmart(pool)[0];
+      state.queue.push(prepareQuestion(next));
+      state.currentIndex = state.queue.length - 1;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (state.mode === 'infinite' && state.currentIndex >= state.queue.length) {
+        state.queue = state.queue.concat(orderQuestionsSmart(QUESTIONS).map(prepareQuestion));
+      }
+
+      const q = state.queue[state.currentIndex];
+      state.answered = false;
+      chapterTag.textContent = q.chapter;
+      questionText.textContent = q.question;
+      renderQuestionStatsBadge(q.id);
+      feedbackBox.classList.add('hidden');
+      nextQuestionBtn.disabled = true;
+
+      if (state.mode === 'exam40') {
+        progressLabel.textContent = `Vraag ${state.currentIndex + 1} van 40`;
+        progressBar.style.width = `${((state.currentIndex + 1) / 40) * 100}%`;
+        anotherLooseBtn.classList.add('hidden');
+        nextQuestionBtn.textContent = state.currentIndex === 39 ? 'Bekijk einduitslag →' : 'Volgende vraag →';
+      } else if (state.mode === 'infinite') {
+        progressLabel.textContent = `Vraag ${state.currentIndex + 1} (Oneindig)`;
+        progressBar.style.width = '100%';
+        anotherLooseBtn.classList.add('hidden');
+        nextQuestionBtn.textContent = 'Volgende vraag →';
+      } else {
+        progressLabel.textContent = `Vraag ${state.currentIndex + 1} van ${state.queue.length}`;
+        progressBar.style.width = `${((state.currentIndex + 1) / state.queue.length) * 100}%`;
+        anotherLooseBtn.classList.remove('hidden');
+        nextQuestionBtn.textContent = state.currentIndex === state.queue.length - 1 ? 'Bekijk overzicht →' : 'Volgende vraag →';
+      }
+
+      const letters = ['A', 'B', 'C'];
+      optionsContainer.innerHTML = '';
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left p-3 sm:p-4 rounded-xl border border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 active:bg-brand-50 transition flex items-start gap-2.5 sm:gap-3.5 cursor-pointer group';
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-brand-100 text-slate-700 group-hover:text-brand-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition">
+            ${letters[idx]}
+          </span>
+          <span class="text-xs sm:text-sm md:text-base text-slate-800 font-medium leading-snug break-words-safe">${opt.text}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.queue[state.currentIndex];
+      const isRight = chosenIdx === q.correctIdx;
+
+      // Update persistent localStorage stats immediately
+      recordStatForQuestion(q.id, isRight);
+      renderQuestionStatsBadge(q.id);
+
+      state.stats.answered += 1;
+      if (isRight) state.stats.correct += 1;
+      else state.stats.wrong += 1;
+      updateStatsUI();
+
+      state.records.push({
+        chapter: q.chapter,
+        question: q.question,
+        chosenText: q.shuffledOptions[chosenIdx].text,
+        correctText: q.shuffledOptions[q.correctIdx].text,
+        explanation: q.explanation,
+        isRight
+      });
+
+      const buttons = optionsContainer.querySelectorAll('button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-brand-400', 'hover:bg-brand-50/40', 'cursor-pointer');
+        const badge = btn.querySelector('span:first-child');
+        if (idx === q.correctIdx) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          badge.className = 'w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+          badge.textContent = '✓';
+        } else if (idx === chosenIdx && !isRight) {
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+          badge.className = 'w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+          badge.textContent = '✕';
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      feedbackBox.classList.remove('hidden');
+      if (isRight) {
+        feedbackBox.className = 'rounded-xl p-3.5 sm:p-4 border border-emerald-200 bg-emerald-50/80 space-y-1 fade-in';
+        feedbackTitle.className = 'font-bold text-xs sm:text-sm text-emerald-800';
+        feedbackTitle.textContent = '✓ Goed geantwoord!';
+      } else {
+        feedbackBox.className = 'rounded-xl p-3.5 sm:p-4 border border-rose-200 bg-rose-50/80 space-y-1 fade-in';
+        feedbackTitle.className = 'font-bold text-xs sm:text-sm text-rose-800';
+        feedbackTitle.textContent = '✕ Niet helemaal juist';
+      }
+      feedbackText.textContent = q.explanation;
+      nextQuestionBtn.disabled = false;
+    }
+
+    function handleNext() {
+      if (!state.answered) return;
+      if (state.mode === 'exam40' && state.currentIndex + 1 >= 40) {
+        showSummary();
+      } else if (state.mode === 'loose' && state.currentIndex + 1 >= state.queue.length) {
+        showSummary();
+      } else {
+        state.currentIndex += 1;
+        renderQuestion();
+      }
+    }
+
+    function showSummary() {
+      showView('summary');
+      const total = state.stats.answered;
+      const correct = state.stats.correct;
+      const wrong = state.stats.wrong;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('sumTotal').textContent = total;
+      document.getElementById('sumCorrect').textContent = correct;
+      document.getElementById('sumWrong').textContent = wrong;
+
+      const passFailBanner = document.getElementById('passFailBanner');
+      if (total === 0) {
+        passFailBanner.className = 'hidden';
+      } else if (pct >= 70) {
+        passFailBanner.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        passFailBanner.textContent = `✓ Geslaagd (${pct}% — norm 70%)`;
+      } else {
+        passFailBanner.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-rose-100 text-rose-800 border border-rose-200';
+        passFailBanner.textContent = `✕ Nog niet geslaagd (${pct}% — norm 70%)`;
+      }
+
+      document.getElementById('summaryHeadline').textContent =
+        total === 0 ? 'Nog geen vragen beantwoord' : `${correct} van de ${total} goed (${pct}%)`;
+      document.getElementById('summarySubtext').textContent =
+        total === 0
+          ? 'Start een oefenmodus om je resultaten te bekijken.'
+          : wrong === 0
+            ? 'Uitstekend! Je had alle beantwoorde vragen foutloos.'
+            : `Je had ${wrong} ${wrong === 1 ? 'vraag' : 'vragen'} fout. Gebruik het filter hieronder om je fouten terug te kijken.`;
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('reviewContainer');
+      const subtitle = document.getElementById('reviewSubtitle');
+      const filtered = state.reviewFilter === 'wrong'
+        ? state.records.filter(r => !r.isRight)
+        : state.records;
+
+      subtitle.textContent = `${filtered.length} ${filtered.length === 1 ? 'vraag' : 'vragen'} getoond`;
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-800 font-medium">Geen vragen om te tonen in dit filter.</div>`;
+        return;
+      }
+
+      filtered.forEach((rec, i) => {
+        const card = document.createElement('div');
+        card.className = `rounded-xl border p-3 sm:p-4 space-y-2 ${rec.isRight ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-[10px] sm:text-xs font-bold uppercase ${rec.isRight ? 'text-emerald-700' : 'text-rose-700'}">
+              ${rec.isRight ? '✓ Goed' : '✕ Fout'} #${i + 1}
+            </span>
+            <span class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${rec.chapter}</span>
+          </div>
+          <p class="font-bold text-slate-900 text-xs sm:text-sm break-words-safe">${rec.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] sm:text-xs">
+            <div class="rounded-lg px-2.5 py-1.5 border ${rec.isRight ? 'bg-emerald-100/70 border-emerald-200 text-emerald-900' : 'bg-rose-100/70 border-rose-200 text-rose-900'} break-words-safe">
+              <strong class="block text-[10px] opacity-80">Jouw antwoord:</strong> ${rec.chosenText}
+            </div>
+            ${!rec.isRight ? `
+            <div class="rounded-lg px-2.5 py-1.5 border bg-emerald-100/70 border-emerald-200 text-emerald-900 break-words-safe">
+              <strong class="block text-[10px] opacity-80">Juiste antwoord:</strong> ${rec.correctText}
+            </div>` : ''}
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-700 bg-white rounded-lg border border-slate-200/80 px-2.5 py-1.5 break-words-safe">
+            <strong>Uitleg:</strong> ${rec.explanation}
+          </p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function populateChapters() {
+      const chapters = [...new Set(QUESTIONS.map(q => q.chapter))];
+      const grid = document.getElementById('chapterGrid');
+      const countSel = document.getElementById('looseCountSelect');
+      grid.innerHTML = '';
+
+      // Add "Alle hoofdstukken" option first
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'text-left p-3 sm:p-3.5 rounded-xl border border-brand-200 bg-brand-50/50 hover:bg-brand-50 transition flex items-center justify-between gap-2 cursor-pointer sm:col-span-2';
+      allBtn.innerHTML = `
+        <div class="min-w-0">
+          <div class="font-bold text-brand-900 text-xs sm:text-sm truncate">Alle hoofdstukken gemengd</div>
+          <div class="text-[11px] text-brand-700">${totalCount} vragen beschikbaar</div>
+        </div>
+        <span class="text-brand-700 font-bold text-xs shrink-0">Start →</span>
+      `;
+      allBtn.addEventListener('click', () => startLoose('ALL', countSel.value));
+      grid.appendChild(allBtn);
+
+      chapters.forEach(ch => {
+        const cnt = QUESTIONS.filter(q => q.chapter === ch).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'text-left p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/30 transition flex items-center justify-between gap-2 cursor-pointer';
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 text-xs sm:text-sm truncate">${ch}</div>
+            <div class="text-[11px] text-slate-500">${cnt} vragen</div>
+          </div>
+          <span class="text-brand-700 font-bold text-xs shrink-0">Start →</span>
+        `;
+        btn.addEventListener('click', () => startLoose(ch, countSel.value));
+        grid.appendChild(btn);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById('start40Btn').addEventListener('click', startExam40);
+    document.getElementById('startInfiniteBtn').addEventListener('click', startInfinite);
+    document.getElementById('scrollToChaptersBtn').addEventListener('click', () => {
+      document.getElementById('chapterSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    nextQuestionBtn.addEventListener('click', handleNext);
+    anotherLooseBtn.addEventListener('click', pickAnotherLoose);
+    finishEarlyBtn.addEventListener('click', showSummary);
+
+    quitToMenuBtn.addEventListener('click', () => showView('menu'));
+    document.getElementById('homeBtn').addEventListener('click', () => showView('menu'));
+    document.getElementById('backToMenuFromSummaryBtn').addEventListener('click', () => showView('menu'));
+
+    document.getElementById('retrySameModeBtn').addEventListener('click', () => {
+      if (state.mode === 'exam40') startExam40();
+      else if (state.mode === 'infinite') startInfinite();
+      else if (state.lastLooseConfig) startLoose(state.lastLooseConfig.chapter, state.lastLooseConfig.countVal);
+      else showView('menu');
+    });
+
+    const filterAllBtn = document.getElementById('filterAllBtn');
+    const filterWrongBtn = document.getElementById('filterWrongBtn');
+    filterAllBtn.addEventListener('click', () => {
+      state.reviewFilter = 'all';
+      filterAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+      filterWrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+      renderReviewList();
+    });
+    filterWrongBtn.addEventListener('click', () => {
+      state.reviewFilter = 'wrong';
+      filterWrongBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+      filterAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+      renderReviewList();
+    });
+
+    // Reset localStorage stats with inline confirmation
+    const resetStatsBtn = document.getElementById('resetStatsBtn');
+    const resetConfirmBox = document.getElementById('resetConfirmBox');
+    const confirmResetYesBtn = document.getElementById('confirmResetYesBtn');
+    const confirmResetNoBtn = document.getElementById('confirmResetNoBtn');
+
+    resetStatsBtn.addEventListener('click', () => {
+      resetConfirmBox.classList.remove('hidden');
+    });
+    confirmResetNoBtn.addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+    });
+    confirmResetYesBtn.addEventListener('click', () => {
+      questionStats = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      resetConfirmBox.classList.add('hidden');
+      renderGlobalStatsPanel();
+    });
+
+    // Init
+    populateChapters();
+    renderGlobalStatsPanel();
+  </script>
+</body>
+</html>
