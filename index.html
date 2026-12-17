@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <title>SVH Sociale Hygiëne — Oefenquiz (320 unieke vragen)</title>
+  <title>SVH Sociale Hygiëne — Oefenquiz &amp; Leermodus (320 vragen)</title>
 
-  <!-- PWA Meta Tags & Inline Icons -->
+  <!-- PWA Meta Tags & Inline SVG Favicon / Apple Touch Icon -->
   <meta name="theme-color" content="#0f766e" />
-  <meta name="description" content="Oefen voor het SVH Sociale Hygiëne examen met 320 unieke A/B/C vragen, proefexamen en offline voortgang." />
+  <meta name="description" content="Oefen voor het SVH Sociale Hygiëne examen met 320 unieke A/B/C vragen, proefexamen, leermodus met flashcards en offline voortgang." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SVH Quiz" />
   <link id="pwaFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='78'%3ESH%3C/text%3E%3C/svg%3E" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='78'%3ESH%3C/text%3E%3C/svg%3E" />
   <link id="pwaAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='78'%3ESH%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -58,10 +59,14 @@
       from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Extreme small screen safety */
+    /* Extreme small screen safety (280px-320px) */
     .break-words-safe {
       overflow-wrap: anywhere;
       word-break: break-word;
+    }
+    /* Flashcard flip effect */
+    .flashcard-face {
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
   </style>
 </head>
@@ -76,7 +81,7 @@
         </div>
         <div class="min-w-0">
           <span class="font-bold text-slate-900 text-xs sm:text-sm block leading-tight truncate">SVH Sociale Hygiëne</span>
-          <span class="text-[10px] sm:text-xs text-slate-500 font-medium block truncate">Officiële 3-keuze oefentoets</span>
+          <span class="text-[10px] sm:text-xs text-slate-500 font-medium block truncate">Oefentoets &amp; Leermodus</span>
         </div>
       </button>
 
@@ -103,7 +108,7 @@
   <!-- Main Content -->
   <main class="flex-1 w-full max-w-4xl mx-auto px-2.5 sm:px-5 py-4 sm:py-7">
 
-    <!-- MENU VIEW -->
+    <!-- ==================== MENU VIEW ==================== -->
     <section id="menuView" class="space-y-4 sm:space-y-6 fade-in">
       <!-- Hero Banner -->
       <div class="bg-gradient-to-br from-brand-900 via-brand-800 to-teal-700 rounded-2xl p-4 sm:p-8 text-white shadow-md">
@@ -122,11 +127,14 @@
           Volledige vragenbank op basis van de officiële SVH-oefenvragen, Kennistoetsen 1 &amp; 2 en de samenvattingen (2023 &amp; 2025). Geoptimaliseerd voor elk scherm, van compacte smartphone tot desktop.
         </p>
         <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button id="openStudyFromHeroBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            <span>📖</span><span>Open Leermodus</span>
+          </button>
           <button id="installAppBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-brand-900 hover:bg-brand-50 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
             <span>📲</span><span>Installeer als app</span>
           </button>
           <button id="openPwaInfoBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
-            <span>ℹ</span><span>App installeren / Offline</span>
+            <span>ℹ</span><span>App / Offline</span>
           </button>
         </div>
       </div>
@@ -187,17 +195,17 @@
         </label>
       </div>
 
-      <!-- 3 Quiz Mode Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      <!-- 4 Mode Cards (3 Quiz + 1 Study) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Mode 1: Proefexamen 40 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-4">
           <div>
             <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 font-extrabold text-sm flex items-center justify-center mb-3">
               40
             </div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Proefexamen (40 vragen)</h2>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Proefexamen (40)</h2>
             <p class="text-xs text-slate-600 leading-relaxed">
-              40 willekeurige unieke vragen. Norm: 28/40 goed (70%). Met compleet eindoverzicht en filter op foute antwoorden.
+              40 willekeurige unieke vragen. Norm: 28/40 goed (70%). Met compleet eindoverzicht en foutenfilter.
             </p>
           </div>
           <button id="start40Btn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-brand-700 hover:bg-brand-800 active:bg-brand-900 text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
@@ -206,14 +214,14 @@
         </div>
 
         <!-- Mode 2: Oneindige Modus -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-4">
           <div>
             <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 font-extrabold text-base flex items-center justify-center mb-3">
               ∞
             </div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Oneindige modus</h2>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Blijf eindeloos dooroefenen zonder herhaling tot alle 320 vragen aan bod zijn geweest. Directe feedback per vraag.
+              Blijf eindeloos dooroefenen zonder directe herhaling tot alle 320 vragen aan bod zijn geweest.
             </p>
           </div>
           <button id="startInfiniteBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
@@ -222,18 +230,34 @@
         </div>
 
         <!-- Mode 3: Losse Vragen -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-4">
           <div>
             <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 font-extrabold text-sm flex items-center justify-center mb-3">
               1+
             </div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Losse vragen / hoofdstuk</h2>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Losse vragen</h2>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Kies een specifiek hoofdstuk (H1 t/m H10) of oefen losse vragen in je eigen tempo met directe toelichting.
+              Kies een specifiek hoofdstuk (H1 t/m H10) of oefen losse vragen in je eigen tempo met uitleg.
             </p>
           </div>
           <button id="scrollToChaptersBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
             Kies hoofdstuk
+          </button>
+        </div>
+
+        <!-- Mode 4: Leermodus -->
+        <div class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-sm flex items-center justify-center mb-3">
+              📖
+            </div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-1">Leermodus</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Moeilijke theorie in overzichtelijke kaarten &amp; flashcards: o.a. A/B/C/D-gedrag, 5 gespreksmodellen en wetgeving.
+            </p>
+          </div>
+          <button id="startStudyBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-xs sm:text-sm transition shadow-sm cursor-pointer">
+            Start leermodus
           </button>
         </div>
       </div>
@@ -261,7 +285,7 @@
       </div>
     </section>
 
-    <!-- QUIZ VIEW -->
+    <!-- ==================== QUIZ VIEW ==================== -->
     <section id="quizView" class="hidden space-y-3 sm:space-y-4 fade-in">
       <!-- Progress Card -->
       <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
@@ -309,7 +333,67 @@
       </div>
     </section>
 
-    <!-- SUMMARY VIEW -->
+    <!-- ==================== STUDY VIEW (LEERMODUS) ==================== -->
+    <section id="studyView" class="hidden space-y-4 fade-in">
+      <!-- Study Header Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] sm:text-xs font-bold mb-1">Leermodus</span>
+            <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Moeilijke theorie &amp; Flashcards</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500">Bestudeer kernbegrippen, A/B/C/D-gedrag, gespreksmodellen en wetteksten in je eigen tempo.</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto shrink-0">
+            <button id="studyTabCardsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer">
+              Theoriekaarten
+            </button>
+            <button id="studyTabFlashBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+              Flashcards
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Chapter Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+          <input id="studySearchInput" type="search" placeholder="Zoek op onderwerp (bijv. A1, C-gedrag, lachgas, BHV)..." class="sm:col-span-2 w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="studyChapterSelect" class="w-full text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Alle onderwerpen</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Theory Cards Container -->
+      <div id="studyCardsPanel" class="space-y-3"></div>
+
+      <!-- Interactive Flashcards Container -->
+      <div id="studyFlashPanel" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+            <span id="flashCounter">Kaart 1 / 1</span>
+            <span id="flashCategory" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] sm:text-xs font-bold"></span>
+          </div>
+
+          <button id="flashcardBox" type="button" class="w-full text-left rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50/80 transition p-4 sm:p-7 min-h-[160px] flex flex-col justify-center gap-2.5 cursor-pointer">
+            <span id="flashSideLabel" class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-indigo-600">Vraag / Begrip — tik om te draaien</span>
+            <div id="flashText" class="text-sm sm:text-lg font-bold text-slate-900 leading-relaxed break-words-safe"></div>
+          </button>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1">
+            <button id="flashPrevBtn" type="button" class="py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer">
+              ← Vorige
+            </button>
+            <button id="flashFlipBtn" type="button" class="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm cursor-pointer">
+              Draai kaart
+            </button>
+            <button id="flashNextBtn" type="button" class="py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer">
+              Volgende →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY VIEW ==================== -->
     <section id="summaryView" class="hidden space-y-4 fade-in">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-7 shadow-sm text-center space-y-3">
         <span id="summaryBadge" class="inline-block px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-brand-50 text-brand-800 border border-brand-200">
@@ -410,7 +494,7 @@
   </div>
 
   <script>
-    // Complete question bank: 320 unique questions (all 3 options: A, B, C)
+    // Complete question bank: 320 unique questions (32 per chapter, all 3 options: A, B, C)
     const QUESTIONS = [
       // ==================== HOOFDSTUK 1: SOCIALE HYGIËNE & WETGEVING (32 vragen) ====================
       { chapter: "H1. Sociale hygiëne", question: "Wat voor type bedrijf is een bed & breakfast?", options: ["een drankverstrekkend bedrijf", "een logiesverstrekkend bedrijf", "een voedselverstrekkend bedrijf"], correct: 1, explanation: "Een bed & breakfast biedt overnachtingen aan en is daarmee een logiesverstrekkend bedrijf." },
@@ -724,7 +808,7 @@
       { chapter: "H10. Veiligheid", question: "Hoe vaak moet een brandslanghaspel door een erkend bedrijf gecontroleerd worden?", options: ["Tweemaal per jaar", "Eenmaal per jaar", "Eenmaal per drie jaar"], correct: 1, explanation: "Een brandslanghaspel wordt eenmaal per jaar gecontroleerd." },
       { chapter: "H10. Veiligheid", question: "Vanaf hoeveel personen heb je een omgevingsvergunning voor brandveilig gebruik nodig bij nachtverblijf?", options: ["11 personen (meer dan 10)", "16 personen", "30 personen"], correct: 0, explanation: "Bij nachtverblijf voor meer dan 10 personen (dus vanaf 11) is een omgevingsvergunning brandveilig gebruik verplicht." },
       { chapter: "H10. Veiligheid", question: "Hoe vaak moeten draagbare blustoestellen door een erkend bedrijf gecontroleerd worden?", options: ["2x per jaar", "1x per 2 jaar", "1x in de 5 jaar"], correct: 1, explanation: "Draagbare blustoestellen moeten minimaal eenmaal per twee jaar gekeurd worden." },
-      { chapter: "H10. Veiligheid", question: "Wat is het voordeel van een mobiel overvalalarm van een nachtportier?", options: ["Het is een stil alarm zodat de overvaller op heterdaad betrapt kan worden", "Het gaat vanzelf af als de portier op de grond ligt", "Het zet alle deuren op slot"], correct: 1, explanation: "In de officiële Kennistoets 2 wordt de automatische val-/ligdetectie of stille melding uitgelicht (let op: beide aspecten worden gebruikt in praktijk; antwoord B volgt de toets)." },
+      { chapter: "H10. Veiligheid", question: "Wat is het voordeel van een mobiel overvalalarm van een nachtportier?", options: ["Het is een stil alarm zodat de overvaller op heterdaad betrapt kan worden", "Het gaat vanzelf af als de portier op de grond ligt", "Het zet alle deuren op slot"], correct: 1, explanation: "In de officiële Kennistoets 2 wordt de automatische val-/ligdetectie uitgelicht als voordeel van een mobiel overvalalarm." },
       { chapter: "H10. Veiligheid", question: "Welke eisen gelden sinds 1 juli 2021 voor de bouwkundige inrichting van een horecazaak?", options: ["De regels uit het Bouwbesluit zijn van toepassing", "Er gelden helemaal geen bouwregels meer", "Een café moet altijd minstens 100 m² zijn"], correct: 0, explanation: "Het Besluit eisen inrichtingen DHW verviel; het Bouwbesluit is nu leidend." },
       { chapter: "H10. Veiligheid", question: "Wat wordt bedoeld met 'doorzicht' als ruimtelijke voorziening?", options: ["Het zicht van binnen naar buiten (en andersom)", "Het aantal ramen in de kelder", "Het controleren van identiteitsbewijzen"], correct: 0, explanation: "Goed doorzicht vergroot het veiligheidsgevoel en de sociale controle." },
       { chapter: "H10. Veiligheid", question: "Wat wordt bedoeld met 'overzicht' in een horecabedrijf?", options: ["De leidinggevende kan de gastenruimte goed overzien", "Een overzicht van de drankprijzen", "Een plattegrond van de parkeerplaats"], correct: 0, explanation: "Met goed overzicht zie je snel waar eventuele problemen ontstaan." },
@@ -753,6 +837,122 @@
       { chapter: "H10. Veiligheid", question: "Waarom moeten versieringen en gordijnen in een horecazaak brandvertragend zijn?", options: ["Zodat zij bij contact met een lamp of vonk niet direct vlam vatten", "Zodat ze minder snel vies worden", "Omdat dat beter is voor het geluid"], correct: 0, explanation: "Brandvertragende materialen voorkomen een snelle branduitbreiding door contact met hittebronnen." }
     ];
 
+    // ==================== LEERMODUS: THEORIEKAARTEN & FLASHCARDS ====================
+    const STUDY_CARDS = [
+      {
+        chapter: "H4. Risicogedrag",
+        title: "A-, B-, C- en D-gedrag (compleet overzicht)",
+        summary: "Op het SVH-examen moet je razendsnel herkennen welk type risicogedrag een gast vertoont en hoe je daarop reageert.",
+        points: [
+          "A1-gedrag (tegenwerkend — excuus): Smoesjes of excuses verzinnen voor eigen gedrag ('Ik wist niet dat je hier niet mocht roken').",
+          "A2-gedrag (tegenwerkend — ontkennen): Ontkennen van het gedrag ('Ik heb helemaal niets gegooid!').",
+          "B1-gedrag (tegenwerkend — regel): Kritiek op de inhoud van de huisregel ('Waarom moet ik mijn ID laten zien? Dat slaat nergens op!').",
+          "B2-gedrag (tegenwerkend — handhaving/sanctie): Kritiek op de manier van handhaven of de opgelegde straf ('Overdreven om mij weg te sturen!').",
+          "Aanpak A/B-gedrag (ombuigen): 1) Ruimte geven voor reactie → 2) Begrip tonen → 3) Argumenten geven → 4) Opnieuw medewerking vragen.",
+          "C-gedrag (agressief gedrag): Persoonlijk gericht zonder fysiek geweld — treiteren, uitschelden ('hufter', 'vieze afzetter'), discriminerende opmerkingen en seksuele intimidatie. Aanpak: niet provoceren, eerste provocatie negeren, gedrag beschrijven, tot de orde roepen, waarschuwen, sanctioneren.",
+          "D-gedrag (gewelddadig gedrag): 1) Dreigen met geweld of 2) Daadwerkelijk fysiek geweld gebruiken (bijv. serveerster ruw op schoot trekken). Aanpak: eigen veiligheid voorop, assistentie collega's/portier en direct politie inschakelen."
+        ]
+      },
+      {
+        chapter: "H5. Gespreksmodellen",
+        title: "De 5 officiële gespreksmodellen stap voor stap",
+        summary: "Elke situatie vraagt om het juiste model met een vaste volgorde van stappen.",
+        points: [
+          "1. Nee-verkopen (5 stappen): (1) Openen (inzicht tonen, regel noemen, alternatief aanbieden) → (2) Ruimte geven → (3) Ombuigen (begrip, argumenten, medewerking vragen) → (4) Waarschuwen → (5) Sanctioneren.",
+          "2. Openlijke regelovertreding (5 stappen): (1) Openen (gedrag feitelijk beschrijven, regel noemen, medewerking vragen) → (2) Ruimte geven → (3) Ombuigen → (4) Waarschuwen → (5) Sanctioneren.",
+          "3. Verborgen regelovertreding (4 stappen): (1) Openen (aanwijzingen beschrijven, vermoeden aangeven, regel noemen, direct waarschuwen) → (2) Ruimte geven → (3) Ombuigen → (4) Bij herhaling direct sanctioneren.",
+          "4. Agressie en geweld (5 stappen): (1) Gedrag/provocatie negeren → (2) Gedrag beschrijven → (3) Tot de orde roepen → (4) Waarschuwen → (5) Sanctioneren.",
+          "5. Klachten (2 stappen): (1) Klacht aanhoren (begrip tonen & excuses aanbieden) → (2) Klacht afhandelen (oplossing bieden & compenseren). Let op: bij een ongegronde klacht gebruik je 'Nee-verkopen'."
+        ]
+      },
+      {
+        chapter: "H1. Sociale hygiëne",
+        title: "Alcoholwet (wijzigingen per 1 juli 2021)",
+        summary: "De belangrijkste wetswijzigingen van de Drank- en Horecawet naar de Alcoholwet.",
+        points: [
+          "Prijsacties thuisgebruik: Landelijk verbod op kortingen van meer dan 25%.",
+          "Prijsacties horeca (< 24 uur): Gemeenten mogen happy hours / kortingen van meer dan 40% beperken of verbieden.",
+          "Wederverstrekking strafbaar: Meerderjarigen die alcohol doorgeven aan minderjarigen zijn zelf strafbaar.",
+          "Uitzondering 14- en 15-jarige vmbo-leerlingen: Mogen in het kader van een erkende horecastage in een schenkruimte werken.",
+          "Uitzondering 16- en 17-jarige testkopers: Niet strafbaar wanneer officieel ingezet voor toezicht.",
+          "Bouwkundige eisen: Besluit eisen inrichtingen DHW is vervallen; het Bouwbesluit is nu leidend.",
+          "Leidinggevende: Minimaal 21 jaar, Verklaring Sociale Hygiëne en inschrijving in het Register Sociale Hygiëne (beheerd door LEC)."
+        ]
+      },
+      {
+        chapter: "H3. Regelhandhaving",
+        title: "Huisvredebreuk, vorderen & ontzeggingen",
+        summary: "Hoe je juridisch correct een gast verwijdert en een ontzegging oplegt.",
+        points: [
+          "Vorderen: Tweemaal duidelijk en formeel vorderen: 'Ik vorder u voor de eerste/tweede maal dit bedrijf te verlaten.'",
+          "Huisvredebreuk (artikel 138 Sr): Blijft de gast na tweemaal vorderen, dan pleegt hij het misdrijf huisvredebreuk.",
+          "Schriftelijke ontzegging: Beter dan mondeling (dient als bewijs). Identiteitsgegevens zijn nodig, maar alleen de politie/BOA kan het tonen van een ID verplichten.",
+          "7 W's voor controle: Wie, Wat, Waar, Wanneer, Waarmee, Waartoe, Waarom.",
+          "Wettelijke regel: Norm + Sanctie + Kwalificatie. Goede huisregel: Doel + Inhoud + Waarom + Sanctie."
+        ]
+      },
+      {
+        chapter: "H6. Alcohol",
+        title: "Artikel 151f Sr, BAG & verkeerslimieten",
+        summary: "Belangrijke wetsartikelen en cijfers rondom alcohol.",
+        points: [
+          "Artikel 151f Wetboek van Strafrecht (misdrijf!): Verboden om (1) drank te verstrekken aan een dronken persoon, (2) iemand onder de 18 jaar dronken te maken, of (3) iemand met geweld/dreiging alcohol te laten drinken.",
+          "Standaardglas: Bier (250cc, 5%), wijn (100cc, 12%) en sterke drank (35cc, 40%) bevatten allemaal circa 10 gram pure alcohol.",
+          "Promillage & afbraak: 1 glas = ca. 0,2‰ (man) en 0,3‰ (vrouw). De lever breekt 1 glas af in 1 tot 1,5 uur.",
+          "Verkeer (Wegenverkeerswet): Ervaren bestuurder max. 0,5‰ (220 µg/l adem). Beginnend bestuurder max. 0,2‰ (88 µg/l adem)."
+        ]
+      },
+      {
+        chapter: "H7. Drugs",
+        title: "AHOJ-GI-criteria, lachgas & Opiumwet",
+        summary: "Overzicht van softdrugs, harddrugs en het gedoogbeleid.",
+        points: [
+          "Lachgas (distikstofmonoxide): Valt tegenwoordig onder de Opiumwet Lijst 2 (verboden/illegaal). Kortdurende roes, effect verdwijnt vaak binnen 5 minuten.",
+          "Gedoogbeleid: Softdrugs max. 5 gram / 5 planten (wiet ≥ 15% THC = harddrug). Harddrugs max. 0,5 gram voor eigen gebruik.",
+          "AHOJ-GI (coffeeshops): Geen Affichering, geen Harddrugs, geen Overlast, geen Jongeren <18, geen Grote hoeveelheden (max. 5g/dag, max. 500g voorraad), Ingezetencriterium (inwoners NL)."
+        ]
+      },
+      {
+        chapter: "H9. Gokken",
+        title: "WOK & Speelautomatenbesluit 2000",
+        summary: "Regels en verplichte teksten voor kansspelautomaten in de horeca.",
+        points: [
+          "Hoogdrempelig bedrijf: Maximaal 2 kansspelautomaten (inzet max. € 0,20, winst max. € 40,00 per spel).",
+          "Vergunningen: Aanwezigheidsvergunning = gemeente. Exploitatievergunning = Kansspelautoriteit (KSA). Behendigheidsautomaat (flipperkast) = geen vergunning nodig.",
+          "4 verplichte opschriften (Speelautomatenbesluit 2000): (1) Het toevalkarakter is niet te beïnvloeden, (2) Voorkom gokverslaving - speel met mate, (3) Spelen onder de 18 jaar is niet toegestaan, (4) Speel bewust."
+        ]
+      },
+      {
+        chapter: "H10. Veiligheid",
+        title: "BHV, 4 O's, moedersleutel & keuringen",
+        summary: "Brandveiligheid en technische/personele voorzieningen.",
+        points: [
+          "3 kerntaken BHV'er: (1) Eerste hulp (EHBO), (2) Beginnende brand beperken/bestrijden, (3) Alarmeren en evacueren.",
+          "Branddriehoek: Zuurstof + brandbare stof + ontstekingsbron. 4 O's: Onwetendheid, Onverschilligheid, Onvoorzichtigheid, Opzet.",
+          "Keuringstermijnen: Brandslanghaspel = 1× per jaar. Draagbare brandblussers = 1× per 2 jaar.",
+          "Nachtverblijf: Vanaf meer dan 10 personen (dus 11+) is een omgevingsvergunning brandveilig gebruik nodig.",
+          "Moedersleutel: Opent alle deuren (cruciaal bij brand); moet altijd aanwezig zijn en mag nooit aan een gast worden gegeven."
+        ]
+      }
+    ];
+
+    const FLASHCARDS = [
+      { category: "H4. Risicogedrag", front: "Wat is A1-gedrag? Geef een voorbeeld.", back: "Tegenwerkend gedrag waarbij de gast excuses/smoesjes verzint ('Ik wist niet dat je hier niet mocht roken')." },
+      { category: "H4. Risicogedrag", front: "Wat is A2-gedrag? Geef een voorbeeld.", back: "Tegenwerkend gedrag waarbij de gast het gedrag ontkent ('Ik heb helemaal niets gegooid!')." },
+      { category: "H4. Risicogedrag", front: "Wat is B1-gedrag? Geef een voorbeeld.", back: "Kritiek op de inhoud van de huisregel ('Waarom moet ik mijn ID laten zien? Dat slaat nergens op!')." },
+      { category: "H4. Risicogedrag", front: "Wat is B2-gedrag? Geef een voorbeeld.", back: "Kritiek op de handhaving of opgelegde sanctie ('Overdreven om mij direct weg te sturen!')." },
+      { category: "H4. Risicogedrag", front: "Hoe buig je A- of B-gedrag om in 4 stappen?", back: "1) Ruimte geven voor reactie → 2) Begrip tonen → 3) Argumenten geven → 4) Opnieuw medewerking vragen." },
+      { category: "H4. Risicogedrag", front: "Wat is C-gedrag? En hoe reageer je eerst?", back: "Agressief gedrag (persoonlijk, zonder fysiek geweld): uitschelden, treiteren, discriminatie, seksuele intimidatie. Eerst provocatie negeren, daarna beschrijven en tot de orde roepen." },
+      { category: "H4. Risicogedrag", front: "Wat is D-gedrag? En wat doe je direct?", back: "Gewelddadig gedrag: dreigen met geweld of fysiek geweld gebruiken (bijv. iemand vastpakken). Eigen veiligheid voorop: assistentie en politie inschakelen." },
+      { category: "H5. Gespreksmodellen", front: "Noem de 3 onderdelen van stap 1 bij 'Nee-verkopen'.", back: "1) Inzicht tonen, 2) De regel aangeven, 3) Een alternatief aanbieden." },
+      { category: "H5. Gespreksmodellen", front: "In welk gespreksmodel geef je al bij stap 1 een waarschuwing?", back: "Verborgen regelovertreding (4 stappen)." },
+      { category: "H1. Sociale hygiëne", front: "Verschil 25% en 40% korting in de Alcoholwet?", back: "25%: landelijk verbod voor thuisgebruik (winkels/slijterijen). 40%: gemeentelijke bevoegdheid om acties (< 24 uur) in de horeca te verbieden." },
+      { category: "H6. Alcohol", front: "Wat verbiedt artikel 151f Wetboek van Strafrecht?", back: "Schenken aan een dronken persoon, iemand <18 dronken maken, of geweld/dreiging gebruiken om iemand te laten drinken (misdrijf!)." },
+      { category: "H7. Drugs", front: "Waaronder valt lachgas in de wet?", back: "Opiumwet, Lijst 2 (softdrugs) — verboden en illegaal." },
+      { category: "H9. Gokken", front: "Maximale inzet en winst per spel op een horeca-gokkast?", back: "Max. € 0,20 inzet en max. € 40,00 winst per spel (hoogdrempelig: max. 2 automaten)." },
+      { category: "H10. Veiligheid", front: "Keuringstermijn brandslanghaspel vs. brandblussers?", back: "Brandslanghaspel: 1× per jaar. Draagbare blustoestellen: 1× per 2 jaar." }
+    ];
+
     // Verify dynamic total count on load
     const totalCount = QUESTIONS.length;
     document.getElementById('totalQuestionsBadge').textContent = `${totalCount} unieke vragen`;
@@ -760,7 +960,6 @@
     // ==================== localStorage Question Stats ====================
     const STORAGE_KEY = 'svh_quiz_stats_v1';
 
-    // Attach a stable ID to every question based on its original index
     QUESTIONS.forEach((q, idx) => {
       q.id = `q_${idx}`;
     });
@@ -779,9 +978,7 @@
     function saveQuestionStats(statsMap) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(statsMap));
-      } catch (e) {
-        // Ignore storage quota or private mode errors gracefully
-      }
+      } catch (e) {}
     }
 
     let questionStats = loadQuestionStats();
@@ -835,7 +1032,6 @@
       }
     }
 
-    // Prioritize unseen or previously wrong questions when smartFocusToggle is checked
     function orderQuestionsSmart(arr) {
       const smartToggle = document.getElementById('smartFocusToggle');
       if (!smartToggle || !smartToggle.checked) {
@@ -848,32 +1044,34 @@
       arr.forEach(q => {
         const s = getStatForQuestion(q.id);
         if (s.seen === 0) unseen.push(q);
-        else if (s.wrong > s.correct || s.wrong > 0 && s.correct === 0) weak.push(q);
+        else if (s.wrong > s.correct || (s.wrong > 0 && s.correct === 0)) weak.push(q);
         else mastered.push(q);
       });
 
       return [...shuffle(weak), ...shuffle(unseen), ...shuffle(mastered)];
     }
 
-    // State
+    // ==================== App State ====================
     const state = {
       mode: null, // 'exam40' | 'infinite' | 'loose'
       queue: [],
       currentIndex: 0,
       answered: false,
-      stats: {
-        answered: 0,
-        correct: 0,
-        wrong: 0
-      },
-      records: [], // { question, chosenText, correctText, isRight }
+      stats: { answered: 0, correct: 0, wrong: 0 },
+      records: [],
       reviewFilter: 'all',
-      lastLooseConfig: null
+      lastLooseConfig: null,
+      study: {
+        tab: 'cards', // 'cards' | 'flash'
+        flashIndex: 0,
+        flashFlipped: false
+      }
     };
 
     // DOM Elements
     const menuView = document.getElementById('menuView');
     const quizView = document.getElementById('quizView');
+    const studyView = document.getElementById('studyView');
     const summaryView = document.getElementById('summaryView');
     const liveStats = document.getElementById('liveStats');
     const quitToMenuBtn = document.getElementById('quitToMenuBtn');
@@ -914,6 +1112,7 @@
     function showView(view) {
       menuView.classList.add('hidden');
       quizView.classList.add('hidden');
+      studyView.classList.add('hidden');
       summaryView.classList.add('hidden');
 
       if (view === 'menu') {
@@ -925,6 +1124,11 @@
         quizView.classList.remove('hidden');
         liveStats.classList.remove('hidden');
         quitToMenuBtn.classList.remove('hidden');
+      } else if (view === 'study') {
+        studyView.classList.remove('hidden');
+        liveStats.classList.add('hidden');
+        quitToMenuBtn.classList.remove('hidden');
+        renderStudyContent();
       } else {
         summaryView.classList.remove('hidden');
         liveStats.classList.add('hidden');
@@ -1036,7 +1240,6 @@
       const q = state.queue[state.currentIndex];
       const isRight = chosenIdx === q.correctIdx;
 
-      // Update persistent localStorage stats immediately
       recordStatForQuestion(q.id, isRight);
       renderQuestionStatsBadge(q.id);
 
@@ -1175,13 +1378,119 @@
       });
     }
 
+    // ==================== Study Mode (Leermodus) Logic ====================
+    function populateStudyChapters() {
+      const sel = document.getElementById('studyChapterSelect');
+      const chapters = [...new Set([...STUDY_CARDS.map(c => c.chapter), ...FLASHCARDS.map(f => f.category)])];
+      sel.innerHTML = '<option value="ALL">Alle onderwerpen</option>';
+      chapters.forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch;
+        opt.textContent = ch;
+        sel.appendChild(opt);
+      });
+    }
+
+    function getFilteredStudyCards() {
+      const q = (document.getElementById('studySearchInput').value || '').trim().toLowerCase();
+      const ch = document.getElementById('studyChapterSelect').value;
+      return STUDY_CARDS.filter(card => {
+        const matchCh = ch === 'ALL' || card.chapter === ch;
+        const matchQ = !q ||
+          card.title.toLowerCase().includes(q) ||
+          card.summary.toLowerCase().includes(q) ||
+          card.points.some(p => p.toLowerCase().includes(q));
+        return matchCh && matchQ;
+      });
+    }
+
+    function getFilteredFlashcards() {
+      const q = (document.getElementById('studySearchInput').value || '').trim().toLowerCase();
+      const ch = document.getElementById('studyChapterSelect').value;
+      return FLASHCARDS.filter(card => {
+        const matchCh = ch === 'ALL' || card.category === ch;
+        const matchQ = !q ||
+          card.front.toLowerCase().includes(q) ||
+          card.back.toLowerCase().includes(q) ||
+          card.category.toLowerCase().includes(q);
+        return matchCh && matchQ;
+      });
+    }
+
+    function renderStudyContent() {
+      const cardsPanel = document.getElementById('studyCardsPanel');
+      const flashPanel = document.getElementById('studyFlashPanel');
+      const tabCardsBtn = document.getElementById('studyTabCardsBtn');
+      const tabFlashBtn = document.getElementById('studyTabFlashBtn');
+
+      if (state.study.tab === 'cards') {
+        cardsPanel.classList.remove('hidden');
+        flashPanel.classList.add('hidden');
+        tabCardsBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer';
+        tabFlashBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+
+        const list = getFilteredStudyCards();
+        cardsPanel.innerHTML = '';
+        if (list.length === 0) {
+          cardsPanel.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs sm:text-sm text-slate-600">Geen theoriekaarten gevonden voor deze zoekopdracht.</div>`;
+          return;
+        }
+        list.forEach(card => {
+          const el = document.createElement('article');
+          el.className = 'bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-2.5 fade-in';
+          el.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 break-words-safe">${card.title}</h3>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] sm:text-xs font-bold shrink-0">${card.chapter}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed break-words-safe">${card.summary}</p>
+            <ul class="space-y-1.5 pt-1">
+              ${card.points.map(pt => `<li class="text-xs sm:text-sm text-slate-800 bg-slate-50 rounded-xl border border-slate-200/80 px-3 py-2 leading-snug break-words-safe">${pt}</li>`).join('')}
+            </ul>
+          `;
+          cardsPanel.appendChild(el);
+        });
+      } else {
+        cardsPanel.classList.add('hidden');
+        flashPanel.classList.remove('hidden');
+        tabFlashBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer';
+        tabCardsBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+
+        const list = getFilteredFlashcards();
+        if (list.length === 0) {
+          document.getElementById('flashCounter').textContent = '0 / 0';
+          document.getElementById('flashCategory').textContent = '-';
+          document.getElementById('flashSideLabel').textContent = 'Geen resultaat';
+          document.getElementById('flashText').textContent = 'Geen flashcards gevonden voor deze zoekopdracht.';
+          return;
+        }
+        if (state.study.flashIndex >= list.length) state.study.flashIndex = 0;
+        if (state.study.flashIndex < 0) state.study.flashIndex = list.length - 1;
+        const current = list[state.study.flashIndex];
+        document.getElementById('flashCounter').textContent = `Kaart ${state.study.flashIndex + 1} / ${list.length}`;
+        document.getElementById('flashCategory').textContent = current.category;
+
+        const box = document.getElementById('flashcardBox');
+        if (state.study.flashFlipped) {
+          box.className = 'w-full text-left rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 hover:bg-emerald-50 transition p-4 sm:p-7 min-h-[160px] flex flex-col justify-center gap-2.5 cursor-pointer';
+          document.getElementById('flashSideLabel').className = 'text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-700';
+          document.getElementById('flashSideLabel').textContent = 'Antwoord / Uitleg — tik om terug te draaien';
+          document.getElementById('flashText').textContent = current.back;
+        } else {
+          box.className = 'w-full text-left rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50/80 transition p-4 sm:p-7 min-h-[160px] flex flex-col justify-center gap-2.5 cursor-pointer';
+          document.getElementById('flashSideLabel').className = 'text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-indigo-600';
+          document.getElementById('flashSideLabel').textContent = 'Vraag / Begrip — tik om te draaien';
+          document.getElementById('flashText').textContent = current.front;
+        }
+      }
+    }
+
     function populateChapters() {
       const chapters = [...new Set(QUESTIONS.map(q => q.chapter))];
       const grid = document.getElementById('chapterGrid');
       const countSel = document.getElementById('looseCountSelect');
       grid.innerHTML = '';
 
-      // Add "Alle hoofdstukken" option first
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       allBtn.className = 'text-left p-3 sm:p-3.5 rounded-xl border border-brand-200 bg-brand-50/50 hover:bg-brand-50 transition flex items-center justify-between gap-2 cursor-pointer sm:col-span-2';
@@ -1215,6 +1524,8 @@
     // Event Listeners
     document.getElementById('start40Btn').addEventListener('click', startExam40);
     document.getElementById('startInfiniteBtn').addEventListener('click', startInfinite);
+    document.getElementById('startStudyBtn').addEventListener('click', () => showView('study'));
+    document.getElementById('openStudyFromHeroBtn').addEventListener('click', () => showView('study'));
     document.getElementById('scrollToChaptersBtn').addEventListener('click', () => {
       document.getElementById('chapterSection').scrollIntoView({ behavior: 'smooth' });
     });
@@ -1249,6 +1560,45 @@
       renderReviewList();
     });
 
+    // Study Mode listeners
+    document.getElementById('studyTabCardsBtn').addEventListener('click', () => {
+      state.study.tab = 'cards';
+      renderStudyContent();
+    });
+    document.getElementById('studyTabFlashBtn').addEventListener('click', () => {
+      state.study.tab = 'flash';
+      state.study.flashFlipped = false;
+      renderStudyContent();
+    });
+    document.getElementById('studySearchInput').addEventListener('input', () => {
+      state.study.flashIndex = 0;
+      state.study.flashFlipped = false;
+      renderStudyContent();
+    });
+    document.getElementById('studyChapterSelect').addEventListener('change', () => {
+      state.study.flashIndex = 0;
+      state.study.flashFlipped = false;
+      renderStudyContent();
+    });
+    document.getElementById('flashcardBox').addEventListener('click', () => {
+      state.study.flashFlipped = !state.study.flashFlipped;
+      renderStudyContent();
+    });
+    document.getElementById('flashFlipBtn').addEventListener('click', () => {
+      state.study.flashFlipped = !state.study.flashFlipped;
+      renderStudyContent();
+    });
+    document.getElementById('flashPrevBtn').addEventListener('click', () => {
+      state.study.flashIndex -= 1;
+      state.study.flashFlipped = false;
+      renderStudyContent();
+    });
+    document.getElementById('flashNextBtn').addEventListener('click', () => {
+      state.study.flashIndex += 1;
+      state.study.flashFlipped = false;
+      renderStudyContent();
+    });
+
     // Reset localStorage stats with inline confirmation
     const resetStatsBtn = document.getElementById('resetStatsBtn');
     const resetConfirmBox = document.getElementById('resetConfirmBox');
@@ -1272,6 +1622,7 @@
 
     // Init
     populateChapters();
+    populateStudyChapters();
     renderGlobalStatsPanel();
 
     // ==================== PWA Setup (Manifest, Service Worker, Install, Offline) ====================
@@ -1286,7 +1637,7 @@
       const manifestObj = {
         name: "SVH Sociale Hygiëne Quiz",
         short_name: "SVH Quiz",
-        description: "Oefen voor het SVH Sociale Hygiëne examen met 320 unieke A/B/C vragen en offline voortgang.",
+        description: "Oefen voor het SVH Sociale Hygiëne examen met 320 unieke A/B/C vragen, leermodus en offline voortgang.",
         start_url: "./",
         display: "standalone",
         background_color: "#f8fafc",
@@ -1298,7 +1649,7 @@
         ]
       };
 
-      const swSource = `const CACHE_NAME = 'svh-quiz-v1';
+      const swSource = `const CACHE_NAME = 'svh-quiz-v2';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
@@ -1332,7 +1683,6 @@ self.addEventListener('fetch', (event) => {
   );
 });`;
 
-      // Attach dynamic Web App Manifest via Blob URL
       try {
         const manifestBlob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: 'application/manifest+json' });
         const manifestUrl = URL.createObjectURL(manifestBlob);
@@ -1340,24 +1690,16 @@ self.addEventListener('fetch', (event) => {
         manifestLink.rel = 'manifest';
         manifestLink.href = manifestUrl;
         document.head.appendChild(manifestLink);
-      } catch (e) {
-        // Ignore if Blob URLs are restricted
-      }
+      } catch (e) {}
 
-      // Register Service Worker via Blob URL (graceful fallback in restricted environments)
       if ('serviceWorker' in navigator) {
         try {
           const swBlob = new Blob([swSource], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {
-            // Blob Service Workers are blocked in some browsers/sandboxes; download sw.js for hosting
-          });
-        } catch (e) {
-          // Graceful fallback
-        }
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (e) {}
       }
 
-      // Handle install prompt (beforeinstallprompt & appinstalled)
       let deferredPrompt = null;
       const installAppBtn = document.getElementById('installAppBtn');
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -1387,32 +1729,23 @@ self.addEventListener('fetch', (event) => {
         if (installAppBtn) installAppBtn.classList.add('hidden');
       });
 
-      // Online / Offline indicator
       const offlineBadge = document.getElementById('offlineBadge');
       function updateOnlineStatus() {
         if (!offlineBadge) return;
-        if (navigator.onLine) {
-          offlineBadge.classList.add('hidden');
-        } else {
-          offlineBadge.classList.remove('hidden');
-        }
+        if (navigator.onLine) offlineBadge.classList.add('hidden');
+        else offlineBadge.classList.remove('hidden');
       }
       window.addEventListener('online', updateOnlineStatus);
       window.addEventListener('offline', updateOnlineStatus);
       updateOnlineStatus();
 
-      // Modal open/close
       const pwaInfoModal = document.getElementById('pwaInfoModal');
       const openPwaInfoBtn = document.getElementById('openPwaInfoBtn');
       const closePwaInfoBtn = document.getElementById('closePwaInfoBtn');
       const closePwaInfoFooterBtn = document.getElementById('closePwaInfoFooterBtn');
 
-      function openModal() {
-        if (pwaInfoModal) pwaInfoModal.classList.remove('hidden');
-      }
-      function closeModal() {
-        if (pwaInfoModal) pwaInfoModal.classList.add('hidden');
-      }
+      function openModal() { if (pwaInfoModal) pwaInfoModal.classList.remove('hidden'); }
+      function closeModal() { if (pwaInfoModal) pwaInfoModal.classList.add('hidden'); }
 
       if (openPwaInfoBtn) openPwaInfoBtn.addEventListener('click', openModal);
       if (closePwaInfoBtn) closePwaInfoBtn.addEventListener('click', closeModal);
@@ -1423,7 +1756,6 @@ self.addEventListener('fetch', (event) => {
         });
       }
 
-      // Download helpers for ready-to-host manifest.json and sw.js
       function triggerDownload(filename, content, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
