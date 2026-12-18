@@ -1,0 +1,290 @@
+[
+  {
+    "id": "q_1",
+    "chapter": "H1: Sociale hygiëne & wetgeving",
+    "question": "Wat voor type bedrijf is een bed & breakfast?",
+    "options": [
+      "Een drankverstrekkend bedrijf",
+      "Een logiesverstrekkend bedrijf",
+      "Een voedselverstrekkend bedrijf"
+    ],
+    "correct": 1,
+    "explanation": "Een bed & breakfast biedt primair overnachtingen aan en valt daarom onder de logiesverstrekkende bedrijven.",
+    "wrongExplanations": [
+      "Onjuist. Bij een drankverstrekkend bedrijf (zoals een café of bar) is het schenken van drank de hoofdactiviteit.",
+      "",
+      "Onjuist. Bij een voedselverstrekkend bedrijf (zoals een restaurant of snackbar) staat het verstrekken van maaltijden centraal."
+    ],
+    "moreInfo": "De horeca wordt onderverdeeld in drie hoofdgroepen: logiesverstrekkend (hotel, pension, B&B, camping), voedselverstrekkend (restaurant, bistro, snackbar) en drankverstrekkend (café, bar, discotheek)."
+  },
+  {
+    "id": "q_2",
+    "chapter": "H1: Sociale hygiëne & wetgeving",
+    "question": "Welke 'P' komt NIET voor in de zes P's van de bedrijfsformule?",
+    "options": [
+      "De P van presentatie",
+      "De P van prestatie",
+      "De P van promotie"
+    ],
+    "correct": 1,
+    "explanation": "De zes P's van de bedrijfsformule zijn: Plaats, Product, Prijs, Personeel, Presentatie en Promotie. 'Prestatie' hoort hier niet bij.",
+    "wrongExplanations": [
+      "Onjuist. Presentatie gaat over de uitstraling van het interieur en exterieur van het horecabedrijf en is wel een van de 6 P's.",
+      "",
+      "Onjuist. Promotie gaat over de communicatie en reclame richting de doelgroep en is wel een van de 6 P's."
+    ],
+    "moreInfo": "Bij slijterijen komt er een zevende P bij: Fysieke distributie (de manier waarop het product aan de klant wordt aangeboden)."
+  },
+  {
+    "id": "q_3",
+    "chapter": "H1: Sociale hygiëne & wetgeving",
+    "question": "Wat is het maximale kortingspercentage dat volgens de Alcoholwet op alcohol voor thuisgebruik mag worden gegeven?",
+    "options": [
+      "15% korting",
+      "25% korting",
+      "40% korting"
+    ],
+    "correct": 1,
+    "explanation": "Volgens de Alcoholwet (per 1 juli 2021) zijn prijsacties met meer dan 25% korting op alcohol voor thuisgebruik niet langer toegestaan.",
+    "wrongExplanations": [
+      "Onjuist. 15% is het omslagpunt tussen zwak alcoholhoudende en sterk alcoholhoudende drank, niet het kortingspercentage.",
+      "",
+      "Onjuist. 40% geldt als grens voor gemeenten om kortdurende prijsacties (24 uur of korter, zoals happy hours) in de horeca te beperken of verbieden."
+    ],
+    "moreInfo": "Onderscheid dit goed op het examen: 25% korting is het landelijke verbod voor verkoop voor thuisgebruik (supermarkt/slijterij). 40% korting is de gemeentelijke bevoegdheid voor horeca-acties korter dan 24 uur."
+  },
+  {
+    "id": "q_4",
+    "chapter": "H1: Sociale hygiëne & wetgeving",
+    "question": "Vanaf hoeveel uur arbeid per week (van alle medewerkers opgeteld) is een RI&E wettelijk verplicht?",
+    "options": [
+      "Vanaf 20 uur per week",
+      "Vanaf 40 uur per week",
+      "Vanaf 80 uur per week"
+    ],
+    "correct": 1,
+    "explanation": "Een Risico-Inventarisatie en Evaluatie (RI&E) is verplicht zodra alle medewerkers bij elkaar opgeteld 40 uur of meer per week werken.",
+    "wrongExplanations": [
+      "Onjuist. 20 uur per week is niet de wettelijke grens voor een verplichte RI&E.",
+      "",
+      "Onjuist. De grens ligt lager, namelijk al bij 40 uur totaal (bijvoorbeeld drie medewerkers van elk 15 uur = 45 uur)."
+    ],
+    "moreInfo": "De RI&E bestaat uit 3 stappen (art. 5 Arbowet): 1) risico's evalueren (grootste risico bovenaan), 2) plan van aanpak opstellen, 3) vaststellen of de RI&E voldoet aan de eisen."
+  },
+  {
+    "id": "q_5",
+    "chapter": "H2: Gasten & communicatie",
+    "question": "Wat is een voorbeeld van een subjectieve klacht?",
+    "options": [
+      "Een klacht over stukjes kurk in de wijn",
+      "Een klacht over de smaak van de wijn",
+      "Een klacht over vieze wijnglazen"
+    ],
+    "correct": 1,
+    "explanation": "Een subjectieve klacht is gebaseerd op een persoonlijke mening of smaak, zoals de smaak van een wijn.",
+    "wrongExplanations": [
+      "Onjuist. Stukjes kurk in de wijn zijn objectief waarneembaar; dat is een gegronde klacht.",
+      "",
+      "Onjuist. Vieze wijnglazen zijn feitelijk vast te stellen en dus een gegronde klacht."
+    ],
+    "moreInfo": "De drie soorten klachten: gegrond (terecht en aantoonbaar), ongegrond (onjuist, bijv. tv werkt gewoon) en subjectief (persoonlijke mening zoals smaak of geur)."
+  },
+  {
+    "id": "q_6",
+    "chapter": "H3: Regelhandhaving",
+    "question": "Hoe vaak moet een medewerker formeel vorderen voordat een weigerende gast zich schuldig maakt aan huisvredebreuk?",
+    "options": [
+      "Eenmaal",
+      "Tweemaal",
+      "Driemaal"
+    ],
+    "correct": 1,
+    "explanation": "De wettelijke procedure schrijft voor dat je de gast tweemaal duidelijk vordert om het bedrijf te verlaten. Vertrekt de gast daarna nog niet, dan is er sprake van huisvredebreuk (art. 138 Sr).",
+    "wrongExplanations": [
+      "Onjuist. Eenmalig vorderen is onvoldoende om het misdrijf huisvredebreuk juridisch vast te stellen.",
+      "",
+      "Onjuist. Driemaal is niet vereist; tweemaal duidelijk vorderen is de juiste procedure."
+    ],
+    "moreInfo": "Gebruik duidelijke taal: 'Ik vorder u voor de eerste maal om mijn bedrijf te verlaten.' Herhaal dit voor de tweede maal en geef aan dat bij weigering de politie wordt gebeld wegens huisvredebreuk."
+  },
+  {
+    "id": "q_7",
+    "chapter": "H4: Risicogedrag (A/B/C/D)",
+    "question": "Een gast bestelt alcohol. De medewerker vraagt om legitimatie. De gast zegt: 'Waarom moet ik mijn ID laten zien? Dat slaat helemaal nergens op!' Welk gedrag vertoont de gast?",
+    "options": [
+      "A1-gedrag",
+      "A2-gedrag",
+      "B1-gedrag"
+    ],
+    "correct": 2,
+    "explanation": "De gast geeft kritiek op de regel zelf ('dat slaat helemaal nergens op'). Kritiek op huisregels of wettelijke regels is B1-gedrag.",
+    "wrongExplanations": [
+      "Onjuist. A1-gedrag is het verzinnen van excuses voor het eigen gedrag.",
+      "Onjuist. A2-gedrag is het ontkennen van het eigen gedrag.",
+      ""
+    ],
+    "moreInfo": "Overzicht risicogedrag: A1 = excuses verzinnen, A2 = ontkennen, B1 = kritiek op de regel, B2 = kritiek op handhaving/sancties, C = agressief gedrag (persoonlijk), D = gewelddadig gedrag."
+  },
+  {
+    "id": "q_8",
+    "chapter": "H4: Risicogedrag (A/B/C/D)",
+    "question": "Een gast scheldt een barmedewerker uit voor 'vieze afzetter' en weigert te vertrekken. Welk type gedrag is dit?",
+    "options": [
+      "B2-gedrag",
+      "C-gedrag",
+      "D-gedrag"
+    ],
+    "correct": 1,
+    "explanation": "Persoonlijk gerichte belediging en uitschelden vallen onder agressief gedrag, oftewel C-gedrag.",
+    "wrongExplanations": [
+      "Onjuist. B2-gedrag is kritiek op de handhaving of sancties zonder persoonlijk te worden.",
+      "",
+      "Onjuist. D-gedrag is pas aan de orde bij dreigen met of gebruiken van fysiek geweld."
+    ],
+    "moreInfo": "Reageer bij C-gedrag nooit op provocaties. Negeer eerst het provocerende gedrag, beschrijf daarna het gedrag en roep de gast tot de orde."
+  },
+  {
+    "id": "q_9",
+    "chapter": "H5: Gespreksmodellen",
+    "question": "Welk gespreksmodel gebruik je bij een ongegronde klacht?",
+    "options": [
+      "Verborgen regelovertreding",
+      "Nee-verkopen",
+      "Omgaan met klachten"
+    ],
+    "correct": 1,
+    "explanation": "Als een klacht ongegrond blijkt en je de wens/compensatie van de gast moet weigeren, gebruik je het gespreksmodel 'Nee-verkopen'.",
+    "wrongExplanations": [
+      "Onjuist. Verborgen regelovertreding gebruik je wanneer je een overtreding niet zelf hebt gezien, maar wel aanwijzingen hebt.",
+      "",
+      "Onjuist. Het model 'Omgaan met klachten' gebruik je voor gegronde klachten waarbij je een oplossing of compensatie biedt."
+    ],
+    "moreInfo": "De 5 gespreksmodellen zijn: 1) Klachten, 2) Nee-verkopen, 3) Openlijke regelovertreding, 4) Verborgen regelovertreding, 5) Agressie en geweld."
+  },
+  {
+    "id": "q_10",
+    "chapter": "H6: Alcohol",
+    "question": "Welke maximale alcoholwaarde in het bloed (BAG) geldt in de Wegenverkeerswet voor een beginnend bestuurder?",
+    "options": [
+      "0,2 promille (88 microgram/l)",
+      "0,5 promille (220 microgram/l)",
+      "0,8 promille (350 microgram/l)"
+    ],
+    "correct": 0,
+    "explanation": "Voor beginnende bestuurders (korter dan 5 jaar het rijbewijs) geldt een strengere limiet van maximaal 0,2 promille (88 microgram per liter uitgeademde lucht).",
+    "wrongExplanations": [
+      "",
+      "Onjuist. 0,5 promille (220 microgram/l) is de limiet voor ervaren bestuurders (5 jaar of langer het rijbewijs).",
+      "Onjuist. 0,8 promille is fors boven beide wettelijke limieten."
+    ],
+    "moreInfo": "Eén standaardglas (bier 250cc 5%, wijn 100cc 12%, sterke drank 35cc 35-40%) bevat ca. 10 gram pure alcohol en wordt in 1 à 1,5 uur afgebroken door de lever."
+  },
+  {
+    "id": "q_11",
+    "chapter": "H7: Drugs",
+    "question": "Welke van de onderstaande drugs heeft een stimulerende werking?",
+    "options": [
+      "Alcohol",
+      "Wiet",
+      "XTC"
+    ],
+    "correct": 2,
+    "explanation": "XTC (MDMA) heeft een stimulerende (en deels bewustzijnsveranderende) werking.",
+    "wrongExplanations": [
+      "Onjuist. Alcohol is een verdovend middel.",
+      "Onjuist. Wiet is voornamelijk een bewustzijnsveranderend (en licht verdovend) middel.",
+      ""
+    ],
+    "moreInfo": "Stimulerend: cocaïne, speed, XTC (ook tabak & koffie). Verdovend: alcohol, GHB, slaapmiddelen. Bewustzijnsveranderend: hasj, wiet, XTC, LSD, paddo's."
+  },
+  {
+    "id": "q_12",
+    "chapter": "H7: Drugs",
+    "question": "Op welke lijst van de Opiumwet staat lachgas (distikstofmonoxide)?",
+    "options": [
+      "Lijst 1 (harddrugs)",
+      "Lijst 2 (softdrugs)",
+      "De Warenwet"
+    ],
+    "correct": 1,
+    "explanation": "Lachgas viel voorheen onder de Warenwet, maar valt tegenwoordig onder Lijst 2 van de Opiumwet en is daarmee verboden.",
+    "wrongExplanations": [
+      "Onjuist. Lijst 1 bevat harddrugs zoals cocaïne, XTC, speed en GHB.",
+      "",
+      "Onjuist. Lachgas is uit de Warenwet gehaald en onder de Opiumwet (Lijst 2) geplaatst."
+    ],
+    "moreInfo": "De effecten van lachgas verdwijnen meestal binnen 5 minuten na het stoppen met inhaleren, maar het gebruik blijft illegaal onder de Opiumwet."
+  },
+  {
+    "id": "q_13",
+    "chapter": "H8: Tabak",
+    "question": "Welke bewering over rookruimtes in de horeca is juist?",
+    "options": [
+      "Rookruimtes zijn toegestaan mits er geen bediening komt",
+      "Rookruimtes zijn volledig verboden in de horeca",
+      "Rookruimtes zijn alleen toegestaan na 22.00 uur"
+    ],
+    "correct": 1,
+    "explanation": "De Hoge Raad oordeelde in 2019 dat rookruimtes in de horeca volledig verboden zijn.",
+    "wrongExplanations": [
+      "Onjuist. Die uitzondering gold vroeger, maar is afgeschaft na de uitspraak van de Hoge Raad.",
+      "",
+      "Onjuist. Het verbod geldt 24 uur per dag voor alle horeca-inrichtingen."
+    ],
+    "moreInfo": "Roken op een buitenterras is wel toegestaan als tenminste één zijde van het terras volledig open is. De NVWA controleert de naleving van de Tabakswet."
+  },
+  {
+    "id": "q_14",
+    "chapter": "H9: Gokken",
+    "question": "Wat is de maximale inzet per spel bij een kansspelautomaat in de horeca?",
+    "options": [
+      "€ 0,20",
+      "€ 0,50",
+      "€ 1,00"
+    ],
+    "correct": 0,
+    "explanation": "Volgens de Wet op de kansspelen / Speelautomatenbesluit is de inzet beperkt tot maximaal € 0,20 per spel en de winst tot maximaal € 40,00.",
+    "wrongExplanations": [
+      "",
+      "Onjuist. € 0,50 overschrijdt de wettelijke maximuminzet voor horeca-automaten.",
+      "Onjuist. € 1,00 is niet toegestaan als inzet per spel in een hoogdrempelig horecabedrijf."
+    ],
+    "moreInfo": "Hoogdrempelige bedrijven (waar alcohol voor gebruik ter plaatse wordt geschonken) mogen maximaal 2 kansspelautomaten hebben met een aanwezigheidsvergunning van de gemeente."
+  },
+  {
+    "id": "q_15",
+    "chapter": "H10: Veiligheid & brand",
+    "question": "Welke bewering over verborgen camera's in een horecabedrijf is juist?",
+    "options": [
+      "De aanwezigheid van verborgen camera's moet duidelijk kenbaar worden gemaakt aan de gasten",
+      "De veiligheidsproblemen van horecabedrijven worden met verborgen camera's opgelost",
+      "Een erkend bedrijf moet jaarlijks de verborgen camera's controleren"
+    ],
+    "correct": 0,
+    "explanation": "Uit privacywetgeving moet de aanwezigheid van camera's altijd duidelijk aan gasten kenbaar worden gemaakt (bijvoorbeeld met een sticker bij de deur).",
+    "wrongExplanations": [
+      "",
+      "Onjuist. Camera's zijn slechts een hulpmiddel en lossen veiligheidsproblemen niet zelfstandig op.",
+      "Onjuist. Er bestaat geen wettelijke verplichting om camera's jaarlijks door een erkend bedrijf te laten keuren."
+    ],
+    "moreInfo": "Zorg bij camerabeveiliging voor goede verlichting (minimaal 50 lux op 1 meter hoogte) zodat de beelden bruikbaar zijn."
+  },
+  {
+    "id": "q_16",
+    "chapter": "H10: Veiligheid & brand",
+    "question": "Hoe vaak moeten respectievelijk een brandslanghaspel en draagbare blustoestellen worden gekeurd?",
+    "options": [
+      "Beide elke 2 jaar",
+      "Brandslanghaspel elk jaar, blustoestel elke 2 jaar",
+      "Brandslanghaspel elke 2 jaar, blustoestel elk jaar"
+    ],
+    "correct": 1,
+    "explanation": "Een brandslanghaspel moet jaarlijks worden gecontroleerd; een draagbaar blustoestel elke 2 jaar.",
+    "wrongExplanations": [
+      "Onjuist. Voor de brandslanghaspel geldt een strengere jaarlijkse keuring.",
+      "",
+      "Onjuist. De termijnen zijn precies omgedraaid."
+    ],
+    "moreInfo": "Vergeet ook de 4 O's van brand niet: Onwetendheid, Onverschilligheid, Onvoorzichtigheid en Opzet."
+  }
+]
