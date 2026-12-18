@@ -1,0 +1,50 @@
+<section id="viewStudy" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="btnQuitStudy" class="btn-secondary text-xs px-3 py-1.5">
+          &larr; Terug naar overzicht
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="tabTheory" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-blue-600 text-white">Theoriekaarten</button>
+          <button type="button" id="tabFlashcards" class="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 hover:bg-blue-50">Flashcards</button>
+        </div>
+      </div>
+
+      <!-- Theory Tab -->
+      <div id="studyTheoryPane" class="space-y-3">
+        <div class="card p-4 card-pad flex flex-col sm:flex-row gap-2.5">
+          <input type="search" id="studySearch" placeholder="Zoek op onderwerp (bijv. A1, Alcoholwet, lachgas, BHV, 50 lux, 112)..." class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+          <select id="studyChapterFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
+            <option value="ALL">Alle hoofdstukken (H1–H10)</option>
+          </select>
+        </div>
+        <div id="theoryCardsContainer" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Flashcards Tab -->
+      <div id="studyFlashcardsPane" class="hidden space-y-4">
+        <div class="card p-5 card-pad space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-700">
+            <span id="fcCounter" class="font-semibold text-slate-900">Kaart 1</span>
+            <span>Tik op de kaart om om te draaien</span>
+          </div>
+
+          <div class="flashcard-scene cursor-pointer select-none" id="flashcardBox">
+            <div class="flashcard-inner" id="flashcardInner">
+              <div class="flashcard-face">
+                <div id="fcTag" class="text-[11px] font-bold uppercase tracking-wide text-blue-700 mb-2">Begrip</div>
+                <div id="fcFront" class="text-base sm:text-lg font-bold text-slate-900 text-center"></div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="text-[11px] font-bold uppercase tracking-wide text-blue-300 mb-2">Uitleg</div>
+                <div id="fcBack" class="text-sm sm:text-[15px] text-white leading-relaxed text-center"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="btnFcPrev" class="btn-secondary flex-1 py-2.5 text-sm">&larr; Vorige</button>
+            <button type="button" id="btnFcNext" class="btn-primary flex-1 py-2.5 text-sm">Volgende &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>

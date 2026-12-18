@@ -1,5 +1,14 @@
-const CACHE_NAME = 'svh-quiz-v3';
-const ASSETS = ['./', './index.html', './questions.json'];
+const CACHE_NAME = 'svh-quiz-v4';
+const ASSETS = [
+  './',
+  './index.html',
+  './app.js',
+  './questions.json',
+  './views/home.html',
+  './views/quiz.html',
+  './views/results.html',
+  './views/study.html'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
