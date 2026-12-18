@@ -1,10 +1,6 @@
 # SVH Oefentoets & Sociale Hygiëne Oefentoets
 
-Een interactieve, volledig op zichzelf staande **Progressive Web App (PWA)** om te oefenen voor het officiële examen voor de **Verklaring Kennis en Inzicht Sociale Hygiëne** (SVH).
-
-De applicatie is ontworpen in een rustige, contrastrijke **wit / blauw / donkerblauw**-stijl, is geoptimaliseerd voor zowel desktops als zeer kleine mobiele schermen (vanaf 280px breed) en bewaart je voortgang lokaal in je browser.
-
----
+Een interactieve, volledig op zichzelf staande Progressive Web App (PWA) om te oefenen voor het officiële Sociale-Hygiëne examen van de SVH.
 
 ## Functionaliteiten
 
@@ -15,8 +11,8 @@ De applicatie is ontworpen in een rustige, contrastrijke **wit / blauw / donkerb
 * **Leermodus & flashcards:** Uitgebreide, doorzoekbare en op hoofdstuk filterbare samenvatting van alle lesstof, aangevuld met interactieve flashcards om kernbegrippen en wetsartikelen uit je hoofd te leren.
 
 ### 2. Uitgebreide feedback bij elke vraag
-* **Directe foutenuitleg:** Bij een fout antwoord zie je niet alleen wat het juiste antwoord is, maar ook *waarom jouw gekozen optie onjuist is*.
-* **Knop “Meer informatie”:** Klap na elk antwoord (en in het eindoverzicht van het proefexamen) extra achtergrondinformatie open met een puntsgewijze vergelijking van **Optie A, Optie B en Optie C**.
+* **Directe foutenuitleg:** Bij een fout antwoord zie je niet alleen wat het juiste antwoord is, maar ook waarom jouw gekozen optie onjuist is.
+* **Knop “Meer informatie”:** Klap na elk antwoord (en in het eindoverzicht van het proefexamen) extra achtergrondinformatie open met een vergelijking van de verschillende antwoorden.
 
 ### 3. Vragenbank (500 unieke vragen)
 Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
@@ -32,16 +28,14 @@ Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
 * **H10:** Inrichting, veiligheid, camera’s, BHV (3 kerntaken), brandpreventie, keuringstermijnen & 112
 
 ### 4. Lokale voortgang (`localStorage`)
-* Houdt per unieke vraag automatisch bij hoe vaak je deze hebt **gezien**, **goed** had en **fout** had (`svh_quiz_stats_v1`).
+* Houdt per unieke vraag automatisch bij hoe vaak je deze hebt gezien, goed had en fout had (`svh_quiz_stats_v1`).
 * Live statusbadge bij elke vraag en een totaaloverzicht op het startscherm.
 * Veilige in-app resetknop om je statistieken op elk moment te wissen.
 
 ### 5. Progressive Web App (PWA) & offline gebruik
 * Voorzien van inline SVG-favicon, Apple touch-icon, `manifest.json` en een Service Worker (`sw.js`).
 * Installeerbaar op het beginscherm van Android (Chrome) en iPhone/iPad (Safari).
-* Toont een **Offline**-badge wanneer er geen internetverbinding is.
-
----
+* 
 
 ## Installatie & hosting
 
@@ -58,9 +52,10 @@ Download `svh-sociale-hygiene-quiz.html` (of hernoem het bestand naar `index.htm
 ```text
 .
 ├── index.html          # De volledige single-file webapp (HTML, CSS & JS)
+├── questions.json      # Een JSON met alle vragen en antwoorden
 ├── README.md           # Documentatie
-├── manifest.json       # (Optioneel) Downloadbaar via "App & info" in de app
-└── sw.js               # (Optioneel) Service Worker voor offline caching
+├── manifest.json       # Informatie over de app voor browsers
+└── sw.js               # Service Worker voor offline caching
 ```
 
 ## Licentie & disclaimer
