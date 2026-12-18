@@ -1,0 +1,49 @@
+<section id="viewQuiz" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="btnQuitQuiz" class="btn-secondary text-xs px-3 py-1.5">
+          &larr; Terug naar overzicht
+        </button>
+        <div id="quizModeLabel" class="text-xs font-bold uppercase tracking-wide text-white bg-slate-900 px-3 py-1 rounded-full">
+          Proefexamen
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="card p-4 card-pad">
+        <div class="flex items-center justify-between gap-2 text-xs text-slate-700 mb-2">
+          <span id="quizProgressText" class="font-semibold text-slate-900">Vraag 1 van 40</span>
+          <span id="quizScoreText" class="font-semibold text-blue-700">Score: 0 goed</span>
+        </div>
+        <div class="w-full h-2.5 bg-blue-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 2.5%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="card p-5 sm:p-6 card-pad space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="qChapterBadge" class="text-[11px] font-bold uppercase tracking-wide text-white bg-blue-700 px-2.5 py-0.5 rounded-full">
+            H1
+          </span>
+          <span id="qStatsBadge" class="text-[11px] font-medium text-slate-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+            Nieuwe vraag
+          </span>
+        </div>
+
+        <h2 id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug text-xs-tight"></h2>
+
+        <div id="qOptions" class="space-y-2.5"></div>
+
+        <!-- Feedback Area -->
+        <div id="qFeedback" class="hidden rounded-xl border-2 p-4 space-y-2.5">
+          <div id="qFeedbackTitle" class="text-sm font-bold flex items-center gap-2"></div>
+          <div id="qExplanationBox" class="text-sm leading-relaxed text-xs-tight p-3 rounded-lg bg-blue-50 border border-blue-200 text-slate-900"></div>
+        </div>
+
+        <div class="flex items-center justify-end pt-2">
+          <button type="button" id="btnNextQuestion" class="btn-primary hidden px-5 py-2.5 text-sm">
+            Volgende vraag &rarr;
+          </button>
+        </div>
+      </div>
+    </section>

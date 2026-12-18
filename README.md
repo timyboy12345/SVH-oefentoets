@@ -1,6 +1,6 @@
 # SVH Oefentoets & Sociale Hygiëne Oefentoets
 
-Een interactieve, volledig op zichzelf staande Progressive Web App (PWA) om te oefenen voor het officiële Sociale-Hygiëne examen van de SVH.
+Een interactieve Progressive Web App (PWA) om te oefenen voor het officiële Sociale-Hygiëne examen van de SVH. De gedeelde paginalay-out staat in `index.html`; de afzonderlijke weergaven staan in de map `views`.
 
 ## Functionaliteiten
 
@@ -41,12 +41,20 @@ Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
 ## Bestandsstructuur
 ```text
 .
-├── index.html          # De volledige single-file webapp (HTML, CSS & JS)
+├── index.html          # Gedeelde paginalay-out en styling
+├── app.js              # Applicatielogica en laden van de weergaven
+├── views/
+│   ├── home.html       # Startpagina
+│   ├── quiz.html       # Quiz
+│   ├── results.html    # Resultaten
+│   └── study.html      # Leermodus en flashcards
 ├── questions.json      # Een JSON met alle vragen en antwoorden
 ├── README.md           # Documentatie
 ├── manifest.json       # Informatie over de app voor browsers
 └── sw.js               # Service Worker voor offline caching
 ```
+
+De navigatie gebruikt URL-fragmenten (`#home`, `#quiz`, `#results` en `#study`), zodat terug- en vooruitnavigatie werkt zonder server-side routing. De bestanden blijven geschikt voor GitHub Pages.
 
 ## Licentie & disclaimer
 Deze oefentoets is uitsluitend bedoeld als educatief hulpmiddel ter voorbereiding op het SVH-examen Sociale Hygiëne. Controleer voor de meest actuele wet- en regelgeving altijd de officiële publicaties van de overheid en de exameninstantie (SVH / LEC).
