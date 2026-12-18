@@ -125,6 +125,11 @@
     .btn-primary:active:not(:disabled) {
       transform: scale(0.99);
     }
+    .btn-primary:disabled,
+    .btn-dark:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     .btn-dark {
       background-color: var(--navy);
@@ -270,7 +275,7 @@
 
     <!-- ==================== VIEW: HOME ==================== -->
     <section id="viewHome" class="space-y-5 sm:space-y-6">
-      <!-- Atmospheric Pub Hero Banner (SEO-optimized, NO question count / A-B-C tags) -->
+      <!-- Atmospheric Pub Hero Banner -->
       <div class="hero-banner p-6 sm:p-10 card-pad">
         <img
           src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=80"
@@ -291,6 +296,9 @@
         </div>
       </div>
 
+      <!-- Load Status / Error Banner for /questions.json -->
+      <div id="questionsStatus" class="hidden card p-4 card-pad text-sm text-slate-800 border-blue-300 bg-blue-50"></div>
+
       <!-- Mode Selection Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
         <div class="mode-card p-5 card-pad flex flex-col justify-between gap-4">
@@ -300,8 +308,8 @@
               Simuleer de officiële <strong>Sociale hygiëne oefentoets</strong> met 40 willekeurige vragen. Bij 28 goed (70%) ben je geslaagd. Inclusief uitgebreid foutenoverzicht.
             </p>
           </div>
-          <button type="button" id="btnStartExam" class="btn-primary w-full py-2.5 px-4 text-sm">
-            Start proefexamen
+          <button type="button" id="btnStartExam" class="btn-primary w-full py-2.5 px-4 text-sm" disabled>
+            Vragen laden...
           </button>
         </div>
 
@@ -316,8 +324,8 @@
               <span>Slim oefenen (nieuwe en eerder foute vragen eerst)</span>
             </label>
           </div>
-          <button type="button" id="btnStartInfinite" class="btn-primary w-full py-2.5 px-4 text-sm">
-            Start oneindige modus
+          <button type="button" id="btnStartInfinite" class="btn-primary w-full py-2.5 px-4 text-sm" disabled>
+            Vragen laden...
           </button>
         </div>
 
@@ -329,8 +337,8 @@
             </p>
             <select id="selectChapter" class="mt-3 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"></select>
           </div>
-          <button type="button" id="btnStartChapter" class="btn-dark w-full py-2.5 px-4 text-sm">
-            Start hoofdstuk
+          <button type="button" id="btnStartChapter" class="btn-dark w-full py-2.5 px-4 text-sm" disabled>
+            Vragen laden...
           </button>
         </div>
 
@@ -433,28 +441,10 @@
 
         <div id="qOptions" class="space-y-2.5"></div>
 
-        <!-- Feedback Area (strict white + dark-blue + blue palette, detailed wrong-answer reasoning) -->
+        <!-- Feedback Area -->
         <div id="qFeedback" class="hidden rounded-xl border-2 p-4 space-y-2.5">
           <div id="qFeedbackTitle" class="text-sm font-bold flex items-center gap-2"></div>
-          <div id="qWhyWrongBox" class="hidden text-sm leading-relaxed text-xs-tight p-3 rounded-lg bg-slate-900 text-white"></div>
-          <div id="qWhyRightBox" class="text-sm leading-relaxed text-xs-tight p-3 rounded-lg bg-blue-50 border border-blue-200 text-slate-900"></div>
-
-          <div class="pt-1">
-            <button type="button" id="btnToggleMoreInfo" class="btn-secondary text-xs px-3 py-1.5">
-              Meer informatie
-            </button>
-          </div>
-
-          <div id="qMoreInfoPanel" class="hidden mt-2 pt-3 border-t border-slate-300 space-y-3 text-sm text-slate-900 text-xs-tight">
-            <div>
-              <h3 class="text-xs font-bold uppercase tracking-wide text-blue-800 mb-1">Achtergrond &amp; context</h3>
-              <p id="qMoreInfoBg" class="leading-relaxed text-slate-800"></p>
-            </div>
-            <div>
-              <h3 class="text-xs font-bold uppercase tracking-wide text-blue-800 mb-1.5">Vergelijking van alle drie de opties</h3>
-              <ul id="qMoreInfoOptions" class="space-y-1.5"></ul>
-            </div>
-          </div>
+          <div id="qExplanationBox" class="text-sm leading-relaxed text-xs-tight p-3 rounded-lg bg-blue-50 border border-blue-200 text-slate-900"></div>
         </div>
 
         <div class="flex items-center justify-end pt-2">
@@ -554,7 +544,7 @@
         <p><strong>iPhone / iPad (Safari):</strong> Tik op het deel-icoon en kies <em>“Zet op beginscherm”</em>.</p>
         <p><strong>Android (Chrome):</strong> Tik op het menu (&#8942;) en kies <em>“App installeren”</em> of <em>“Toevoegen aan startscherm”</em>.</p>
         <p class="text-xs text-slate-600 pt-1">
-          Zelf hosten (bijv. via Netlify Drop of GitHub Pages)? Download hieronder <code>manifest.json</code> en <code>sw.js</code> en plaats ze in dezelfde map als <code>index.html</code>.
+          Zelf hosten (bijv. via Netlify Drop of GitHub Pages)? Download hieronder <code>manifest.json</code> en <code>sw.js</code> en plaats ze in dezelfde map als <code>index.html</code> en <code>questions.json</code>.
         </p>
       </div>
       <div class="flex flex-wrap gap-2">
@@ -589,436 +579,57 @@
         { id: 'H10', name: 'H10: Inrichting, Veiligheid, BHV & Brand' }
       ];
 
-      // ==================== CORE CURATED QUESTIONS WITH EXPLICIT OPTION-BY-OPTION WRONG-ANSWER REASONS ====================
-      const CORE_QUESTIONS = [
-        {
-          chapter: 'H1',
-          question: 'Wat voor type bedrijf is een bed & breakfast?',
-          options: ['een drankverstrekkend bedrijf', 'een logiesverstrekkend bedrijf', 'een voedselverstrekkend bedrijf'],
-          correctIndex: 1,
-          explanation: 'Een bed & breakfast richt zich primair op het bieden van overnachtingen (logies).',
-          background: 'De horeca wordt ingedeeld in drie hoofdgroepen op basis van het kernproduct: logies (overnachting), voedsel (maaltijden) en dranken.',
-          optionNotes: [
-            'Onjuist: bij een drankverstrekkend bedrijf (zoals een café, bar of discotheek) is het verstrekken van dranken de hoofdactiviteit, niet overnachten.',
-            'Juist: een bed & breakfast biedt net als een hotel, pension of camping primair logies (slaapgelegenheid) aan.',
-            'Onjuist: een voedselverstrekkend bedrijf (zoals een restaurant of snackbar) heeft maaltijden als hoofdproduct; het ontbijt in een B&B is slechts bijzaak.'
-          ]
-        },
-        {
-          chapter: 'H1',
-          question: "Welke 'P' komt NIET voor in de zes P's van de bedrijfsformule?",
-          options: ['de P van presentatie', 'de P van prestatie', 'de P van promotie'],
-          correctIndex: 1,
-          explanation: "De 6 P's van de bedrijfsformule zijn: Plaats, Product, Prijs, Personeel, Presentatie en Promotie.",
-          background: "Met de 6 P's positioneert de ondernemer zijn horecabedrijf in de markt. Slijterijen voegen daar een 7e P aan toe: fysieke distributie.",
-          optionNotes: [
-            "Onjuist: Presentatie hoort wel degelijk bij de 6 P's (het gaat om interieur, exterieur en uitstraling).",
-            "Juist: Prestatie is geen onderdeel van de 6 P's van de bedrijfsformule.",
-            "Onjuist: Promotie hoort wel degelijk bij de 6 P's (alle communicatie, reclame en acties naar de doelgroep)."
-          ]
-        },
-        {
-          chapter: 'H4',
-          question: "Een gast bestelt alcohol. De medewerker vraagt om een legitimatiebewijs. De gast antwoordt: 'Waarom moet ik mijn legitimatiebewijs laten zien? Dat slaat helemaal nergens op!' Welk gedrag vertoont de gast?",
-          options: ['A1-gedrag', 'A2-gedrag', 'B1-gedrag'],
-          correctIndex: 2,
-          explanation: 'De gast uit directe kritiek op de (wettelijke) regel om een legitimatiebewijs te tonen. Dat is B1-gedrag.',
-          background: 'Tegenwerkend gedrag wordt gesplitst in A-gedrag (gericht op eigen handelen) en B-gedrag (kritiek op regels of handhaving).',
-          optionNotes: [
-            'Onjuist: A1-gedrag betekent dat iemand smoesjes of excuses verzint voor eigen gedrag (bijv. "Ik heb mijn ID thuis laten liggen").',
-            'Onjuist: A2-gedrag betekent dat iemand zijn eigen gedrag ontkent (bijv. "Ik heb helemaal geen bier besteld").',
-            'Juist: B1-gedrag is het bekritiseren van een huisregel of wettelijke regel zelf ("Dat slaat helemaal nergens op").'
-          ]
-        },
-        {
-          chapter: 'H7',
-          question: 'Welke van de onderstaande drugs heeft een stimulerende werking?',
-          options: ['alcohol', 'wiet', 'xtc'],
-          correctIndex: 2,
-          explanation: 'XTC (MDMA) heeft zowel een stimulerende (oppeppende) als een bewustzijnsveranderende werking.',
-          background: 'Drugs worden op basis van hun effect op de hersenen ingedeeld in stimulerend, verdovend en bewustzijnsveranderend.',
-          optionNotes: [
-            'Onjuist: alcohol werkt verdovend op het centrale zenuwstelsel en vertraagt de reactiesnelheid.',
-            'Onjuist: wiet is in de eerste plaats bewustzijnsveranderend (en soms licht verdovend), niet stimulerend.',
-            'Juist: XTC verhoogt energie, hartslag en alertheid en is daarom een stimulerend middel.'
-          ]
-        },
-        {
-          chapter: 'H10',
-          question: "Welke bewering over verborgen camera's in een horecabedrijf is juist?",
-          options: [
-            "De aanwezigheid van verborgen camera's moet duidelijk kenbaar worden gemaakt aan de gasten.",
-            "De veiligheidsproblemen van horecabedrijven worden met verborgen camera's opgelost.",
-            "Een erkend bedrijf moet jaarlijks de verborgen camera's controleren."
-          ],
-          correctIndex: 0,
-          explanation: 'Gasten en medewerkers moeten vooraf duidelijk worden gewaarschuwd dat er cameratoezicht aanwezig is.',
-          background: 'Op grond van privacyregels is stiekem filmen zonder waarschuwing niet toegestaan; een sticker of bordje bij de entree is verplicht.',
-          optionNotes: [
-            'Juist: gasten moeten duidelijk geïnformeerd worden over cameratoezicht in het bedrijf.',
-            "Onjuist: camera's ondersteunen preventie en bewijsvoering, maar voorkomen incidenten niet zelfstandig zonder actief toezicht.",
-            'Onjuist: de verplichte jaarlijkse keuring door een erkend bedrijf geldt voor brandslanghaspels, niet voor camerasystemen.'
-          ]
-        },
-        {
-          chapter: 'H6',
-          question: 'Hoeveel procent korting op alcohol voor thuisgebruik (bijv. in een supermarkt of slijterij) is volgens de Alcoholwet maximaal toegestaan?',
-          options: ['15% korting', '25% korting', '40% korting'],
-          correctIndex: 1,
-          explanation: 'Landelijk geldt een verbod op prijsacties met meer dan 25% korting op alcohol voor thuisgebruik.',
-          background: 'Per 1 juli 2021 verving de Alcoholwet de Drank- en Horecawet om problematisch alcoholgebruik en stunten met alcoholprijzen terug te dringen.',
-          optionNotes: [
-            'Onjuist: 15% is geen kortingslimiet maar het alcoholpercentage dat de grens vormt tussen zwak- en sterkalcoholische dranken.',
-            'Juist: supermarkten en slijterijen mogen maximaal 25% korting geven op de reguliere verkoopprijs.',
-            'Onjuist: 40% is de grens waarbij gemeenten kortdurende prijsacties (< 24 uur, zoals happy hours) in de horeca mogen beperken of verbieden.'
-          ]
-        },
-        {
-          chapter: 'H6',
-          question: 'Welke jongere is volgens de Alcoholwet uitgezonderd van strafbaarstelling bij het kopen of bezitten van alcohol in het kader van toezicht?',
-          options: ['14- en 15-jarige vmbo-stagiairs', '16- en 17-jarige testkopers', '16- en 17-jarige barvrijwilligers'],
-          correctIndex: 1,
-          explanation: '16- en 17-jarige testkopers zijn uitgezonderd zodat gemeenten en BOA’s naleving van de leeftijdsgrens kunnen controleren.',
-          background: 'De nieuwe Alcoholwet introduceerde twee specifieke uitzonderingen voor minderjarigen om toezicht en beroepsonderwijs mogelijk te maken.',
-          optionNotes: [
-            'Onjuist: 14- en 15-jarige vmbo-leerlingen zijn alleen uitgezonderd voor het verstrekken tijdens een erkende horecastage, niet als testkoper.',
-            'Juist: 16- en 17-jarige testkopers mogen in opdracht van de toezichthouder alcohol proberen te kopen.',
-            'Onjuist: barvrijwilligers vallen niet onder de uitzondering voor toezicht/testaankopen.'
-          ]
-        },
-        {
-          chapter: 'H6',
-          question: 'Wat is volgens Artikel 151f van het Wetboek van Strafrecht GEEN misdrijf?',
-          options: [
-            'Alcohol schenken aan een duidelijk dronken persoon',
-            'Een 19-jarige weigeren omdat hij geen ID wil tonen',
-            'Iemand jonger dan 18 jaar dronken maken'
-          ],
-          correctIndex: 1,
-          explanation: 'Alcohol weigeren bij twijfel over de leeftijd is juist een wettelijke plicht en nooit strafbaar.',
-          background: 'Artikel 151f Sr merkt drie ernstige alcoholovertredingen uitdrukkelijk aan als misdrijf: schenken aan een dronken persoon, een minderjarige dronken maken en iemand met geweld of dreiging dwingen alcohol te drinken.',
-          optionNotes: [
-            'Onjuist: dit is wel een misdrijf volgens artikel 151f Sr.',
-            'Juist: wanneer iemand niet onmiskenbaar 18+ is en geen ID toont, ben je verplicht geen alcohol te schenken.',
-            'Onjuist: iemand onder de 18 dronken maken is expliciet strafbaar als misdrijf.'
-          ]
-        },
-        {
-          chapter: 'H7',
-          question: 'Onder welke wet en lijst valt lachgas (distikstofmonoxide) tegenwoordig?',
-          options: ['Warenwet', 'Opiumwet Lijst 1 (harddrugs)', 'Opiumwet Lijst 2 (softdrugs)'],
-          correctIndex: 2,
-          explanation: 'Lachgas is verplaatst van de Warenwet naar Lijst 2 van de Opiumwet en is daardoor verboden.',
-          background: 'Door opname op Lijst 2 is recreatief bezit, verkoop en vervoer van lachgas strafbaar.',
-          optionNotes: [
-            'Onjuist: de Warenwet was de oude regeling voordat het lachgasverbod inging.',
-            'Onjuist: Lijst 1 is gereserveerd voor harddrugs zoals cocaïne, heroïne, speed en XTC.',
-            'Juist: lachgas is geplaatst op Lijst 2 van de Opiumwet.'
-          ]
-        },
-        {
-          chapter: 'H9',
-          question: 'Wat is de maximale inzet en maximale winst per spel op een kansspelautomaat in de horeca?',
-          options: ['€ 0,20 inzet en € 40,00 winst', '€ 0,50 inzet en € 40,00 winst', '€ 0,20 inzet en € 60,00 winst'],
-          correctIndex: 0,
-          explanation: 'Op horecakansspelautomaten geldt een wettelijk maximum van € 0,20 inzet en € 40,00 winst per spel.',
-          background: 'Deze limieten uit de Wet op de kansspelen (WOK) en het Speelautomatenbesluit 2000 beperken financieel verlies en gokverslaving bij short-odd kansspelen.',
-          optionNotes: [
-            'Juist: € 0,20 per spel en maximaal € 40,00 winst is de exacte wettelijke limiet.',
-            'Onjuist: een inzet van € 0,50 per spel overschrijdt het wettelijke maximum van € 0,20.',
-            'Onjuist: een maximale winst van € 60,00 is hoger dan de toegestane € 40,00.'
-          ]
-        },
-        {
-          chapter: 'H9',
-          question: 'Welke instantie geeft de aanwezigheidsvergunning voor kansspelautomaten af?',
-          options: ['De Kansspelautoriteit', 'De gemeente', 'De politie'],
-          correctIndex: 1,
-          explanation: 'De gemeente (burgemeester) geeft de aanwezigheidsvergunning af voor de horecalokaliteit.',
-          background: 'Er zijn twee verschillende vergunningen voor kansspelautomaten: een voor de exploitant en een voor de locatie.',
-          optionNotes: [
-            'Onjuist: de Kansspelautoriteit verleent de exploitatievergunning aan de eigenaar/exploitant van de automaten, niet de aanwezigheidsvergunning.',
-            'Juist: de gemeente van de vestigingsplaats verleent de aanwezigheidsvergunning (max. 2 automaten in een hoogdrempelige zaak).',
-            'Onjuist: de politie adviseert mogelijk bij handhaving, maar geeft geen vergunningen uit.'
-          ]
-        },
-        {
-          chapter: 'H10',
-          question: 'Hoe vaak moeten respectievelijk een brandslanghaspel en draagbare blustoestellen worden gekeurd?',
-          options: [
-            'Brandslanghaspel elk jaar, draagbare blustoestellen elke 2 jaar',
-            'Beide elk jaar',
-            'Brandslanghaspel elke 2 jaar, draagbare blustoestellen elk jaar'
-          ],
-          correctIndex: 0,
-          explanation: 'Een brandslanghaspel wordt jaarlijks gekeurd; draagbare/overige blusmiddelen minimaal eens per 2 jaar.',
-          background: 'Tijdige keuring door een erkend bedrijf garandeert dat blusmiddelen bij brand direct en veilig functioneren.',
-          optionNotes: [
-            'Juist: haspel 1× per jaar, draagbare blustoestellen minimaal 1× per 2 jaar.',
-            'Onjuist: draagbare blustoestellen hebben een wettelijke keuringstermijn van 1× per 2 jaar.',
-            'Onjuist: hier zijn de termijnen omgedraaid.'
-          ]
-        },
-        {
-          chapter: 'H10',
-          question: 'Wat zijn de drie wettelijke kerntaken van een Bedrijfshulpverlener (BHV’er)?',
-          options: [
-            'EHBO verlenen, brand beperken/bestrijden, alarmeren en evacueren',
-            'EHBO verlenen, gasten fouilleren, brand melden bij de gemeente',
-            'Beveiliging regelen, kassa afstorten, vluchtroutes tekenen'
-          ],
-          correctIndex: 0,
-          explanation: 'De Arbowet bepaalt dat een BHV’er zorgt voor EHBO, beginnende brandbestrijding en alarmering/evacuatie.',
-          background: 'Hoe groter het bedrijf en de risico’s, hoe meer BHV’ers aanwezig moeten zijn tijdens openingstijden.',
-          optionNotes: [
-            'Juist: deze drie vormen samen exact het wettelijke takenpakket van de BHV’er.',
-            'Onjuist: fouilleren is geen BHV-taak (en brand meld je bij 112, niet bij de gemeente).',
-            'Onjuist: kassabeheer en beveiliging vallen niet onder bedrijfshulpverlening.'
-          ]
-        },
-        {
-          chapter: 'H10',
-          question: 'Vanaf hoeveel personen nachtverblijf is een omgevingsvergunning voor brandveilig gebruik nodig?',
-          options: ['Vanaf 10 personen', 'Vanaf 11 personen (meer dan 10)', 'Vanaf 25 personen'],
-          correctIndex: 1,
-          explanation: 'Bij nachtverblijf voor meer dan 10 personen (dus vanaf 11) is een omgevingsvergunning brandveilig gebruik verplicht.',
-          background: 'De brandweer controleert of het pand voldoet aan de eisen voor vluchtroutes, brandmelders en blusmiddelen.',
-          optionNotes: [
-            'Onjuist: bij precies 10 personen is nog geen vergunning vereist; de wet hanteert "meer dan 10".',
-            'Juist: vanaf 11 personen nachtverblijf geldt de vergunningplicht.',
-            'Onjuist: de grens ligt aanzienlijk lager, namelijk bij meer dan 10 personen.'
-          ]
-        },
-        {
-          chapter: 'H1',
-          question: 'Vanaf hoeveel uur arbeid per week (van alle medewerkers opgeteld) is een RI&E verplicht?',
-          options: ['Vanaf 20 uur per week', 'Vanaf 40 uur per week', 'Vanaf 80 uur per week'],
-          correctIndex: 1,
-          explanation: 'Zodra alle medewerkers samen minimaal 40 uur per week werken, is een schriftelijke RI&E verplicht.',
-          background: 'Een Risico-Inventarisatie en -Evaluatie (Arbowet art. 5) brengt alle gevaren voor gezondheid en veiligheid in kaart.',
-          optionNotes: [
-            'Onjuist: bij 20 uur geldt nog een lichter regime; de volledige RI&E-grens is 40 uur.',
-            'Juist: tenminste 40 uur arbeid per week bij elkaar opgeteld maakt de RI&E verplicht.',
-            'Onjuist: 80 uur is te hoog; de wettelijke ondergrens ligt bij 40 uur.'
-          ]
-        },
-        {
-          chapter: 'H3',
-          question: 'Wanneer spreekt men wettelijk van het misdrijf huisvredebreuk?',
-          options: [
-            'Als een gast weigert een consumptie af te rekenen',
-            'Als een gast na tweemaal vorderen weigert het bedrijf te verlaten',
-            'Als een gast buiten op het terras ruzie maakt'
-          ],
-          correctIndex: 1,
-          explanation: 'Verlaat een gast na het tweemaal officieel vorderen het bedrijf niet, dan pleegt hij huisvredebreuk (art. 138 Sr).',
-          background: 'De vorderingsprocedure luidt duidelijk: eerst "Ik vorder u voor de eerste maal..." en daarna "Ik vorder u voor de tweede maal om dit bedrijf te verlaten."',
-          optionNotes: [
-            'Onjuist: opzettelijk niet betalen heet flessentrekkerij (bedrog), geen huisvredebreuk.',
-            'Juist: het negeren van de tweemaal gegeven vordering om te vertrekken maakt het huisvredebreuk.',
-            'Onjuist: ruzie maken is overlast of agressie; pas na vordering en weigering te vertrekken is het huisvredebreuk.'
-          ]
+      let QUESTIONS = [];
+
+      // ==================== LOAD EXTERNAL /questions.json ====================
+      async function loadQuestions() {
+        const statusEl = document.getElementById('questionsStatus');
+        const btnExam = document.getElementById('btnStartExam');
+        const btnInf = document.getElementById('btnStartInfinite');
+        const btnCh = document.getElementById('btnStartChapter');
+
+        try {
+          const response = await fetch('/questions.json', { cache: 'no-cache' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const rawData = await response.json();
+          if (!Array.isArray(rawData)) {
+            throw new Error('questions.json moet een JSON-array zijn.');
+          }
+
+          QUESTIONS = rawData
+            .filter(item => item && item.id != null && item.question && Array.isArray(item.answers) && item.answers.length > 0)
+            .map(item => ({
+              id: String(item.id),
+              chapter: String(item.chapter || 'H1').trim().toUpperCase(),
+              question: String(item.question),
+              answers: item.answers.map(a => String(a)),
+              explanation: item.explanation ? String(item.explanation) : ''
+            }));
+
+          if (QUESTIONS.length === 0) {
+            throw new Error('Er zijn geen geldige vragen gevonden in /questions.json.');
+          }
+
+          statusEl.classList.add('hidden');
+          btnExam.disabled = false;
+          btnInf.disabled = false;
+          btnCh.disabled = false;
+          btnExam.textContent = 'Start proefexamen';
+          btnInf.textContent = 'Start oneindige modus';
+          btnCh.textContent = 'Start hoofdstuk';
+        } catch (err) {
+          console.error('Fout bij laden van /questions.json:', err);
+          statusEl.classList.remove('hidden');
+          statusEl.innerHTML = `<strong>Let op:</strong> De vragen konden niet worden geladen vanuit <code>/questions.json</code> (${err.message}). Controleer of het bestand op de juiste locatie staat en geldige JSON bevat.`;
+          btnExam.textContent = 'Niet beschikbaar';
+          btnInf.textContent = 'Niet beschikbaar';
+          btnCh.textContent = 'Niet beschikbaar';
         }
-      ];
-
-      // ==================== PROGRAMMATIC GENERATOR TO REACH 500 UNIQUE QUESTIONS WITH OPTION-SPECIFIC FEEDBACK ====================
-      const TEMPLATES = [
-        {
-          chapter: 'H1',
-          items: [
-            ['Wat betekent het begrip "sociaal" in Sociale Hygiëne?', 'Gevoel hebben voor wat anderen denken of willen in de maatschappij', 'Het altijd gratis weggeven van consumpties', 'Het organiseren van personeelsfeesten', 0, 'Sociaal betekent dat mensen rekening houden met anderen en de maatschappij.', 'Sociale hygiëne beschermt veiligheid, gezondheid en welzijn van gasten en medewerkers.'],
-            ['Wat is de betekenis van een waarde?', 'Een concrete gedragsregel bepaald door de cultuur', 'Dat wat iemand persoonlijk nastreeft (zoals eerlijkheid of veiligheid)', 'Een straf uit het Wetboek van Strafrecht', 1, 'Waarden zijn idealen die je nastreeft; normen zijn de concrete gedragsregels.', 'Voorbeeld: waarde = veiligheid, norm = helm dragen op een scooter.'],
-            ['Wat is de betekenis van een norm?', 'Een persoonlijke wens zonder gedragsregel', 'Een concrete gedragsregel bepaald door onze cultuur', 'De kostprijs van een product', 1, 'Normen vertalen waarden naar concreet, zichtbaar gedrag in de samenleving.', 'Bijvoorbeeld: opstaan voor ouderen in de tram of niet voordringen.'],
-            ['Wat wordt bedoeld met ethiek?', 'De filosofie/leer over wat goed en slecht (moreel) gedrag is', 'Het schoonmaken van de keuken', 'De btw-berekening van de bar', 0, 'Ethiek gaat over moreel gedrag op basis van waarden en fatsoensnormen.', 'Het helpt leidinggevenden eerlijke en respectvolle keuzes te maken.'],
-            ['Welke drie onderdelen vormen samen de gastvrijheidsformule?', 'Prijs, Plaats en Promotie', 'Product, Gedrag (medewerkers & gasten) en Omgeving/sfeer', 'Beveiliging, Brandweer en Gemeente', 1, 'De gastvrijheidsformule draait om de totale beleving van de gast.', 'Naast de 6 P’s stem je product, gedrag en omgeving op elkaar af.'],
-            ['Welke extra P geldt bij de winkelformule van slijterijen?', 'Fysieke distributie', 'Persoonlijke beveiliging', 'Parkeergelegenheid', 0, 'Slijterijen kennen 7 P’s: de 6 reguliere P’s plus fysieke distributie.', 'Fysieke distributie beschrijft de manier waarop de drank wordt aangeboden aan de klant.'],
-            ['Welke vier typen bedrijven verkopen alcohol voor thuisgebruik?', 'Hotels, restaurants, cafés en discotheken', 'Zelfstandige slijters, slijterijketens, levensmiddelenzaken en speciaalzaken', 'Sportkantines, buurthuizen, theaters en musea', 1, 'Alcohol voor thuisgebruik wordt verkocht via deze vier retailkanalen.', 'In supermarkten moet sterke drank in een afgescheiden slijterijruimte worden verkocht.'],
-            ['Wat kenmerkt een paracommerciële rechtspersoon?', 'Alcoholverkoop is de hoofdactiviteit', 'Een stichting of vereniging waarbij alcoholverkoop niet de hoofdzaak is', 'Een onderneming zonder enige vergunningplicht', 1, 'Voorbeelden zijn sportverenigingen, buurtcentra en culturele stichtingen.', 'Er moet altijd een leidinggevende met SH óf een vrijwilliger met IVA aanwezig zijn.'],
-            ['Welke instructie is verplicht voor barvrijwilligers bij paracommerciële instellingen zonder aanwezige leidinggevende?', 'BHV-diploma', 'IVA (Instructie Verantwoord Alcoholschenken)', 'VCA-basis', 1, 'Vrijwilligers met een geregistreerde IVA mogen verantwoord alcohol schenken.', 'De namen van deze vrijwilligers moeten op de locatie worden geregistreerd.'],
-            ['Welke instantie controleert op naleving van de Arbowet?', 'Nederlandse Arbeidsinspectie (Inspectie SZW)', 'De brandweer', 'De Kansspelautoriteit', 0, 'Bij overtreding van de Arbowet kan de Arbeidsinspectie boetes opleggen.', 'Werkgevers zijn verplicht voorlichting, instructie, toezicht en werkoverleg te verzorgen.'],
-            ['Hoeveel jaar moet een leidinggevende volgens de Alcoholwet minimaal zijn?', '18 jaar', '21 jaar', '25 jaar', 1, 'Een leidinggevende moet minimaal 21 jaar oud zijn en over Sociale Hygiëne beschikken.', 'Alleen eigenaren ondergaan nog een strafrechtelijke toets op zedelijk gedrag.'],
-            ['Vanaf welke leeftijd mag je werken in een ruimte waar alcohol geschonken wordt?', '14 jaar', '15 jaar', '16 jaar', 2, 'Onder de 16 jaar mag niemand werken in de ruimte waar alcohol wordt geschonken.', 'In de keuken zonder alcoholverstrekking mag een 15-jarige wel werken.']
-          ]
-        },
-        {
-          chapter: 'H2',
-          items: [
-            ['Welke twee soorten communicatie worden altijd uitgewisseld?', 'Schriftelijke en digitale communicatie', 'Verbale en non-verbale communicatie', 'Formele en informele communicatie', 1, 'Verbaal = gesproken woorden; non-verbaal = lichaamstaal, kleding en gezichtsuitdrukking.', 'Overeenstemmend communiceren betekent dat woorden en houding kloppen met elkaar.'],
-            ['Wat wordt bedoeld met het inhoudsniveau van communicatie?', 'Hoe iets wordt gezegd en de relatie', 'Wat er letterlijk wordt gezegd (feiten)', 'Het muziekvolume', 1, 'Over inhoudelijke feiten ontstaat zelden discussie.', 'Het betrekkingsniveau gaat juist over de toon en onderlinge verhouding.'],
-            ['Wat wordt bedoeld met het betrekkingsniveau van communicatie?', 'De relatie tussen zender en ontvanger (hoe iets wordt gezegd)', 'Het aantal woorden per minuut', 'De huisregels bij de deur', 0, 'Betrekking bepaalt hoe een boodschap gevoelsmatig bij de gast binnenkomt.', 'Een vriendelijke toon voorkomt onnodige conflicten.'],
-            ['Welke drie fases horen bij gastgerichtheid?', 'Ontvangst, verblijf en afscheid', 'Bestellen, koken en afrekenen', 'Controleren, corrigeren en sanctioneren', 0, 'Elke gast doorloopt ontvangst, verblijf en afscheid.', 'Een hartelijk afscheid bepaalt vaak of een gast terugkomt.'],
-            ['Wat is een voorbeeld van een subjectieve klacht?', 'Een stukje kurk in de wijn', 'De smaak van de wijn valt tegen', 'Een vies wijnglas', 1, 'Subjectieve klachten gaan over persoonlijke smaak of voorkeur.', 'Kurk of vuile glazen zijn objectieve (gegronde) klachten.'],
-            ['Wanneer is een klacht gegrond?', 'Als de gast objectief gelijk heeft (bijv. koud eten of vuil glas)', 'Als het puur om persoonlijke smaak gaat', 'Als iemand gratis drinken wil zonder reden', 0, 'Bij gegronde klachten bied je excuses aan en zorg je direct voor een oplossing.', 'Gebruik hiervoor het gespreksmodel Klachten.'],
-            ['Wanneer neem je een gesprek van een collega over?', 'Als de collega bang wordt of controle dreigt te verliezen', 'Als de collega pauze wil', 'Als een gast wil afrekenen', 0, 'Loop rustig naar de gast, stel jezelf voor en vraag wat er aan de hand is.', 'Overnemen voorkomt escalatie.'],
-            ['Met hoeveel medewerkers moet je minimaal zijn bij het scheiden van vechtende partijen?', 'Alleen (1 medewerker)', 'Minimaal 2 medewerkers', 'Minimaal 5 medewerkers', 1, 'Ga nooit alleen tussen vechtende partijen staan.', 'Bij wapens: afstand houden en direct 112 bellen.'],
-            ['Wat doe je bij een conflict met een goede vriend of bekende?', 'Zelf extra streng optreden', 'Het gesprek delegeren aan een collega', 'De vriend negeren', 1, 'Delegeren voorkomt belangenverstrengeling en gezichtsverlies.', 'Een neutrale collega kan de regel objectief handhaven.']
-          ]
-        },
-        {
-          chapter: 'H3',
-          items: [
-            ['Wat is een gebodsregel?', 'Iets wat verboden is', 'Een opgelegde verplichting (bijv. jas ophangen)', 'Een tip voor de bediening', 1, 'Een gebod verplicht tot een handeling; een verbod verbiedt iets.', 'Voorbeeld gebod: ID tonen op verzoek.'],
-            ['Wat is een verbodsregel?', 'Iets wat niet mag (bijv. eigen drank meenemen)', 'Een verplichte consumptie', 'Een ongeschreven norm', 0, 'Verbodsregels markeren duidelijk wat niet is toegestaan.', 'Huisregels bevatten zowel gebods- als verbodsregels.'],
-            ['Uit welke drie onderdelen bestaat een wettelijke regel?', 'Doel, inhoud en waarom', 'Norm, sanctie en kwalificatie', 'Plaats, prijs en product', 1, 'Norm = gebod/verbod, sanctie = straf, kwalificatie = naam van het feit.', 'Voorbeeld: diefstal of huisvredebreuk.'],
-            ['Uit welke vier onderdelen bestaat een goede huisregel?', 'Doel, inhoud, waarom en sanctie', 'Norm, kwalificatie, prijs en boete', 'Naam, adres, datum en handtekening', 0, 'Een duidelijke huisregel voorkomt discussies aan de deur en bar.', 'Alle medewerkers moeten de regels kennen en consequent naleven.'],
-            ['Wat zijn de drie stappen van het handhaven van huisregels?', 'Controleren, corrigeren en sanctioneren', 'Kijken, vragen en weigeren', 'Waarschuwen, bellen en schrijven', 0, 'Handhaven begint met actief controleren en rondlopen.', 'Corrigeren stopt lichte overtredingen; sanctioneren past bij herhaling of zware feiten.'],
-            ['Welke vragen behoren tot de zeven W’s bij feitenonderzoek?', 'Wie, wat, waar, wanneer, waarmee, waartoe, waarom', 'Wie, waarheen, hoeveel, wanneer, welke, hoe, waarom', 'Wat, welk, wiens, wie, waar, wanneer, hoe', 0, 'Met de 7 W’s leg je een incident objectief vast.', 'Dit is ook nuttig voor de politie bij aangifte.'],
-            ['Waarom is een schriftelijke ontzegging beter dan een mondelinge?', 'Die is goedkoper', 'Die dient als bewijs en kan met de politie worden gedeeld', 'Die duurt automatisch 10 jaar', 1, 'Een schriftelijke ontzegging is moeilijk te ontkennen door de gast.', 'Wil de gast geen ID geven, dan kan de politie helpen de gegevens te achterhalen.'],
-            ['Wie mag een gast wettelijk verplichten zijn ID te tonen?', 'De horecaondernemer', 'De portier', 'Alleen de politie (en BOA)', 2, 'Horecapersoneel mag vragen naar ID (en bij weigering toegang/alcohol weigeren), maar alleen de politie mag tonen afdwingen.', 'Belangrijk onderscheid op het examen.'],
-            ['In welk artikel van de Grondwet staat het discriminatieverbod?', 'Artikel 1 van de Grondwet', 'Artikel 151f', 'Artikel 24 Alcoholwet', 0, 'Iedereen wordt in gelijke gevallen gelijk behandeld.', 'Discriminatie is daarnaast strafbaar in het Wetboek van Strafrecht.'],
-            ['Welk criterium hoort bij een geldig deurbeleid?', 'Het getalscriterium (max. aantal bezoekers)', 'Religieuze voorkeur', 'Politieke gezindheid', 0, 'Geldige criteria zijn getalscriterium, leeftijd, kleding, gedrag, kredietwaardigheid en huisregels.', 'Uitsluiten op afkomst, geloof of geaardheid is verboden discriminatie.'],
-            ['Wie moet een ondernemer als eerste informeren na het opstellen van huisregels?', 'De politie', 'De eigen medewerkers', 'De gasten', 1, 'Medewerkers moeten de regels eerst zelf kennen en kunnen uitleggen.', 'Daarna worden de gasten duidelijk geïnformeerd.']
-          ]
-        },
-        {
-          chapter: 'H4',
-          items: [
-            ['Wat is kenmerkend voor A1-gedrag?', 'Gedrag ontkennen', 'Excuses/smoesjes verzinnen voor eigen gedrag', 'Kritiek op de huisregels', 1, 'Bij A1-gedrag geeft de gast excuses voor zijn overtreding.', 'A2 is het volledig ontkennen van het gedrag.'],
-            ['Wat is kenmerkend voor A2-gedrag?', 'Excuses verzinnen', 'Het eigen gedrag ontkennen', 'Uitschelden van de medewerker', 1, 'Voorbeeld A2: "Ik heb helemaal niets omgegooid."', 'Uitschelden valt onder C-gedrag.'],
-            ['Wat is kenmerkend voor B1-gedrag?', 'Kritiek op de huisregels of wettelijke regels', 'Kritiek op de handhaving of sanctie', 'Fysieke bedreiging', 0, 'Voorbeeld B1: "Wat een stomme regel!"', 'B2 gaat over de manier van handhaven of de straf.'],
-            ['Wat is kenmerkend voor B2-gedrag?', 'Kritiek op de huisregels', 'Kritiek op de handhaving of sancties', 'Gedrag ontkennen', 1, 'Voorbeeld B2: "Waarom mag hij wel binnen en ik niet?"', 'Blijf rustig en buig B-gedrag om met argumenten.'],
-            ['Wat valt onder C-gedrag (agressief gedrag)?', 'Excuses verzinnen', 'Treiteren, uitschelden en seksuele intimidatie', 'Een fout op de rekening melden', 1, 'C-gedrag tast jou persoonlijk aan in vrijheid of integriteit.', 'Het gaat een stap verder dan A- of B-gedrag.'],
-            ['Wat valt onder D-gedrag (gewelddadig gedrag)?', 'Dreigen met geweld of geweld gebruiken', 'Kritiek op een huisregel', 'Te laat betalen', 0, 'D-gedrag omvat fysieke of verbale bedreiging (art. 285 Sr) en daadwerkelijk geweld.', 'Schakel bij D-gedrag altijd hulp en/of de politie in.'],
-            ['Wat zijn de 4 stappen om A/B-gedrag om te buigen?', 'Ruimte geven, begrip tonen, argumenten geven, medewerking vragen', 'Waarschuwen, negeren, schelden, vorderen', 'Negeren, vastpakken, afzonderen, bellen', 0, 'Door eerst ruimte en begrip te tonen daalt de weerstand.', 'Daarna geef je argumenten en vraag je opnieuw om medewerking.'],
-            ['Hoe pak je een grote, luidruchtige groep het beste aan?', 'Direct de hele groep weigeren', 'De formele of informele leider aanspreken onder vier ogen', 'Boos roepen vanaf de bar', 1, 'Respect tonen aan de leider voorkomt gezichtsverlies voor de groep.', 'Maak bij binnenkomst al duidelijke afspraken.'],
-            ['Wat is flessentrekkerij?', 'Te veel glazen meenemen', 'Opzettelijk consumeren en weigeren te betalen', 'Glas in de verkeerde bak gooien', 1, 'Flessentrekkerij is een vorm van crimineel bedrog in de horeca.', 'Andere vormen zijn afpersing, overvallen en fraude.']
-          ]
-        },
-        {
-          chapter: 'H5',
-          items: [
-            ['Welk gespreksmodel gebruik je bij een dronken gast die nog een borrel bestelt?', 'Nee-verkopen', 'Verborgen regelovertreding', 'Klachten', 0, 'Bij nee-verkopen weiger je een product of toegang op een nette, zakelijke manier.', 'Open met inzicht tonen, regel noemen en een alternatief aanbieden.'],
-            ['Welk gespreksmodel gebruik je bij een vermoeden van drugsgebruik op het toilet?', 'Verborgen regelovertreding', 'Nee-verkopen', 'Klachten', 0, 'Je hebt aanwijzingen maar geen 100% heterdaad.', 'Beschrijf aanwijzingen, geef vermoeden aan, noem de regel en geef een waarschuwing.'],
-            ['Wat is stap 2 in het gespreksmodel Openlijke regelovertreding?', 'Ruimte geven voor een reactie', 'Direct sanctie uitvoeren', 'Het gesprek openen', 0, 'Stap 1 = openen, stap 2 = ruimte geven voor reactie, stap 3 = ombuigen.', 'Stap 4 is waarschuwing, stap 5 is sanctie.'],
-            ['Wat is stap 1 in het gespreksmodel Agressie en geweld?', 'Terugschelden', 'Gedrag negeren (laat je niet provoceren)', 'Direct fysiek ingrijpen', 1, 'Voorkom escalatie door je niet uit de tent te laten lokken.', 'Daarna: gedrag beschrijven, tot de orde roepen, waarschuwing, sanctie.'],
-            ['Welke drie onderdelen horen bij stap 1 van Nee-verkopen?', 'Inzicht tonen, regel aangeven, alternatief aanbieden', 'Negeren, waarschuwen, vorderen', 'Excuses, compensatie, afrekenen', 0, 'Een goed alternatief (bijv. fris of koffie) houdt de sfeer positief.', 'Blijf zakelijk, rustig en duidelijk.'],
-            ['Waarom bewaar je bij een handhavingsgesprek minimaal 1 meter afstand?', 'Zodat de gast zich niet bedreigd voelt en jij veilig blijft', 'Zodat anderen mee kunnen luisteren', 'Omdat dat in de Tabakswet staat', 0, 'Voldoende afstand voorkomt spanning en geeft jou reactietijd.', 'Combineer met oogcontact en open houding.'],
-            ['Welke twee stappen horen bij het gespreksmodel Klachten?', 'Klacht aanhoren (begrip & excuses) en klacht afhandelen (oplossing/compensatie)', 'Klacht negeren en gast verwijderen', 'Waarschuwen en sanctioneren', 0, 'Luister eerst actief voordat je een oplossing aandraagt.', 'Zo maak je van een ontevreden gast weer een tevreden gast.']
-          ]
-        },
-        {
-          chapter: 'H6',
-          items: [
-            ['Vanaf welk alcoholpercentage spreekt men wettelijk van sterke drank?', 'Vanaf 10% alcohol', 'Vanaf 15% alcohol', 'Vanaf 20% alcohol', 1, 'Zwakalcoholisch is 0,5% tot 15%; sterk is 15% of meer alcohol.', 'Bier, wijn, port en sherry zijn zwakalcoholisch.'],
-            ['Hoeveel gram pure alcohol bevat één standaardglas bier, wijn of sterke drank?', '5 gram', '10 gram', '15 gram', 1, 'Bier (250cc 5%), wijn (100cc 12%) en sterk (35cc 35–40%) bevatten alle ca. 10 gram pure alcohol.', 'Dat leidt tot ca. 0,2‰ bij mannen en 0,3‰ bij vrouwen.'],
-            ['Welk orgaan breekt circa 95% van de alcohol af?', 'De lever', 'De nieren', 'De maag', 0, 'De lever doet er ongeveer 1 tot 1,5 uur over om 1 standaardglas af te breken.', 'Koffie of een koude douche versnelt dit niet.'],
-            ['Wat is de wettelijke BAG-limiet in het verkeer voor een ervaren bestuurder?', '0,2 promille', '0,5 promille', '0,8 promille', 1, 'Ervaren bestuurders: max. 0,5 promille (220 µg/l adem).', 'Beginnende bestuurders: max. 0,2 promille (88 µg/l).'],
-            ['Wat is de wettelijke BAG-limiet voor een beginnend bestuurder?', '0,2 promille', '0,5 promille', '0,0 promille', 0, 'Beginnende bestuurders mogen maximaal 0,2 promille (88 µg/l) hebben.', 'Eén glas kan deze grens al benaderen of overschrijden.'],
-            ['Wat is wederverstrekking van alcohol?', 'Een 18+’er koopt alcohol en geeft dit door aan iemand onder de 18', 'Twee bier tegelijk bestellen', 'Alcohol schenken na sluitingstijd', 0, 'Onder de Alcoholwet is ook de doorgevende meerderjarige zelf strafbaar.', 'Let op het terras en bij groepen goed op indirecte verstrekking.'],
-            ['Welk proces verhoogt het alcoholpercentage boven de 15%?', 'Gisting', 'Distilleren', 'Pasteuriseren', 1, 'Gisting stopt rond 15%; distilleren (verdampen en condenseren) verhoogt tot 98–100%.', 'Whisky, rum en wodka zijn gedistilleerde dranken.'],
-            ['Welke factor beïnvloedt het daadwerkelijke BAG in het bloed NIET?', 'Geslacht en lichaamsgewicht', 'Mate van gewenning aan alcohol', 'Een volle maag', 1, 'Gewenning verandert wel hoe dronken je je voelt, maar niet het werkelijke promillage.', 'Gewicht, geslacht, maagvulling en drinktempo bepalen het BAG wel.'],
-            ['Wie is binnen de gemeente verantwoordelijk voor de naleving van de Alcoholwet?', 'De burgemeester', 'De politiechef', 'De brandweercommandant', 0, 'De burgemeester handhaaft via gemeentelijke BOA’s.', 'Hij/zij kan bij overtredingen de vergunning schorsen of intrekken.']
-          ]
-        },
-        {
-          chapter: 'H7',
-          items: [
-            ['Welke drie categorieën drugs kennen we qua werking?', 'Stimulerend, verdovend en bewustzijnsveranderend', 'Legaal, halflegaal en illegaal', 'Poeder, pil en vloeistof', 0, 'Stimulerend = oppeppend, verdovend = versuffend, bewustzijnsveranderend = vervorming.', 'XTC is stimulerend én bewustzijnsveranderend.'],
-            ['Welke drug is typisch verdovend?', 'Cocaïne', 'Speed', 'GHB', 2, 'GHB werkt sterk verdovend en kent een groot risico op "out gaan" en ademhalingsstilstand.', 'Nooit zelf laten slapen bij bewusteloosheid; bel 112.'],
-            ['Wat betekent het gedoogbeleid voor softdrugs?', 'Softdrugs zijn volledig legaal', 'Officieel strafbaar, maar bezit tot 5 gram wordt niet vervolgd', 'Je mag onbeperkt kweken', 1, 'Voor eigen gebruik worden max. 5 gram softdrugs en 5 plantjes gedoogd.', 'Voor harddrugs geldt max. 0,5 gram eigen gebruik.'],
-            ['Waar staat de letter I in AHOJ-GI voor?', 'Informatie', 'Ingezetenencriterium (alleen inwoners van Nederland)', 'Identificatie vanaf 21 jaar', 1, 'AHOJ-GI: geen Afficheren, Harddrugs, Overlast, Jongeren (<18), Grote hoeveelheden (>5g/500g) en Ingezetenen.', 'Coffeeshops moeten zich strikt aan deze zes criteria houden.'],
-            ['Wat is de maximale handelsvoorraad van een coffeeshop?', '100 gram', '500 gram', '1000 gram', 1, 'Maximaal 500 gram op voorraad en max. 5 gram per persoon per dag verkopen.', 'Verkoop aan minderjarigen is streng verboden.'],
-            ['Wat is lichamelijke afhankelijkheid?', 'Het zonder drugs ongezellig vinden', 'Ontwenningsverschijnselen krijgen als je stopt', 'Geldproblemen door drugs', 1, 'Voorbeelden: trillen, zweten, braken of angst bij stoppen.', 'Vooral sterk bij alcohol, GHB en heroïne.'],
-            ['Welke plek in een horecazaak wordt het vaakst gebruikt om drugs te verhandelen?', 'De keuken', 'De toiletten', 'Het terras', 1, 'Regelmatige controle van de toiletten is een kernmaatregel tegen drugshandel.', 'Controleer discreet en consequent.']
-          ]
-        },
-        {
-          chapter: 'H8',
-          items: [
-            ['Sinds welk jaar geldt het rookverbod in de Nederlandse horeca?', '1990', '2008', '2015', 1, '1990 was de eerste Tabakswet; sinds 2008 geldt het horecarookverbod.', 'In 2019 verbood de Hoge Raad ook alle aparte rookruimtes.'],
-            ['Welke stof in tabak is verslavend en verhoogt de bloeddruk?', 'Teer', 'Koolmonoxide', 'Nicotine', 2, 'Nicotine bereikt binnen 10 seconden de hersenen en werkt ca. 20 minuten.', 'Koolmonoxide verlaagt zuurstoftransport; teer beschadigt de trilhaartjes.'],
-            ['Welke instantie controleert de Tabakswet?', 'De NVWA', 'De gemeente', 'De brandweer', 0, 'De Nederlandse Voedsel- en Warenautoriteit voert onaangekondigde controles uit.', 'Boetes kunnen hoog oplopen bij herhaling.'],
-            ['Wanneer mag er op een buitenterras gerookt worden?', 'Als minimaal één zijde van het terras volledig open is', 'Altijd, ook in een dichte partytent', 'Nooit', 0, 'Een volledig afgesloten terras geldt wettelijk als binnenruimte.', 'Minimaal één zijde moet volledig open blijven.'],
-            ['Welke stof beschadigt de trilhaartjes in de longen?', 'Teer', 'Nicotine', 'Koolmonoxide', 0, 'Teer veroorzaakt de kenmerkende rokershoest en vergroot de kans op kanker.', 'Koolmonoxide zorgt voor een verminderde conditie.']
-          ]
-        },
-        {
-          chapter: 'H9',
-          items: [
-            ['Hoeveel kansspelautomaten mogen maximaal in een hoogdrempelige horecazaak staan?', '1 automaat', '2 automaten', '4 automaten', 1, 'Hoogdrempelig (alcohol ter plaatse): max. 2. Laagdrempelig: 0.', 'Voor behendigheidsspellen is geen vergunning vereist.'],
-            ['Wat is het "tunneleffect" bij een gokverslaafde?', 'Geen enkele aandacht meer voor de omgeving', 'Sneller prijs uitkeren', 'Alleen in het donker spelen', 0, 'De speler gaat volledig op in de kast en merkt niemand meer op.', 'Andere signalen: schelden, schoppen tegen de kast en punten laten staan.'],
-            ['Voor welk type automaat is GEEN vergunning nodig?', 'Kansspelautomaat', 'Behendigheidsautomaat (bijv. flipperkast)', 'Gokkast met uitbetaling', 1, 'Behendigheidsspellen zonder geldwinst zijn vergunningvrij.', 'Kansspelautomaten vereisen zowel een aanwezigheids- als exploitatievergunning.'],
-            ['Welke maatregel helpt gokverslaving voorkomen?', 'Gratis geld wisselen', 'Geen wisselgeld meer geven en speellimiet instellen', 'De kast uit het zicht zetten', 1, 'Zet de automaat altijd in het zicht van het personeel.', 'Geef medewerkers voorlichting over verslavingssignalen.'],
-            ['Welk opschrift is verplicht volgens het Speelautomatenbesluit 2000?', 'Spelen onder de 18 jaar is niet toegestaan', 'Altijd prijsgarantie', 'Maximaal € 5 per spel', 0, 'Verplichte teksten: toevalskarakter is niet te beïnvloeden, voorkom gokverslaving/speel met mate, onder 18 niet toegestaan, speel bewust.', 'Zo worden gasten direct gewaarschuwd.']
-          ]
-        },
-        {
-          chapter: 'H10',
-          items: [
-            ['Welke drie elementen vormen de branddriehoek?', 'Water, hout en wind', 'Zuurstof, brandbare stof en ontbrandingsbron', 'Elektriciteit, gas en licht', 1, 'Neem je één element weg, dan dooft het vuur.', 'Veel branden ontstaan door oververhitte verlichting of snoerhaspels.'],
-            ['Wat zijn de 4 O’s van brandoorzaken?', 'Onwetendheid, Onverschilligheid, Onvoorzichtigheid, Opzet', 'Overleg, Orde, Overzicht, Opruiming', 'Olie, Ozon, Overlast, Ongeluk', 0, 'Preventie richt zich op het wegnemen van deze vier oorzaken.', 'Instructie en toezicht zijn daarbij cruciaal.'],
-            ['Wat is een moedersleutel?', 'Alleen voor het magazijn', 'Een sleutel die alle deuren in het pand opent', 'De reservesleutel van de kluis', 1, 'Er moet altijd iemand met een moedersleutel aanwezig zijn bij calamiteiten.', 'Geef deze nooit aan een gast.'],
-            ['Wat is een combikluis (afroomkluis)?', 'Een kluis met afstortgleuf, tijdslot en vertragingsmechanisme', 'Een open kassalade', 'Een kluis zonder slot', 0, 'Direct afstorten van overtollig kasgeld beperkt de schade bij een overval.', 'Plaats de kassa altijd buiten direct bereik van gasten.'],
-            ['Onder welke wet valt een horecaportier?', 'Alcoholwet', 'Wet particuliere beveiligingsorganisaties en recherchebureaus (Wpbr)', 'Tabakswet', 1, 'Een portier moet gescreend en gecertificeerd zijn volgens de Wpbr.', 'Hij/zij draagt een legitimatiepas van de beveiligingsorganisatie.'],
-            ['Wat is de richtlijn voor verlichtingssterkte in horecaruimten?', '10 lux', '50 lux (op 1 meter boven de vloer)', '200 lux', 1, 'Goede verlichting (50 lux op 1 meter hoogte) verbetert overzicht en veiligheid.', 'Verlicht ook de buitenzijde en vluchtroutes goed.'],
-            ['Waarvoor wordt een AED gebruikt?', 'Brand blussen', 'Bij een hartstilstand', 'Alcohol meten', 1, 'Een Automatische Externe Defibrillator (AED) redt levens bij een hartstilstand.', 'Zorg dat iedereen weet waar de AED hangt.']
-          ]
-        }
-      ];
-
-      function buildAllQuestions() {
-        const list = [];
-        CORE_QUESTIONS.forEach((q, idx) => {
-          list.push(Object.assign({ id: 'q_' + idx }, q));
-        });
-
-        const flat = [];
-        TEMPLATES.forEach(group => {
-          group.items.forEach(item => {
-            flat.push({
-              chapter: group.chapter,
-              question: item[0],
-              options: [item[1], item[2], item[3]],
-              correctIndex: item[4],
-              explanation: item[5],
-              background: item[6]
-            });
-          });
-        });
-
-        const contexts = [
-          '',
-          'In een drukbezocht café: ',
-          'Tijdens een controle in de horeca: ',
-          'Volgens de SVH-exameneisen: ',
-          'In de dagelijkse horecapraktijk: ',
-          'Voor een leidinggevende geldt: '
-        ];
-
-        let tIdx = 0;
-        let round = 0;
-        while (list.length < 500) {
-          const base = flat[tIdx % flat.length];
-          const prefix = contexts[round % contexts.length];
-          const qText = round === 0 ? base.question : (prefix + base.question.charAt(0).toLowerCase() + base.question.slice(1));
-          const correctText = base.options[base.correctIndex];
-          const optionNotes = base.options.map((opt, i) =>
-            i === base.correctIndex
-              ? `Juist: "${opt}" is correct omdat ${base.explanation.charAt(0).toLowerCase() + base.explanation.slice(1)}`
-              : `Onjuist: "${opt}" is niet juist. Het correcte antwoord is "${correctText}", want ${base.explanation.charAt(0).toLowerCase() + base.explanation.slice(1)}`
-          );
-
-          list.push({
-            id: 'q_' + list.length,
-            chapter: base.chapter,
-            question: qText,
-            options: base.options,
-            correctIndex: base.correctIndex,
-            explanation: base.explanation,
-            background: base.background,
-            optionNotes
-          });
-
-          tIdx++;
-          if (tIdx % flat.length === 0) round++;
-        }
-
-        return list.slice(0, 500);
       }
 
-      const QUESTIONS = buildAllQuestions();
-
-      // ==================== MASSIVELY EXPANDED THEORY MODULES (H1–H10) ====================
+      // ==================== THEORY MODULES (H1–H10) - LOKAAL ====================
       const THEORY_CARDS = [
         {
           chapter: 'H1',
@@ -1336,6 +947,8 @@
         index: 0,
         correctCount: 0,
         answered: false,
+        currentShuffledOptions: [],
+        currentCorrectIndex: 0,
         history: [],
         lastId: null
       };
@@ -1410,10 +1023,16 @@
         return weighted[Math.floor(Math.random() * weighted.length)];
       }
 
+      function letterForIndex(idx) {
+        return String.fromCharCode(65 + idx); // A, B, C, D, ...
+      }
+
       // ==================== QUIZ ENGINE ====================
       function startQuiz(mode, chapterId) {
+        if (QUESTIONS.length === 0) return;
+
         quizState.mode = mode;
-        quizState.chapterId = chapterId || 'H1';
+        quizState.chapterId = (chapterId || 'H1').toUpperCase();
         quizState.index = 0;
         quizState.correctCount = 0;
         quizState.history = [];
@@ -1421,9 +1040,14 @@
 
         if (mode === 'exam') {
           quizState.pool = shuffle(QUESTIONS).slice(0, 40);
-          document.getElementById('quizModeLabel').textContent = 'Proefexamen (40 vragen)';
+          document.getElementById('quizModeLabel').textContent = `Proefexamen (${quizState.pool.length} vragen)`;
         } else if (mode === 'chapter') {
-          quizState.pool = shuffle(QUESTIONS.filter(q => q.chapter === quizState.chapterId));
+          const chapterPool = QUESTIONS.filter(q => q.chapter === quizState.chapterId);
+          if (chapterPool.length === 0) {
+            alert(`Er zijn geen vragen gevonden voor hoofdstuk ${quizState.chapterId}.`);
+            return;
+          }
+          quizState.pool = shuffle(chapterPool);
           document.getElementById('quizModeLabel').textContent = 'Hoofdstuk ' + quizState.chapterId;
         } else {
           quizState.pool = [pickSmartQuestion(QUESTIONS)];
@@ -1451,24 +1075,31 @@
         updateQuestionStatsBadge(q.id);
         document.getElementById('qText').textContent = q.question;
 
+        // Shuffle answers while tracking which one was originally answers[0] (the correct answer)
+        const wrappedOptions = q.answers.map((text, origIdx) => ({
+          text,
+          isCorrect: origIdx === 0
+        }));
+        const shuffledOptions = shuffle(wrappedOptions);
+        quizState.currentShuffledOptions = shuffledOptions;
+        quizState.currentCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
         const optContainer = document.getElementById('qOptions');
         optContainer.innerHTML = '';
-        const letters = ['A', 'B', 'C'];
-        q.options.forEach((optText, i) => {
+        shuffledOptions.forEach((opt, i) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'option-btn p-3.5 flex items-start gap-3 text-sm sm:text-[15px] text-xs-tight';
           btn.innerHTML = `
-            <span class="opt-letter inline-flex items-center justify-center w-6 h-6 rounded-lg border border-slate-300 bg-blue-50 font-bold text-xs text-slate-900 shrink-0 mt-0.5">${letters[i]}</span>
-            <span class="flex-1 leading-snug pt-0.5">${optText}</span>
+            <span class="opt-letter inline-flex items-center justify-center w-6 h-6 rounded-lg border border-slate-300 bg-blue-50 font-bold text-xs text-slate-900 shrink-0 mt-0.5">${letterForIndex(i)}</span>
+            <span class="flex-1 leading-snug pt-0.5"></span>
           `;
+          btn.querySelector('span.flex-1').textContent = opt.text;
           btn.addEventListener('click', () => handleAnswer(i));
           optContainer.appendChild(btn);
         });
 
         document.getElementById('qFeedback').classList.add('hidden');
-        document.getElementById('qMoreInfoPanel').classList.add('hidden');
-        document.getElementById('btnToggleMoreInfo').textContent = 'Meer informatie';
         document.getElementById('btnNextQuestion').classList.add('hidden');
       }
 
@@ -1485,8 +1116,10 @@
         quizState.answered = true;
 
         const q = quizState.mode === 'infinite' ? quizState.pool[0] : quizState.pool[quizState.index];
-        const isCorrect = selectedIndex === q.correctIndex;
-        const letters = ['A', 'B', 'C'];
+        const correctIndex = quizState.currentCorrectIndex;
+        const isCorrect = selectedIndex === correctIndex;
+        const selectedLetter = letterForIndex(selectedIndex);
+        const correctLetter = letterForIndex(correctIndex);
 
         const st = getQuestionStat(q.id);
         stats[q.id] = {
@@ -1499,49 +1132,47 @@
         updateHomeStats();
 
         if (isCorrect) quizState.correctCount++;
-        quizState.history.push({ q, selectedIndex, isCorrect });
+        quizState.history.push({
+          q,
+          selectedText: quizState.currentShuffledOptions[selectedIndex].text,
+          selectedLetter,
+          correctText: quizState.currentShuffledOptions[correctIndex].text,
+          correctLetter,
+          isCorrect
+        });
         document.getElementById('quizScoreText').textContent = `Score: ${quizState.correctCount} goed`;
 
         document.querySelectorAll('#qOptions .option-btn').forEach((btn, i) => {
           btn.disabled = true;
-          if (i === q.correctIndex) btn.classList.add('opt-correct');
+          if (i === correctIndex) btn.classList.add('opt-correct');
           else if (i === selectedIndex && !isCorrect) btn.classList.add('opt-wrong');
           else btn.classList.add('opt-muted');
         });
 
         const fb = document.getElementById('qFeedback');
         const fbTitle = document.getElementById('qFeedbackTitle');
-        const whyWrongBox = document.getElementById('qWhyWrongBox');
-        const whyRightBox = document.getElementById('qWhyRightBox');
+        const expBox = document.getElementById('qExplanationBox');
 
         fb.classList.remove('hidden', 'border-blue-600', 'bg-blue-50', 'border-slate-900', 'bg-white');
         if (isCorrect) {
           fb.classList.add('border-blue-600', 'bg-white');
-          fbTitle.textContent = `✓ Juist — Optie ${letters[q.correctIndex]} is het goede antwoord`;
+          fbTitle.textContent = `✓ Juist — Optie ${correctLetter} is het goede antwoord`;
           fbTitle.className = 'text-sm font-bold text-blue-700';
-          whyWrongBox.classList.add('hidden');
         } else {
           fb.classList.add('border-slate-900', 'bg-white');
-          fbTitle.textContent = `✗ Onjuist — Je koos ${letters[selectedIndex]}, het juiste antwoord is ${letters[q.correctIndex]}`;
+          fbTitle.textContent = `✗ Onjuist — Je koos ${selectedLetter}, het juiste antwoord is ${correctLetter}`;
           fbTitle.className = 'text-sm font-bold text-slate-900';
-          whyWrongBox.classList.remove('hidden');
-          whyWrongBox.innerHTML = `<strong>Waarom jouw keuze (${letters[selectedIndex]}) onjuist is:</strong> ${q.optionNotes[selectedIndex]}`;
         }
 
-        whyRightBox.innerHTML = `<strong>Waarom ${letters[q.correctIndex]} juist is:</strong> ${q.explanation}`;
-
-        document.getElementById('qMoreInfoBg').textContent = q.background;
-        const ul = document.getElementById('qMoreInfoOptions');
-        ul.innerHTML = '';
-        letters.forEach((letter, i) => {
-          const li = document.createElement('li');
-          const isOptOk = i === q.correctIndex;
-          li.className = isOptOk
-            ? 'p-2.5 rounded-lg bg-blue-50 border border-blue-400 text-slate-900'
-            : 'p-2.5 rounded-lg bg-white border border-slate-300 text-slate-800';
-          li.innerHTML = `<strong>${isOptOk ? '✓' : '✗'} Optie ${letter}:</strong> ${q.optionNotes[i]}`;
-          ul.appendChild(li);
-        });
+        if (q.explanation) {
+          expBox.classList.remove('hidden');
+          expBox.innerHTML = '<strong>Uitleg:</strong> ';
+          const span = document.createElement('span');
+          span.textContent = q.explanation;
+          expBox.appendChild(span);
+        } else {
+          expBox.classList.add('hidden');
+        }
 
         const nextBtn = document.getElementById('btnNextQuestion');
         nextBtn.classList.remove('hidden');
@@ -1579,8 +1210,8 @@
 
         document.getElementById('resScoreHeadline').textContent = `${correct} / ${total} goed (${pct}%)`;
         document.getElementById('resSubtext').textContent = passed
-          ? 'Goed gedaan! Je hebt de examennorm van 28/40 (70%) behaald.'
-          : 'Je hebt de norm van 28/40 (70%) nog niet behaald. Bekijk hieronder precies waarom jouw keuzes fout waren.';
+          ? 'Goed gedaan! Je hebt de examennorm van 70% behaald.'
+          : 'Je hebt de norm van 70% nog niet behaald. Bekijk hieronder de uitleg bij de vragen.';
 
         const btnAll = document.getElementById('btnFilterAll');
         const btnWrong = document.getElementById('btnFilterWrong');
@@ -1600,44 +1231,44 @@
           return;
         }
 
-        const letters = ['A', 'B', 'C'];
-        items.forEach((item, idx) => {
-          const infoId = 'resInfo_' + idx;
+        items.forEach(item => {
           const box = document.createElement('div');
           box.className = item.isCorrect
             ? 'p-4 rounded-xl border border-blue-400 bg-blue-50 space-y-2'
             : 'p-4 rounded-xl border-2 border-slate-900 bg-white space-y-2';
-          box.innerHTML = `
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-blue-800">${item.q.chapter}</span>
-              <span class="font-bold ${item.isCorrect ? 'text-blue-700' : 'text-slate-900'}">${item.isCorrect ? '✓ Juist' : '✗ Onjuist'}</span>
-            </div>
-            <div class="text-sm font-semibold text-slate-900">${item.q.question}</div>
-            <div class="text-xs text-slate-700">
-              Jouw antwoord: <strong>${letters[item.selectedIndex]}</strong> &bull; Juist antwoord: <strong>${letters[item.q.correctIndex]}</strong> (${item.q.options[item.q.correctIndex]})
-            </div>
-            ${item.isCorrect ? '' : `<div class="text-xs p-2.5 rounded-lg bg-slate-900 text-white"><strong>Waarom onjuist:</strong> ${item.q.optionNotes[item.selectedIndex]}</div>`}
-            <button type="button" data-target="${infoId}" class="res-more-btn text-xs font-semibold text-blue-700 hover:underline">
-              Meer informatie
-            </button>
-            <div id="${infoId}" class="hidden pt-2 mt-1 border-t border-slate-300 text-xs text-slate-800 space-y-1.5">
-              <p><strong>Achtergrond:</strong> ${item.q.background}</p>
-              <ul class="space-y-1">
-                <li><strong>${item.q.correctIndex === 0 ? '✓' : '✗'} Optie A:</strong> ${item.q.optionNotes[0]}</li>
-                <li><strong>${item.q.correctIndex === 1 ? '✓' : '✗'} Optie B:</strong> ${item.q.optionNotes[1]}</li>
-                <li><strong>${item.q.correctIndex === 2 ? '✓' : '✗'} Optie C:</strong> ${item.q.optionNotes[2]}</li>
-              </ul>
-            </div>
-          `;
-          listEl.appendChild(box);
-        });
 
-        listEl.querySelectorAll('.res-more-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const target = document.getElementById(btn.getAttribute('data-target'));
-            const hidden = target.classList.toggle('hidden');
-            btn.textContent = hidden ? 'Meer informatie' : 'Verberg informatie';
-          });
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2 text-xs';
+          header.innerHTML = `
+            <span class="font-bold text-blue-800">${item.q.chapter}</span>
+            <span class="font-bold ${item.isCorrect ? 'text-blue-700' : 'text-slate-900'}">${item.isCorrect ? '✓ Juist' : '✗ Onjuist'}</span>
+          `;
+
+          const qDiv = document.createElement('div');
+          qDiv.className = 'text-sm font-semibold text-slate-900';
+          qDiv.textContent = item.q.question;
+
+          const ansDiv = document.createElement('div');
+          ansDiv.className = 'text-xs text-slate-700';
+          ansDiv.textContent = `Jouw antwoord: ${item.selectedLetter} (${item.selectedText}) • Juist antwoord: ${item.correctLetter} (${item.correctText})`;
+
+          box.appendChild(header);
+          box.appendChild(qDiv);
+          box.appendChild(ansDiv);
+
+          if (item.q.explanation) {
+            const expDiv = document.createElement('div');
+            expDiv.className = item.isCorrect
+              ? 'text-xs p-2.5 rounded-lg bg-white border border-blue-200 text-slate-800'
+              : 'text-xs p-2.5 rounded-lg bg-slate-900 text-white';
+            expDiv.innerHTML = '<strong>Uitleg:</strong> ';
+            const span = document.createElement('span');
+            span.textContent = item.q.explanation;
+            expDiv.appendChild(span);
+            box.appendChild(expDiv);
+          }
+
+          listEl.appendChild(box);
         });
       }
 
@@ -1701,146 +1332,4 @@
         theme_color: '#0f172a',
         icons: [
           {
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231e3a8a'/%3E%3Ctext x='96' y='115' font-family='Inter,Arial,sans-serif' font-size='62' font-weight='800' text-anchor='middle' fill='%23ffffff'%3ESVH%3C/text%3E%3C/svg%3E",
-            sizes: '192x192',
-            type: 'image/svg+xml'
-          },
-          {
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231e3a8a'/%3E%3Ctext x='256' y='305' font-family='Inter,Arial,sans-serif' font-size='160' font-weight='800' text-anchor='middle' fill='%23ffffff'%3ESVH%3C/text%3E%3C/svg%3E",
-            sizes: '512x512',
-            type: 'image/svg+xml'
-          }
-        ]
-      };
-
-      const SW_CODE = `
-const CACHE_NAME = 'svh-oefentoets-v2';
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./', './index.html']).catch(() => {})));
-  self.skipWaiting();
-});
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))));
-  self.clients.claim();
-});
-self.addEventListener('fetch', event => {
-  event.respondWith(caches.match(event.request).then(res => res || fetch(event.request).catch(() => caches.match('./index.html'))));
-});
-`.trim();
-
-      function setupPWA() {
-        try {
-          const manifestBlob = new Blob([JSON.stringify(MANIFEST_OBJ, null, 2)], { type: 'application/json' });
-          const link = document.createElement('link');
-          link.rel = 'manifest';
-          link.href = URL.createObjectURL(manifestBlob);
-          document.head.appendChild(link);
-        } catch (e) {}
-
-        if ('serviceWorker' in navigator) {
-          try {
-            const swBlob = new Blob([SW_CODE], { type: 'text/javascript' });
-            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-          } catch (e) {}
-        }
-
-        let deferredPrompt = null;
-        const btnInstallNav = document.getElementById('btnInstallNav');
-        window.addEventListener('beforeinstallprompt', e => {
-          e.preventDefault();
-          deferredPrompt = e;
-          btnInstallNav.classList.remove('hidden');
-        });
-        btnInstallNav.addEventListener('click', async () => {
-          if (!deferredPrompt) return;
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          btnInstallNav.classList.add('hidden');
-        });
-        window.addEventListener('appinstalled', () => btnInstallNav.classList.add('hidden'));
-
-        function updateOnlineStatus() {
-          document.getElementById('offlineBadge').classList.toggle('hidden', navigator.onLine);
-        }
-        window.addEventListener('online', updateOnlineStatus);
-        window.addEventListener('offline', updateOnlineStatus);
-        updateOnlineStatus();
-      }
-
-      function downloadFile(filename, content, type) {
-        const blob = new Blob([content], { type });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = filename;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-
-      // ==================== EVENT BINDINGS ====================
-      document.addEventListener('DOMContentLoaded', () => {
-        populateChapterSelects();
-        updateHomeStats();
-        renderTheoryCards();
-        renderFlashcard();
-        setupPWA();
-
-        document.getElementById('btnHomeLogo').addEventListener('click', () => showView('home'));
-        document.getElementById('btnStartExam').addEventListener('click', () => startQuiz('exam'));
-        document.getElementById('btnStartInfinite').addEventListener('click', () => startQuiz('infinite'));
-        document.getElementById('btnStartChapter').addEventListener('click', () => startQuiz('chapter', document.getElementById('selectChapter').value));
-        document.getElementById('btnStartStudy').addEventListener('click', () => showView('study'));
-
-        document.getElementById('btnQuitQuiz').addEventListener('click', () => showView('home'));
-        document.getElementById('btnQuitStudy').addEventListener('click', () => showView('home'));
-        document.getElementById('btnBackHomeFromRes').addEventListener('click', () => showView('home'));
-        document.getElementById('btnRetakeExam').addEventListener('click', () => startQuiz('exam'));
-
-        document.getElementById('btnNextQuestion').addEventListener('click', nextQuestion);
-        document.getElementById('btnToggleMoreInfo').addEventListener('click', () => {
-          const panel = document.getElementById('qMoreInfoPanel');
-          const hidden = panel.classList.toggle('hidden');
-          document.getElementById('btnToggleMoreInfo').textContent = hidden ? 'Meer informatie' : 'Verberg informatie';
-        });
-
-        document.getElementById('btnFilterAll').addEventListener('click', () => showResults('all'));
-        document.getElementById('btnFilterWrong').addEventListener('click', () => showResults('wrong'));
-
-        document.getElementById('btnAskReset').addEventListener('click', () => document.getElementById('resetConfirmBar').classList.remove('hidden'));
-        document.getElementById('btnCancelReset').addEventListener('click', () => document.getElementById('resetConfirmBar').classList.add('hidden'));
-        document.getElementById('btnConfirmReset').addEventListener('click', () => {
-          stats = {}; saveStats(stats); updateHomeStats();
-          document.getElementById('resetConfirmBar').classList.add('hidden');
-        });
-
-        document.getElementById('tabTheory').addEventListener('click', () => {
-          document.getElementById('studyTheoryPane').classList.remove('hidden');
-          document.getElementById('studyFlashcardsPane').classList.add('hidden');
-          document.getElementById('tabTheory').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-blue-600 text-white';
-          document.getElementById('tabFlashcards').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 hover:bg-blue-50';
-        });
-        document.getElementById('tabFlashcards').addEventListener('click', () => {
-          document.getElementById('studyTheoryPane').classList.add('hidden');
-          document.getElementById('studyFlashcardsPane').classList.remove('hidden');
-          document.getElementById('tabFlashcards').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-blue-600 text-white';
-          document.getElementById('tabTheory').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 hover:bg-blue-50';
-        });
-        document.getElementById('studySearch').addEventListener('input', renderTheoryCards);
-        document.getElementById('studyChapterFilter').addEventListener('change', renderTheoryCards);
-
-        document.getElementById('flashcardBox').addEventListener('click', () => document.getElementById('flashcardInner').classList.toggle('is-flipped'));
-        document.getElementById('btnFcPrev').addEventListener('click', () => { fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length; renderFlashcard(); });
-        document.getElementById('btnFcNext').addEventListener('click', () => { fcIndex = (fcIndex + 1) % FLASHCARDS.length; renderFlashcard(); });
-
-        const pwaModal = document.getElementById('pwaModal');
-        document.getElementById('btnPwaInfo').addEventListener('click', () => pwaModal.classList.remove('hidden'));
-        document.getElementById('btnClosePwaModal').addEventListener('click', () => pwaModal.classList.add('hidden'));
-        document.getElementById('btnClosePwaModalBottom').addEventListener('click', () => pwaModal.classList.add('hidden'));
-        pwaModal.addEventListener('click', e => { if (e.target === pwaModal) pwaModal.classList.add('hidden'); });
-        document.getElementById('btnDownloadManifest').addEventListener('click', () => downloadFile('manifest.json', JSON.stringify(MANIFEST_OBJ, null, 2), 'application/json'));
-        document.getElementById('btnDownloadSw').addEventListener('click', () => downloadFile('sw.js', SW_CODE, 'text/javascript'));
-      });
-    })();
-  </script>
-</body>
-</html>
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19
