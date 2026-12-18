@@ -61,9 +61,8 @@
       border-bottom: 1px solid var(--navy-soft);
     }
 
-    /* Pub Hero Banner with dark-blue gradient overlay & offline pattern fallback */
+    /* Pub Hero Banner */
     .hero-banner {
-      position: relative;
       border-radius: 16px;
       overflow: hidden;
       background-color: var(--navy);
@@ -72,21 +71,6 @@
         radial-gradient(circle at 80% 70%, rgba(30, 58, 138, 0.55), transparent 50%),
         linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.35);
-    }
-    .hero-banner-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0.42;
-      transition: opacity 0.3s ease;
-    }
-    .hero-banner-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.90) 100%);
     }
 
     /* Cards */
@@ -263,9 +247,6 @@
         <button type="button" id="btnInstallNav" class="hidden text-xs font-semibold px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition">
           Installeer app
         </button>
-        <button type="button" id="btnPwaInfo" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-blue-50 transition" title="Offline gebruik en app-installatie">
-          App &amp; info
-        </button>
       </div>
     </div>
   </header>
@@ -275,24 +256,27 @@
 
     <!-- ==================== VIEW: HOME ==================== -->
     <section id="viewHome" class="space-y-5 sm:space-y-6">
-      <!-- Atmospheric Pub Hero Banner -->
-      <div class="hero-banner p-6 sm:p-10 card-pad">
-        <img
-          src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=80"
-          alt="Sfeervol café- en horeca-interieur"
-          class="hero-banner-img"
-          onerror="this.style.display='none'"
-        />
-        <div class="hero-banner-overlay"></div>
-        <div class="relative z-10 max-w-2xl space-y-3">
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight title-xs">
-            SVH oefentoets &amp; Sociale hygiëne oefentoets
-          </h1>
-          <p class="text-sm sm:text-[15px] text-blue-100 leading-relaxed text-xs-tight">
-            Bereid je grondig voor op het officiële examen voor de Verklaring Kennis en Inzicht Sociale Hygiëne.
-            Maak met deze gratis <strong>SVH oefentoets</strong> een realistisch proefexamen van 40 vragen,
-            oefen gericht per hoofdstuk of bestudeer de volledige theorie in de uitgebreide leermodus met flashcards.
-          </p>
+      <!-- Hero Section with Bar Photo -->
+      <div class="hero-banner p-5 sm:p-8 card-pad">
+        <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-7">
+          <div class="flex-1 space-y-3">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight title-xs">
+              SVH oefentoets &amp; Sociale hygiëne oefentoets
+            </h1>
+            <p class="text-sm sm:text-[15px] text-blue-100 leading-relaxed text-xs-tight">
+              Bereid je grondig voor op het officiële examen voor de Verklaring Kennis en Inzicht Sociale Hygiëne.
+              Maak met deze gratis <strong>SVH oefentoets</strong> een realistisch proefexamen van 40 vragen,
+              oefen gericht per hoofdstuk of bestudeer de volledige theorie in de uitgebreide leermodus met flashcards.
+            </p>
+          </div>
+          <div class="w-full md:w-72 lg:w-80 shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=80"
+              alt="Sfeervol café- en horeca-interieur"
+              class="w-full h-44 sm:h-52 md:h-48 object-cover block"
+              onerror="this.parentElement.style.display='none'"
+            />
+          </div>
         </div>
       </div>
 
@@ -533,31 +517,14 @@
 
   </main>
 
-  <!-- PWA Info Modal -->
-  <div id="pwaModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-[2px] flex items-center justify-center p-3">
-    <div class="card w-full max-w-md p-5 card-pad space-y-4">
-      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
-        <h2 class="text-base font-bold text-slate-900">App installeren &amp; offline gebruik</h2>
-        <button type="button" id="btnClosePwaModal" class="text-slate-500 hover:text-slate-900 text-xl font-bold leading-none px-1">&times;</button>
-      </div>
-      <div class="space-y-2.5 text-sm text-slate-800 leading-relaxed text-xs-tight">
-        <p><strong>iPhone / iPad (Safari):</strong> Tik op het deel-icoon en kies <em>“Zet op beginscherm”</em>.</p>
-        <p><strong>Android (Chrome):</strong> Tik op het menu (&#8942;) en kies <em>“App installeren”</em> of <em>“Toevoegen aan startscherm”</em>.</p>
-        <p class="text-xs text-slate-600 pt-1">
-          Zelf hosten (bijv. via Netlify Drop of GitHub Pages)? Download hieronder <code>manifest.json</code> en <code>sw.js</code> en plaats ze in dezelfde map als <code>index.html</code> en <code>questions.json</code>.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" id="btnDownloadManifest" class="btn-secondary flex-1 text-xs py-2 px-3">Download manifest.json</button>
-        <button type="button" id="btnDownloadSw" class="btn-secondary flex-1 text-xs py-2 px-3">Download sw.js</button>
-      </div>
-      <button type="button" id="btnClosePwaModalBottom" class="btn-primary w-full py-2.5 text-sm">Sluiten</button>
-    </div>
-  </div>
-
   <footer class="border-t border-slate-200 bg-white mt-8">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 text-center text-xs text-slate-600">
-      SVH Oefentoets &amp; Sociale Hygiëne Oefentoets &bull; Voortgang wordt lokaal opgeslagen op dit apparaat.
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 text-center text-xs text-slate-600 space-y-1">
+      <div>SVH Oefentoets &amp; Sociale Hygiëne Oefentoets &bull; Voortgang wordt lokaal opgeslagen op dit apparaat.</div>
+      <div>
+        <a href="https://github.com/timyboy12345/SVH-oefentoets" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-medium">
+          Bekijk op GitHub (timyboy12345/SVH-oefentoets)
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -581,7 +548,7 @@
 
       let QUESTIONS = [];
 
-      // ==================== LOAD EXTERNAL /questions.json ====================
+      // ==================== LOAD EXTERNAL ./questions.json ====================
       async function loadQuestions() {
         const statusEl = document.getElementById('questionsStatus');
         const btnExam = document.getElementById('btnStartExam');
@@ -589,7 +556,7 @@
         const btnCh = document.getElementById('btnStartChapter');
 
         try {
-          const response = await fetch('/questions.json', { cache: 'no-cache' });
+          const response = await fetch('./questions.json', { cache: 'no-cache' });
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
           }
@@ -609,7 +576,7 @@
             }));
 
           if (QUESTIONS.length === 0) {
-            throw new Error('Er zijn geen geldige vragen gevonden in /questions.json.');
+            throw new Error('Er zijn geen geldige vragen gevonden in questions.json.');
           }
 
           statusEl.classList.add('hidden');
@@ -620,9 +587,12 @@
           btnInf.textContent = 'Start oneindige modus';
           btnCh.textContent = 'Start hoofdstuk';
         } catch (err) {
-          console.error('Fout bij laden van /questions.json:', err);
+          console.error('Fout bij laden van questions.json:', err);
           statusEl.classList.remove('hidden');
-          statusEl.innerHTML = `<strong>Let op:</strong> De vragen konden niet worden geladen vanuit <code>/questions.json</code> (${err.message}). Controleer of het bestand op de juiste locatie staat en geldige JSON bevat.`;
+          const fileHint = window.location.protocol === 'file:'
+            ? ' Open deze pagina via een lokale webserver (bijv. <code>python3 -m http.server</code>) omdat browsers <code>fetch()</code> op <code>file://</code> blokkeren.'
+            : '';
+          statusEl.innerHTML = `<strong>Let op:</strong> De vragen konden niet worden geladen vanuit <code>questions.json</code> (${err.message}). Controleer of het bestand naast <code>index.html</code> staat en geldige JSON bevat.${fileHint}`;
           btnExam.textContent = 'Niet beschikbaar';
           btnInf.textContent = 'Niet beschikbaar';
           btnCh.textContent = 'Niet beschikbaar';
@@ -1332,4 +1302,107 @@
         theme_color: '#0f172a',
         icons: [
           {
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231e3a8a'/%3E%3Ctext x='96' y='115' font-family='Inter,Arial,sans-serif' font-size='62' font-weight='800' text-anchor='middle' fill='%23ffffff'%3ESVH%3C/text%3E%3C/svg%3E",
+            sizes: '192x192',
+            type: 'image/svg+xml'
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231e3a8a'/%3E%3Ctext x='256' y='305' font-family='Inter,Arial,sans-serif' font-size='160' font-weight='800' text-anchor='middle' fill='%23ffffff'%3ESVH%3C/text%3E%3C/svg%3E",
+            sizes: '512x512',
+            type: 'image/svg+xml'
+          }
+        ]
+      };
+
+      function setupPWA() {
+        try {
+          const manifestBlob = new Blob([JSON.stringify(MANIFEST_OBJ, null, 2)], { type: 'application/json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(manifestBlob);
+          document.head.appendChild(link);
+        } catch (e) {}
+
+        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+
+        let deferredPrompt = null;
+        const btnInstallNav = document.getElementById('btnInstallNav');
+        window.addEventListener('beforeinstallprompt', e => {
+          e.preventDefault();
+          deferredPrompt = e;
+          btnInstallNav.classList.remove('hidden');
+        });
+        btnInstallNav.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btnInstallNav.classList.add('hidden');
+        });
+        window.addEventListener('appinstalled', () => btnInstallNav.classList.add('hidden'));
+
+        function updateOnlineStatus() {
+          document.getElementById('offlineBadge').classList.toggle('hidden', navigator.onLine);
+        }
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+      }
+
+      // ==================== EVENT BINDINGS ====================
+      document.addEventListener('DOMContentLoaded', () => {
+        populateChapterSelects();
+        updateHomeStats();
+        renderTheoryCards();
+        renderFlashcard();
+        setupPWA();
+        loadQuestions();
+
+        document.getElementById('btnHomeLogo').addEventListener('click', () => showView('home'));
+        document.getElementById('btnStartExam').addEventListener('click', () => startQuiz('exam'));
+        document.getElementById('btnStartInfinite').addEventListener('click', () => startQuiz('infinite'));
+        document.getElementById('btnStartChapter').addEventListener('click', () => startQuiz('chapter', document.getElementById('selectChapter').value));
+        document.getElementById('btnStartStudy').addEventListener('click', () => showView('study'));
+
+        document.getElementById('btnQuitQuiz').addEventListener('click', () => showView('home'));
+        document.getElementById('btnQuitStudy').addEventListener('click', () => showView('home'));
+        document.getElementById('btnBackHomeFromRes').addEventListener('click', () => showView('home'));
+        document.getElementById('btnRetakeExam').addEventListener('click', () => startQuiz('exam'));
+
+        document.getElementById('btnNextQuestion').addEventListener('click', nextQuestion);
+
+        document.getElementById('btnFilterAll').addEventListener('click', () => showResults('all'));
+        document.getElementById('btnFilterWrong').addEventListener('click', () => showResults('wrong'));
+
+        document.getElementById('btnAskReset').addEventListener('click', () => document.getElementById('resetConfirmBar').classList.remove('hidden'));
+        document.getElementById('btnCancelReset').addEventListener('click', () => document.getElementById('resetConfirmBar').classList.add('hidden'));
+        document.getElementById('btnConfirmReset').addEventListener('click', () => {
+          stats = {}; saveStats(stats); updateHomeStats();
+          document.getElementById('resetConfirmBar').classList.add('hidden');
+        });
+
+        document.getElementById('tabTheory').addEventListener('click', () => {
+          document.getElementById('studyTheoryPane').classList.remove('hidden');
+          document.getElementById('studyFlashcardsPane').classList.add('hidden');
+          document.getElementById('tabTheory').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-blue-600 text-white';
+          document.getElementById('tabFlashcards').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 hover:bg-blue-50';
+        });
+        document.getElementById('tabFlashcards').addEventListener('click', () => {
+          document.getElementById('studyTheoryPane').classList.add('hidden');
+          document.getElementById('studyFlashcardsPane').classList.remove('hidden');
+          document.getElementById('tabFlashcards').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-blue-600 text-white';
+          document.getElementById('tabTheory').className = 'text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white text-slate-900 border border-slate-300 hover:bg-blue-50';
+        });
+        document.getElementById('studySearch').addEventListener('input', renderTheoryCards);
+        document.getElementById('studyChapterFilter').addEventListener('change', renderTheoryCards);
+
+        document.getElementById('flashcardBox').addEventListener('click', () => document.getElementById('flashcardInner').classList.toggle('is-flipped'));
+        document.getElementById('btnFcPrev').addEventListener('click', () => { fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length; renderFlashcard(); });
+        document.getElementById('btnFcNext').addEventListener('click', () => { fcIndex = (fcIndex + 1) % FLASHCARDS.length; renderFlashcard(); });
+      });
+    })();
+  </script>
+</body>
+</html>

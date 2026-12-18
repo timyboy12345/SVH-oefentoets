@@ -14,7 +14,7 @@ Een interactieve, volledig op zichzelf staande Progressive Web App (PWA) om te o
 * **Directe foutenuitleg:** Bij een fout antwoord zie je niet alleen wat het juiste antwoord is, maar ook waarom jouw gekozen optie onjuist is.
 * **Knop “Meer informatie”:** Klap na elk antwoord (en in het eindoverzicht van het proefexamen) extra achtergrondinformatie open met een vergelijking van de verschillende antwoorden.
 
-### 3. Vragenbank (500 unieke vragen)
+### 3. Vragenbank (220 unieke vragen)
 Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
 * **H1:** Sociale Hygiëne, ethiek, doelgroepen, 6 P’s (+ fysieke distributie), Alcoholwet & Arbowet (RI&E)
 * **H2:** Omgaan met gasten, verbale/non-verbale communicatie & klachtentypes
@@ -35,16 +35,6 @@ Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
 ### 5. Progressive Web App (PWA) & offline gebruik
 * Voorzien van inline SVG-favicon, Apple touch-icon, `manifest.json` en een Service Worker (`sw.js`).
 * Installeerbaar op het beginscherm van Android (Chrome) en iPhone/iPad (Safari).
-* 
-
-## Installatie & hosting
-
-### Lokaal gebruiken
-Download `svh-sociale-hygiene-quiz.html` (of hernoem het bestand naar `index.html`) en open het direct in een moderne browser zoals Chrome, Safari, Edge of Firefox. Er is geen webserver of build-stap nodig.
-
-### Online hosten (gratis)
-* **Netlify Drop:** Ga naar [app.netlify.com/drop](https://app.netlify.com/drop) en sleep de map met `index.html` (plus optioneel `manifest.json` en `sw.js`, te downloaden via **App & info** in de header) in het venster.
-* **GitHub Pages:** Upload `index.html` naar een repository, ga naar **Settings → Pages**, kies bij *Branch* voor `main` en klik op **Save**.
 
 ---
 

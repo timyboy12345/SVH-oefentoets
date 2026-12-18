@@ -1,290 +1,2422 @@
 [
   {
-    "id": "q_1",
-    "chapter": "H1: Sociale hygiëne & wetgeving",
-    "question": "Wat voor type bedrijf is een bed & breakfast?",
-    "options": [
-      "Een drankverstrekkend bedrijf",
+    "id": "q001",
+    "chapter": "h1",
+    "question": "Waarvan is het woord 'hygiëne' in de term sociale hygiëne afkomstig?",
+    "answers": [
+      "Van Hygieia, de godin van reinheid en gezondheid",
+      "Van Hygeios, de Griekse wetgever voor de openbare orde",
+      "Van het Latijnse woord 'hygros', wat gezelligheid betekent"
+    ],
+    "explanation": "Hygieia is juist, omdat zij in de Griekse mythologie de godin van reinheid en gezondheid is. De verwijzing naar een Griekse wetgever en het Latijnse woord voor gezelligheid zijn onjuist en verzonnen afleidingen."
+  },
+  {
+    "id": "q002",
+    "chapter": "h1",
+    "question": "Wat wordt bedoeld met sociale hygiëne?",
+    "answers": [
+      "Dat mensen rekening met elkaar houden en respect hebben voor elkaars lichamelijke en geestelijke gezondheid",
+      "Dat de keuken en sanitaire ruimten in een horecabedrijf voldoen aan de schoonmaakvoorschriften",
+      "Dat uitsluitend dranken met een alcoholpercentage onder de 15% worden geschonken"
+    ],
+    "explanation": "Sociale hygiëne gaat over hoe mensen met elkaar omgaan en elkaars lichamelijke en geestelijke gezondheid respecteren. Schoonmaakvoorschriften vallen onder voedsel- of bedrijfshygiëne, en het beperken tot zwak-alcoholische dranken heeft niets met de definitie van sociale hygiëne te maken."
+  },
+  {
+    "id": "q003",
+    "chapter": "h1",
+    "question": "Wat is het verschil tussen een waarde en een norm?",
+    "answers": [
+      "Een waarde is wat iemand nastreeft; een norm is een concrete, door de cultuur bepaalde gedragsregel",
+      "Een waarde is een wettelijk verbod; een norm is een persoonlijke voorkeur zonder gevolgen",
+      "Een waarde geldt alleen op de werkvloer; een norm geldt alleen in de privésfeer"
+    ],
+    "explanation": "Een waarde (zoals veiligheid of eerlijkheid) is een ideaal dat iemand nastreeft, terwijl een norm de concrete gedragsregel is die daaruit voortvloeit (zoals een helm dragen). Het is geen wettelijk verbod versus vrijblijvende voorkeur, en waarden en normen gelden zowel privé als op het werk."
+  },
+  {
+    "id": "q004",
+    "chapter": "h1",
+    "question": "Wat wordt verstaan onder ethiek?",
+    "answers": [
+      "De filosofie over wat goed en fout gedrag is",
+      "De schriftelijke vastlegging van de huisregels bij de entree",
+      "Het financiële beleid om de winstgevendheid van een zaak te bewaken"
+    ],
+    "explanation": "Ethiek is de filosofie of leer over wat goed en fout gedrag is, waarop moraal is gebaseerd. Huisregels zijn bedrijfsregels voor gasten (hoofdstuk 3) en financieel beleid hoort bij bedrijfsvoering, niet bij ethiek."
+  },
+  {
+    "id": "q005",
+    "chapter": "h1",
+    "question": "Wat voor type horecabedrijf is een bed & breakfast?",
+    "answers": [
       "Een logiesverstrekkend bedrijf",
+      "Een drankverstrekkend bedrijf",
       "Een voedselverstrekkend bedrijf"
     ],
-    "correct": 1,
-    "explanation": "Een bed & breakfast biedt primair overnachtingen aan en valt daarom onder de logiesverstrekkende bedrijven.",
-    "wrongExplanations": [
-      "Onjuist. Bij een drankverstrekkend bedrijf (zoals een café of bar) is het schenken van drank de hoofdactiviteit.",
-      "",
-      "Onjuist. Bij een voedselverstrekkend bedrijf (zoals een restaurant of snackbar) staat het verstrekken van maaltijden centraal."
-    ],
-    "moreInfo": "De horeca wordt onderverdeeld in drie hoofdgroepen: logiesverstrekkend (hotel, pension, B&B, camping), voedselverstrekkend (restaurant, bistro, snackbar) en drankverstrekkend (café, bar, discotheek)."
+    "explanation": "Een bed & breakfast biedt primair overnachtingen aan en valt daarom onder de logiesverstrekkende bedrijven. Bij drankverstrekkende bedrijven (café, bar) staat drank centraal en bij voedselverstrekkende bedrijven (restaurant, snackbar) het serveren van maaltijden."
   },
   {
-    "id": "q_2",
-    "chapter": "H1: Sociale hygiëne & wetgeving",
-    "question": "Welke 'P' komt NIET voor in de zes P's van de bedrijfsformule?",
-    "options": [
-      "De P van presentatie",
+    "id": "q006",
+    "chapter": "h1",
+    "question": "Onder welke hoofdcategorie van de horeca valt een camping?",
+    "answers": [
+      "Een logiesverstrekkend bedrijf",
+      "Een voedselverstrekkend bedrijf",
+      "Een paracommercieel bedrijf"
+    ],
+    "explanation": "Een camping verstrekt overnachtingsplaatsen aan gasten en behoort daarom tot de logiesverstrekkende bedrijven. Een voedselverstrekkend bedrijf richt zich primair op maaltijden, en een paracommercieel bedrijf is een stichting of vereniging zonder winstoogmerk als hoofddoel."
+  },
+  {
+    "id": "q007",
+    "chapter": "h1",
+    "question": "Welke doelgroep kenmerkt zich door minder bestedingsruimte, behoefte aan muziek en weerstand tegen strikte regels en toezicht?",
+    "answers": [
+      "Scholieren",
+      "Zakenmensen",
+      "Senioren"
+    ],
+    "explanation": "Scholieren hebben doorgaans minder geld te besteden, houden van muziek en willen niet het gevoel hebben dat er streng op hen gelet wordt. Zakenmensen hebben juist meer te besteden en zoeken rust en snelheid, terwijl senioren behoefte hebben aan comfort, kwaliteit en een formelere omgangsvorm."
+  },
+  {
+    "id": "q008",
+    "chapter": "h1",
+    "question": "Wat zijn belangrijke behoeften van de doelgroep zakenmensen in de horeca?",
+    "answers": [
+      "Een rustige omgeving en snelle bediening vanwege tijdgebrek",
+      "Een speelhoek voor kinderen en lage prijzen",
+      "Luide popmuziek en ruimte om grenzen op te zoeken"
+    ],
+    "explanation": "Zakenmensen gebruiken de horeca vaak voor zakelijke afspraken, hebben meestal meer te besteden en willen snel en rustig geholpen worden. Een speelhoek hoort bij ouders met kinderen, en luide muziek of grenzen opzoeken past bij scholieren en studenten."
+  },
+  {
+    "id": "q009",
+    "chapter": "h1",
+    "question": "Welke voorziening sluit het best aan bij de doelgroep ouders met kinderen?",
+    "answers": [
+      "Een speelhoek, kleurplaten en een kindermenu op de kaart",
+      "Een formele omgangsvorm en extra rustige zitplaatsen",
+      "Een aparte ruimte voor zakelijke vergaderingen met snelle lunchservice"
+    ],
+    "explanation": "Ouders met kinderen zoeken een kindvriendelijke omgeving; een speelhoek, speelgoed, kleurplaten en een kindermenu spelen hier direct op in. Formele rust is gericht op senioren, en vergaderfaciliteiten richten zich op zakenmensen."
+  },
+  {
+    "id": "q010",
+    "chapter": "h1",
+    "question": "Welke 'P' komt NIET voor in de zes P's van de bedrijfsformule van een horecabedrijf?",
+    "answers": [
       "De P van prestatie",
+      "De P van presentatie",
       "De P van promotie"
     ],
-    "correct": 1,
-    "explanation": "De zes P's van de bedrijfsformule zijn: Plaats, Product, Prijs, Personeel, Presentatie en Promotie. 'Prestatie' hoort hier niet bij.",
-    "wrongExplanations": [
-      "Onjuist. Presentatie gaat over de uitstraling van het interieur en exterieur van het horecabedrijf en is wel een van de 6 P's.",
-      "",
-      "Onjuist. Promotie gaat over de communicatie en reclame richting de doelgroep en is wel een van de 6 P's."
-    ],
-    "moreInfo": "Bij slijterijen komt er een zevende P bij: Fysieke distributie (de manier waarop het product aan de klant wordt aangeboden)."
+    "explanation": "De zes P's van de bedrijfsformule zijn Plaats, Product, Prijs, Personeel, Presentatie en Promotie; 'prestatie' hoort hier niet bij. Presentatie (interieur en exterieur) en promotie (communicatie met de doelgroep) zijn wel officiële onderdelen van de 6 P's."
   },
   {
-    "id": "q_3",
-    "chapter": "H1: Sociale hygiëne & wetgeving",
-    "question": "Wat is het maximale kortingspercentage dat volgens de Alcoholwet op alcohol voor thuisgebruik mag worden gegeven?",
-    "options": [
-      "15% korting",
-      "25% korting",
-      "40% korting"
+    "id": "q011",
+    "chapter": "h1",
+    "question": "Welke zevende 'P' komt er bij slijterijen (winkelformule) bij naast de standaard zes P's?",
+    "answers": [
+      "Fysieke distributie",
+      "Preventie",
+      "Publiciteit"
     ],
-    "correct": 1,
-    "explanation": "Volgens de Alcoholwet (per 1 juli 2021) zijn prijsacties met meer dan 25% korting op alcohol voor thuisgebruik niet langer toegestaan.",
-    "wrongExplanations": [
-      "Onjuist. 15% is het omslagpunt tussen zwak alcoholhoudende en sterk alcoholhoudende drank, niet het kortingspercentage.",
-      "",
-      "Onjuist. 40% geldt als grens voor gemeenten om kortdurende prijsacties (24 uur of korter, zoals happy hours) in de horeca te beperken of verbieden."
-    ],
-    "moreInfo": "Onderscheid dit goed op het examen: 25% korting is het landelijke verbod voor verkoop voor thuisgebruik (supermarkt/slijterij). 40% korting is de gemeentelijke bevoegdheid voor horeca-acties korter dan 24 uur."
+    "explanation": "Bij slijterijen wordt de winkelformule bepaald door 7 P's, waarbij 'fysieke distributie' (de manier waarop de slijter het product aan de klant aanbiedt) de extra P is. Preventie en publiciteit zijn geen onderdelen van de 7 P's."
   },
   {
-    "id": "q_4",
-    "chapter": "H1: Sociale hygiëne & wetgeving",
-    "question": "Vanaf hoeveel uur arbeid per week (van alle medewerkers opgeteld) is een RI&E wettelijk verplicht?",
-    "options": [
-      "Vanaf 20 uur per week",
-      "Vanaf 40 uur per week",
-      "Vanaf 80 uur per week"
+    "id": "q012",
+    "chapter": "h1",
+    "question": "Uit welke drie onderdelen bestaat de gastvrijheidsformule?",
+    "answers": [
+      "Product (goederen en diensten), gedrag van medewerkers en gasten, en omgeving van de onderneming",
+      "Plaats, prijs en promotie van het horecabedrijf",
+      "Leeftijdscontrole, brandveiligheid en cameratoezicht"
     ],
-    "correct": 1,
-    "explanation": "Een Risico-Inventarisatie en Evaluatie (RI&E) is verplicht zodra alle medewerkers bij elkaar opgeteld 40 uur of meer per week werken.",
-    "wrongExplanations": [
-      "Onjuist. 20 uur per week is niet de wettelijke grens voor een verplichte RI&E.",
-      "",
-      "Onjuist. De grens ligt lager, namelijk al bij 40 uur totaal (bijvoorbeeld drie medewerkers van elk 15 uur = 45 uur)."
-    ],
-    "moreInfo": "De RI&E bestaat uit 3 stappen (art. 5 Arbowet): 1) risico's evalueren (grootste risico bovenaan), 2) plan van aanpak opstellen, 3) vaststellen of de RI&E voldoet aan de eisen."
+    "explanation": "De gastvrijheidsformule bestaat uit product, gedrag (van zowel medewerkers als gasten) en de omgeving (interieur en exterieur). Plaats, prijs en promotie zijn drie van de zes P's van de bedrijfsformule, en de derde optie beschrijft losse veiligheidsmaatregelen."
   },
   {
-    "id": "q_5",
-    "chapter": "H2: Gasten & communicatie",
+    "id": "q013",
+    "chapter": "h1",
+    "question": "Een franchisenemer opent een slijterij onder de naam Gall & Gall of Mitra. Wat kenmerkt een franchiseformule?",
+    "answers": [
+      "Het is een zelfstandige onderneming die tegen een franchise-fee werkt volgens vaste regels van de franchisegever",
+      "De ondernemer is volledig in loondienst van het hoofdkantoor en loopt geen financieel risico",
+      "De ondernemer mag het assortiment, de huisstijl en de klachtenafhandeling volledig naar eigen inzicht wijzigen"
+    ],
+    "explanation": "Een franchisenemer is een zelfstandig ondernemer met eigen winst- en verliesrisico, maar is gebonden aan de regels en centrale diensten van de franchisegever en betaalt een franchise-fee. Loondienst geldt voor filiaalbedrijven/ketens, en volledige vrijheid over assortiment en huisstijl geldt alleen voor een zelfstandige slijter zonder franchise."
+  },
+  {
+    "id": "q014",
+    "chapter": "h1",
+    "question": "Wat is het kenmerk van alcoholverkoop in een supermarkt (levensmiddelenhandel)?",
+    "answers": [
+      "Zwak-alcoholische dranken mogen in de winkel worden verkocht; sterke drank alleen met een slijtersvergunning in een aparte ruimte",
+      "Zowel bier als sterke drank mag vrij tussen de andere boodschappen in hetzelfde schap staan",
+      "In een supermarkt is geen persoon met inschrijving in het Register Sociale Hygiëne nodig voor alcoholverkoop"
+    ],
+    "explanation": "In de levensmiddelenhandel mag zwak-alcoholische drank in de supermarkt worden verkocht, maar sterke drank vereist een aparte ruimte met slijtersvergunning en iemand die in het Register Sociale Hygiëne staat ingeschreven. Sterke drank mag dus niet tussen de gewone boodschappen staan en een ingeschreven persoon is wel vereist."
+  },
+  {
+    "id": "q015",
+    "chapter": "h1",
+    "question": "Welke maximale korting mag volgens de Alcoholwet worden gegeven op alcoholhoudende drank voor thuisgebruik?",
+    "answers": [
+      "Maximaal 25% korting",
+      "Maximaal 40% korting",
+      "Maximaal 50% korting"
+    ],
+    "explanation": "Sinds de inwerkingtreding van de Alcoholwet op 1 juli 2021 zijn prijsacties met meer dan 25% korting voor thuisgebruik (zoals supermarkten en slijterijen) verboden. De grens van 40% geldt voor gemeentelijke beperkingen van kortdurende horeca-acties (<24 uur), en 50% was de verouderde norm."
+  },
+  {
+    "id": "q016",
+    "chapter": "h1",
+    "question": "Wat houdt de wijziging rondom wederverstrekking in de Alcoholwet sinds 1 juli 2021 in?",
+    "answers": [
+      "Een meerderjarige die alcohol koopt en doorgeeft aan een minderjarige is zelf ook strafbaar",
+      "Alleen de barman die de drank heeft afgerekend kan worden beboet, niet de meerderjarige koper",
+      "Wederverstrekking is alleen strafbaar als de minderjarige jonger is dan 16 jaar"
+    ],
+    "explanation": "Sinds 1 juli 2021 is ook de volwassene (klant) die alcohol koopt en doorgeeft aan een minderjarige onder de 18 jaar strafbaar. Voorheen kon alleen de minderjarige worden beboet; de leeftijdsgrens voor wederverstrekking is onder de 18 jaar, niet 16 jaar."
+  },
+  {
+    "id": "q017",
+    "chapter": "h1",
+    "question": "Welke leeftijdsgrens geldt volgens de Alcoholwet voor personeel dat werkt in een ruimte waar alcoholhoudende drank wordt geschonken?",
+    "answers": [
+      "Minimaal 16 jaar (met uitzondering van 14- en 15-jarige vmbo-leerlingen op erkende horecastage)",
+      "Minimaal 18 jaar zonder enige uitzondering",
+      "Minimaal 14 jaar voor alle werkzaamheden achter de bar"
+    ],
+    "explanation": "Op grond van artikel 24 lid 3 Alcoholwet mag niemand jonger dan 16 jaar werken in een ruimte waar alcohol wordt geschonken, met sinds 1 juli 2021 een uitzondering voor 14- en 15-jarige vmbo-leerlingen tijdens een erkende horecastage. Een 18-jaarseis geldt voor schenken/kopen niet voor elke medewerker, en 14-jarigen mogen niet zomaar zonder stagekader achter de bar werken."
+  },
+  {
+    "id": "q018",
+    "chapter": "h1",
+    "question": "Aan welke voorwaarden moet een leidinggevende in een horecabedrijf volgens de huidige Alcoholwet in ieder geval voldoen?",
+    "answers": [
+      "Minimaal 21 jaar oud zijn en beschikken over de Verklaring kennis en inzicht Sociale Hygiëne (ingeschreven in het Register)",
+      "Minimaal 18 jaar oud zijn en een BHV-certificaat bezitten",
+      "Minimaal 25 jaar oud zijn en eigenaar zijn van het bedrijfspand"
+    ],
+    "explanation": "Een leidinggevende moet minimaal 21 jaar zijn, de Verklaring Sociale Hygiëne bezitten en in het Register Sociale Hygiëne staan ingeschreven (beheerd door de LEC). 18 jaar met alleen BHV is onvoldoende, en een leidinggevende hoeft niet 25 jaar of pandeigenaar te zijn."
+  },
+  {
+    "id": "q019",
+    "chapter": "h1",
+    "question": "Wanneer moet een paracommerciële rechtspersoon (zoals een sportkantine) aan de Alcoholwet voldoen tijdens het schenken van alcohol?",
+    "answers": [
+      "Er moet altijd een leidinggevende met Sociale Hygiëne óf een geregistreerde vrijwilliger met een IVA (Instructie Verantwoord Alcoholschenken) aanwezig zijn",
+      "Er hoeven helemaal geen opgeleide personen aanwezig te zijn zolang het een vrijwilligersvereniging betreft",
+      "Alleen de penningmeester van de vereniging hoeft het diploma Sociale Hygiëne te hebben zonder aanwezigheidsplicht"
+    ],
+    "explanation": "Bij een paracommerciële rechtspersoon moeten ten minste twee leidinggevenden op de vergunning staan, en tijdens het schenken moet óf een leidinggevende met Sociale Hygiëne óf een geregistreerde vrijwilliger met een IVA aanwezig zijn. Vrijstelling voor vrijwilligersorganisaties bestaat niet, en alleen een penningmeester op papier volstaat niet."
+  },
+  {
+    "id": "q020",
+    "chapter": "h1",
+    "question": "Welke instantie ziet toe op de naleving van de Arbeidsomstandighedenwet (Arbowet) en kan bij overtreding een boete opleggen?",
+    "answers": [
+      "De Nederlandse Arbeidsinspectie (Inspectie SZW)",
+      "De Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+      "De Landelijke Examencommissie (LEC)"
+    ],
+    "explanation": "De Inspectie SZW (Nederlandse Arbeidsinspectie) handhaaft de Arbowet en kan boetes opleggen. De NVWA controleert onder meer de Tabaks- en rookwarenwet en voedselveiligheid, terwijl de LEC het Register Sociale Hygiëne en de examens beheert."
+  },
+  {
+    "id": "q021",
+    "chapter": "h1",
+    "question": "Vanaf hoeveel uur arbeid per week (van alle medewerkers samen) is een bedrijf verplicht om een schriftelijke Risico-Inventarisatie en Evaluatie (RI&E) op te stellen?",
+    "answers": [
+      "Vanaf 40 uur arbeid per week bij elkaar opgeteld",
+      "Vanaf 120 uur arbeid per week bij elkaar opgeteld",
+      "Alleen wanneer er meer dan 10 fulltime medewerkers in dienst zijn"
+    ],
+    "explanation": "Zodra alle medewerkers samen ten minste 40 uur per week arbeid verrichten (bijvoorbeeld drie parttimers van 15 uur = 45 uur), is een schriftelijke RI&E volgens de Arbowet verplicht. 120 uur en meer dan 10 fulltimers zijn te hoge, onjuiste drempels."
+  },
+  {
+    "id": "q022",
+    "chapter": "h1",
+    "question": "Welke vier verplichtingen heeft een leidinggevende op basis van artikel 8 van de Arbowet?",
+    "answers": [
+      "Voorlichting geven, instructies geven, toezicht houden en periodiek werkoverleg voeren",
+      "Afschriften van ID-bewijzen bewaren, vluchtroutes tekenen, kassa afstorten en muziek selecteren",
+      "Alleen het opstellen van het rooster en het uitbetalen van salarissen"
+    ],
+    "explanation": "Artikel 8 van de Arbowet verplicht de werkgever/leidinggevende tot voorlichting over risico's, duidelijke instructies over veilig werken, toezicht op naleving en periodiek werkoverleg (zoals briefing en debriefing). De overige opties zijn dagelijkse beheertaken of geen Arbowet-kernverplichtingen uit artikel 8."
+  },
+  {
+    "id": "q023",
+    "chapter": "h1",
+    "question": "Wat is het verschil tussen een briefing en een debriefing?",
+    "answers": [
+      "Een briefing is een kort overleg vóór het werk over de planning en aandachtspunten; een debriefing is een evaluatie na het werk",
+      "Een briefing is een officiële waarschuwing aan een gast; een debriefing is een ontzegging van de toegang",
+      "Een briefing is alleen voor de eigenaar; een debriefing is alleen voor externe leveranciers"
+    ],
+    "explanation": "Vóór de dienst houdt de leidinggevende een briefing om de dagelijkse planning en aandachtspunten te bespreken, en ná de dienst een debriefing om te evalueren wat goed ging en wat beter kan. Het heeft niets met gastenwaarschuwingen of leveranciersoverleg te maken."
+  },
+  {
+    "id": "q024",
+    "chapter": "h1",
+    "question": "Wat gebeurt er volgens de Alcoholwet per 1 juli 2021 met de toegang van minderjarigen tot een slijterij?",
+    "answers": [
+      "Het toegangsverbod voor minderjarigen in de slijterij is opgeheven, maar verkoop aan minderjarigen blijft verboden",
+      "Minderjarigen mogen vanaf 16 jaar zelfstandig zwak-alcoholische drank kopen in een slijterij",
+      "Minderjarigen mogen helemaal geen slijterij betreden, ook niet onder begeleiding van een ouder"
+    ],
+    "explanation": "Per 1 juli 2021 is het verbod op de toegang tot de slijterij voor minderjarigen opgeheven (een kind mag bijvoorbeeld met een ouder mee naar binnen), maar verkoop onder de 18 jaar blijft strikt verboden. Alcohol kopen vanaf 16 jaar en een totaal toegangsverbod zijn daarom onjuist."
+  },
+  {
+    "id": "q025",
+    "chapter": "h2",
+    "question": "Wat is het hoofddoel van communicatie volgens de communicatietheorie?",
+    "answers": [
+      "Informatie uitwisselen tussen zender en ontvanger om elkaars gedrag te beïnvloeden",
+      "Uitsluitend feitelijke instructies op papier zetten zonder reactie van de ander",
+      "Het opleggen van straffen wanneer een gast zich niet aan de regels houdt"
+    ],
+    "explanation": "Communicatie is een continu proces tussen zender en ontvanger waarbij informatie wordt uitgewisseld om elkaars gedrag te beïnvloeden. Eenrichtingsverkeer op papier zonder uitwisseling of het opleggen van sancties beschrijft het begrip communicatie niet."
+  },
+  {
+    "id": "q026",
+    "chapter": "h2",
+    "question": "Welke van de volgende voorbeelden is een vorm van non-verbale communicatie?",
+    "answers": [
+      "Een medewerker knikt vriendelijk naar een gast om te laten zien dat hij haar heeft gezien",
+      "De kok slaat op de bel en roept hard: 'Twee saté uitserveren!'",
+      "Een barman vraagt beleefd of de gast nog iets wil drinken"
+    ],
+    "explanation": "Knikken is lichaamstaal zonder woorden en dus non-verbale communicatie. Als de kok iets roept of de barman iets vraagt, worden er woorden gebruikt, wat verbale communicatie is."
+  },
+  {
+    "id": "q027",
+    "chapter": "h2",
+    "question": "Een gast zit al 20 minuten te wachten, trommelt ongeduldig met haar vingers op tafel en kijkt steeds op haar horloge. Welke vorm van communicatie is dit?",
+    "answers": [
+      "Non-verbale communicatie",
+      "Verbale communicatie",
+      "Symbolische communicatie"
+    ],
+    "explanation": "Trommelen met de vingers en op het horloge kijken zijn gedragingen en lichaamstaal zonder woorden, dus non-verbale communicatie. Verbale communicatie gebruikt gesproken of geschreven taal, en symbolen zijn tekens zoals een verbodsbord."
+  },
+  {
+    "id": "q028",
+    "chapter": "h2",
+    "question": "Wat wordt bedoeld met het 'inhoudsniveau' van een boodschap?",
+    "answers": [
+      "Datgene wat er letterlijk in woorden wordt gezegd (de feitelijke boodschap)",
+      "De wijze waarop iets wordt gezegd en wat dit zegt over de onderlinge relatie",
+      "De kleding en persoonlijke verzorging van de gastheer of gastvrouw"
+    ],
+    "explanation": "Het inhoudsniveau gaat over wat er letterlijk wordt gezegd (de feiten of vraag). Hoe iets gezegd wordt en wat dat zegt over de relatie is het betrekkingsniveau, terwijl kleding en verzorging vormen van non-verbale communicatie zijn."
+  },
+  {
+    "id": "q029",
+    "chapter": "h2",
+    "question": "Welk communicatieniveau vinden mensen in de praktijk meestal belangrijker en leidt het snelst tot miscommunicatie?",
+    "answers": [
+      "Het betrekkingsniveau (hoe iets wordt gezegd en hoe men over elkaar denkt)",
+      "Het inhoudsniveau (de letterlijke woorden)",
+      "Het geschreven niveau (de menukaart)"
+    ],
+    "explanation": "Mensen vinden de informatie over de relatie (betrekkingsniveau) belangrijker dan de letterlijke inhoud; een verkeerde toon of houding leidt snel tot miscommunicatie. Over het inhoudsniveau bestaat in principe weinig meningsverschil, en het geschreven niveau is geen erkend communicatieniveau in deze theorie."
+  },
+  {
+    "id": "q030",
+    "chapter": "h2",
+    "question": "Wat wordt bedoeld met 'overeenstemmend communiceren'?",
+    "answers": [
+      "Dat de verbale boodschap en de non-verbale signalen (zoals gezichtsuitdrukking en intonatie) bij elkaar passen",
+      "Dat de gastheer altijd letterlijk herhaalt wat de gast heeft besteld",
+      "Dat alle medewerkers in de zaak hetzelfde dialect spreken"
+    ],
+    "explanation": "Overeenstemmend communiceren betekent dat wat je zegt (verbaal) klopt met hoe je het zegt en uitstraalt (vriendelijke gezichtsuitdrukking en intonatie). Letterlijk herhalen is een controletechniek en hetzelfde dialect spreken heeft er niets mee te maken."
+  },
+  {
+    "id": "q031",
+    "chapter": "h2",
+    "question": "Welke vier onderdelen bepalen samen het stemgebruik in de gastvrijheid?",
+    "answers": [
+      "Volume, intonatie, articulatie en tempo",
+      "Kleding, oogopslag, houding en gebaren",
+      "Ontvangst, verblijf, afscheid en nazorg"
+    ],
+    "explanation": "Goed stemgebruik bestaat uit volume (verstaanbaarheid), intonatie (afwisseling in toonhoogte), articulatie (duidelijk uitspreken) en tempo (rustig praten). De andere twee opties noemen non-verbale aspecten en de fasen van gastgerichtheid."
+  },
+  {
+    "id": "q032",
+    "chapter": "h2",
+    "question": "Wat zijn de drie aspecten waaruit de mentaliteit van een gastvrije medewerker bestaat?",
+    "answers": [
+      "Het zakelijke aspect, het gastaspect en het persoonlijke aspect",
+      "Het financiële aspect, het juridische aspect en het technische aspect",
+      "Het verbale aspect, het auditieve aspect en het visuele aspect"
+    ],
+    "explanation": "De mentaliteit bestaat uit het zakelijke aspect (werken voor inkomen), het gastaspect (service verlenen aan gasten) en het persoonlijke aspect (plezier hebben in het werk). De overige rijtjes behoren niet tot de drie mentaliteitsaspecten."
+  },
+  {
+    "id": "q033",
+    "chapter": "h2",
+    "question": "Wat zijn de drie fasen van gastgerichtheid in de praktijk?",
+    "answers": [
+      "Ontvangst, verblijf (observeren en controleren) en afscheid",
+      "Bestellen, betalen en opruimen",
+      "Waarnemen, confronteren en sanctioneren"
+    ],
+    "explanation": "Gastgerichtheid in de praktijk doorloopt de fasen ontvangst (oogcontact en begroeten), verblijf (observeren en af en toe controleren) en afscheid (bedanken en uitgeleide doen). Bestellen/betalen zijn handelingen en waarnemen/sanctioneren horen bij feedback of handhaving."
+  },
+  {
+    "id": "q034",
+    "chapter": "h2",
+    "question": "Een gast knipt ongeduldig met zijn vingers om de aandacht van de ober te trekken. Wat is professioneel handelen in deze situatie?",
+    "answers": [
+      "Beleefd en behulpzaam blijven en de gast normale service verlenen",
+      "De gast bewust een kwartier laten wachten om hem manieren te leren",
+      "De gast direct terechtwijzen dat met vingers knippen onbeschoft is"
+    ],
+    "explanation": "Professioneel handelen betekent dat je altijd beleefd blijft; iemand bewust laten wachten of minder service geven versterkt juist het negatieve gedrag en zorgt voor een slechte betrekking."
+  },
+  {
+    "id": "q035",
+    "chapter": "h2",
+    "question": "Uit welke vier stappen bestaat de feedback-opbouw op persoonlijk functioneren door een gast?",
+    "answers": [
+      "Waarnemen, mening vormen, waardeoordeel en confrontatie",
+      "Luisteren, ontkennen, discussiëren en compenseren",
+      "Controleren, corrigeren, waarschuwen en sanctioneren"
+    ],
+    "explanation": "Wanneer een gast feedback geeft op jouw functioneren, ziet hij jouw gedrag (waarnemen), vormt een mening, geeft een waardeoordeel en spreekt je aan (confrontatie). De andere rijtjes betreffen verkeerde klachtreacties of de handhavingsstappen."
+  },
+  {
+    "id": "q036",
+    "chapter": "h2",
+    "question": "Wat doe je met zelfreflectie nadat je negatieve feedback van een gast hebt gekregen?",
+    "answers": [
+      "Je evalueert voor jezelf jouw gedrag om je in de toekomst te verbeteren, zonder dit met de gast te bespreken",
+      "Je bespreekt uitgebreid met de gast waarom jij je eigenlijk niet aangesproken voelt",
+      "Je vraagt de gast om zijn feedback schriftelijk bij de gemeente in te dienen"
+    ],
+    "explanation": "Zelfreflectie betekent dat je voor jezelf nagaat wat je gedrag was en wat je kunt verbeteren; je bespreekt deze zelfreflectie niet met de gast. In discussie gaan of naar de gemeente verwijzen past niet bij professionele zelfreflectie."
+  },
+  {
+    "id": "q037",
+    "chapter": "h2",
     "question": "Wat is een voorbeeld van een subjectieve klacht?",
-    "options": [
-      "Een klacht over stukjes kurk in de wijn",
-      "Een klacht over de smaak van de wijn",
-      "Een klacht over vieze wijnglazen"
+    "answers": [
+      "Een gast vindt de smaak van de rode wijn niet lekker",
+      "Een gast vindt stukjes kurk in zijn glas wijn",
+      "Een gast meldt dat de televisie op de hotelkamer defect is, terwijl deze wel blijkt te werken"
     ],
-    "correct": 1,
-    "explanation": "Een subjectieve klacht is gebaseerd op een persoonlijke mening of smaak, zoals de smaak van een wijn.",
-    "wrongExplanations": [
-      "Onjuist. Stukjes kurk in de wijn zijn objectief waarneembaar; dat is een gegronde klacht.",
-      "",
-      "Onjuist. Vieze wijnglazen zijn feitelijk vast te stellen en dus een gegronde klacht."
-    ],
-    "moreInfo": "De drie soorten klachten: gegrond (terecht en aantoonbaar), ongegrond (onjuist, bijv. tv werkt gewoon) en subjectief (persoonlijke mening zoals smaak of geur)."
+    "explanation": "Een klacht over de smaak is een persoonlijke mening of voorkeur en dus subjectief. Stukjes kurk in de wijn is een aantoonbare, gegronde klacht, en een werkende televisie die als kapot wordt gemeld is een ongegronde klacht."
   },
   {
-    "id": "q_6",
-    "chapter": "H3: Regelhandhaving",
-    "question": "Hoe vaak moet een medewerker formeel vorderen voordat een weigerende gast zich schuldig maakt aan huisvredebreuk?",
-    "options": [
-      "Eenmaal",
-      "Tweemaal",
-      "Driemaal"
+    "id": "q038",
+    "chapter": "h2",
+    "question": "Wanneer is er sprake van een gegronde klacht?",
+    "answers": [
+      "Als er bewijs is dat de klacht objectief terecht is, bijvoorbeeld een kapotte televisie op de hotelkamer",
+      "Als de gast een persoonlijke voorkeur uitspreekt over de kleur van het behang",
+      "Als achteraf blijkt dat de klacht van de gast feitelijk onjuist is"
     ],
-    "correct": 1,
-    "explanation": "De wettelijke procedure schrijft voor dat je de gast tweemaal duidelijk vordert om het bedrijf te verlaten. Vertrekt de gast daarna nog niet, dan is er sprake van huisvredebreuk (art. 138 Sr).",
-    "wrongExplanations": [
-      "Onjuist. Eenmalig vorderen is onvoldoende om het misdrijf huisvredebreuk juridisch vast te stellen.",
-      "",
-      "Onjuist. Driemaal is niet vereist; tweemaal duidelijk vorderen is de juiste procedure."
-    ],
-    "moreInfo": "Gebruik duidelijke taal: 'Ik vorder u voor de eerste maal om mijn bedrijf te verlaten.' Herhaal dit voor de tweede maal en geef aan dat bij weigering de politie wordt gebeld wegens huisvredebreuk."
+    "explanation": "Bij een gegronde klacht is er objectief bewijs dat er iets mis is (vaak binnen de 6 P's of gastvrijheidsformule). Een persoonlijke mening is een subjectieve klacht en een onjuiste klacht is een ongegronde klacht."
   },
   {
-    "id": "q_7",
-    "chapter": "H4: Risicogedrag (A/B/C/D)",
-    "question": "Een gast bestelt alcohol. De medewerker vraagt om legitimatie. De gast zegt: 'Waarom moet ik mijn ID laten zien? Dat slaat helemaal nergens op!' Welk gedrag vertoont de gast?",
-    "options": [
-      "A1-gedrag",
-      "A2-gedrag",
-      "B1-gedrag"
+    "id": "q039",
+    "chapter": "h2",
+    "question": "Welk type klager klaagt vooral om zijn tafelgenoten te imponeren en doet zich graag deskundig voor?",
+    "answers": [
+      "De indrukmaker",
+      "De zeurpiet",
+      "De instrumentele klager"
     ],
-    "correct": 2,
-    "explanation": "De gast geeft kritiek op de regel zelf ('dat slaat helemaal nergens op'). Kritiek op huisregels of wettelijke regels is B1-gedrag.",
-    "wrongExplanations": [
-      "Onjuist. A1-gedrag is het verzinnen van excuses voor het eigen gedrag.",
-      "Onjuist. A2-gedrag is het ontkennen van het eigen gedrag.",
-      ""
-    ],
-    "moreInfo": "Overzicht risicogedrag: A1 = excuses verzinnen, A2 = ontkennen, B1 = kritiek op de regel, B2 = kritiek op handhaving/sancties, C = agressief gedrag (persoonlijk), D = gewelddadig gedrag."
+    "explanation": "De indrukmaker wil indruk maken op het gezelschap (bijvoorbeeld door een andere wijn te eisen). Een zeurpiet klaagt achteraf en zoekt vooral aandacht, en een instrumentele klager is uit op een financieel voordeel zoals korting."
   },
   {
-    "id": "q_8",
-    "chapter": "H4: Risicogedrag (A/B/C/D)",
-    "question": "Een gast scheldt een barmedewerker uit voor 'vieze afzetter' en weigert te vertrekken. Welk type gedrag is dit?",
-    "options": [
-      "B2-gedrag",
-      "C-gedrag",
-      "D-gedrag"
+    "id": "q040",
+    "chapter": "h2",
+    "question": "Welk type klager klaagt voornamelijk met het doel om korting of gratis producten te krijgen en kan agressief worden als hij zijn zin niet krijgt?",
+    "answers": [
+      "De instrumentele klager",
+      "De zeurpiet",
+      "De eisende gast"
     ],
-    "correct": 1,
-    "explanation": "Persoonlijk gerichte belediging en uitschelden vallen onder agressief gedrag, oftewel C-gedrag.",
-    "wrongExplanations": [
-      "Onjuist. B2-gedrag is kritiek op de handhaving of sancties zonder persoonlijk te worden.",
-      "",
-      "Onjuist. D-gedrag is pas aan de orde bij dreigen met of gebruiken van fysiek geweld."
-    ],
-    "moreInfo": "Reageer bij C-gedrag nooit op provocaties. Negeer eerst het provocerende gedrag, beschrijf daarna het gedrag en roep de gast tot de orde."
+    "explanation": "De instrumentele klager zet een klacht als middel in om voordeel (korting) te behalen en kan agressief reageren bij weigering. De zeurpiet wil meestal geen compensatie maar aandacht, en de eisende gast is vooral ongeduldig omdat hij vindt dat hij als betalende klant voorrang verdient."
   },
   {
-    "id": "q_9",
-    "chapter": "H5: Gespreksmodellen",
-    "question": "Welk gespreksmodel gebruik je bij een ongegronde klacht?",
-    "options": [
-      "Verborgen regelovertreding",
-      "Nee-verkopen",
-      "Omgaan met klachten"
+    "id": "q041",
+    "chapter": "h2",
+    "question": "Wat verwacht een 'zeurpiet' meestal bij het uiten van een klacht?",
+    "answers": [
+      "Geen financiële compensatie, maar wel oprechte aandacht en een luisterend oor",
+      "Directe terugbetaling van de volledige rekening",
+      "Een nieuwe fles wijn om zijn tafelgenoten te imponeren"
     ],
-    "correct": 1,
-    "explanation": "Als een klacht ongegrond blijkt en je de wens/compensatie van de gast moet weigeren, gebruik je het gespreksmodel 'Nee-verkopen'.",
-    "wrongExplanations": [
-      "Onjuist. Verborgen regelovertreding gebruik je wanneer je een overtreding niet zelf hebt gezien, maar wel aanwijzingen hebt.",
-      "",
-      "Onjuist. Het model 'Omgaan met klachten' gebruik je voor gegronde klachten waarbij je een oplossing of compensatie biedt."
-    ],
-    "moreInfo": "De 5 gespreksmodellen zijn: 1) Klachten, 2) Nee-verkopen, 3) Openlijke regelovertreding, 4) Verborgen regelovertreding, 5) Agressie en geweld."
+    "explanation": "Zeurpieten klagen vaak achteraf en zijn meestal tevreden als er serieus naar hen wordt geluisterd. Terugbetaling of korting eisen hoort bij de instrumentele klager, en een nieuwe fles eisen om gezelschap te imponeren past bij de indrukmaker."
   },
   {
-    "id": "q_10",
-    "chapter": "H6: Alcohol",
-    "question": "Welke maximale alcoholwaarde in het bloed (BAG) geldt in de Wegenverkeerswet voor een beginnend bestuurder?",
-    "options": [
-      "0,2 promille (88 microgram/l)",
-      "0,5 promille (220 microgram/l)",
-      "0,8 promille (350 microgram/l)"
+    "id": "q042",
+    "chapter": "h2",
+    "question": "Wat moet een horecamedewerker volgens de lesstof NOOIT doen bij een klacht van een gast?",
+    "answers": [
+      "De klacht bagatelliseren, ontkennen of de schuld bij de gast neerleggen",
+      "De gast serieus nemen en vriendelijk te woord staan",
+      "Vooraf afspreken wie binnen het bedrijf klachten afhandelt"
     ],
-    "correct": 0,
-    "explanation": "Voor beginnende bestuurders (korter dan 5 jaar het rijbewijs) geldt een strengere limiet van maximaal 0,2 promille (88 microgram per liter uitgeademde lucht).",
-    "wrongExplanations": [
-      "",
-      "Onjuist. 0,5 promille (220 microgram/l) is de limiet voor ervaren bestuurders (5 jaar of langer het rijbewijs).",
-      "Onjuist. 0,8 promille is fors boven beide wettelijke limieten."
-    ],
-    "moreInfo": "Eén standaardglas (bier 250cc 5%, wijn 100cc 12%, sterke drank 35cc 35-40%) bevat ca. 10 gram pure alcohol en wordt in 1 à 1,5 uur afgebroken door de lever."
+    "explanation": "Je mag een klacht nooit negeren, bagatelliseren ('het valt wel mee') of de gast de schuld geven, en je gaat niet in discussie over gelijk hebben. Serieus nemen en vooraf afspraken maken over klachtafhandeling zijn juist wel gewenst."
   },
   {
-    "id": "q_11",
-    "chapter": "H7: Drugs",
+    "id": "q043",
+    "chapter": "h3",
+    "question": "Wat is een voorbeeld van een gebodsregel in een horecabedrijf?",
+    "answers": [
+      "Gasten zijn verplicht hun jas op te hangen in de garderobe",
+      "Het is verboden om eigen eten en drinken mee naar binnen te nemen",
+      "Gasten laten ouderen voorgaan bij de ingang vanuit fatsoen"
+    ],
+    "explanation": "Een gebodsregel legt een actieve verplichting op (je moet iets doen, zoals je jas ophangen). Iets dat niet mag is een verbodsregel, en iemand uit fatsoen laten voorgaan is een ongeschreven regel."
+  },
+  {
+    "id": "q044",
+    "chapter": "h3",
+    "question": "Uit welke drie onderdelen bestaat een wettelijke regel?",
+    "answers": [
+      "Norm, sanctie en kwalificatie",
+      "Doel, inhoud en waarom",
+      "Controleren, corrigeren en vorderen"
+    ],
+    "explanation": "Een wettelijke regel bestaat uit de norm (het verbod of gebod), de sanctie (de straf) en de kwalificatie (de naam van het feit, zoals diefstal of huisvredebreuk). Doel, inhoud en waarom horen bij een goede huisregel, en controleren/corrigeren zijn handhavingsstappen."
+  },
+  {
+    "id": "q045",
+    "chapter": "h3",
+    "question": "Uit welke vier onderdelen bestaat een goed geformuleerde huisregel?",
+    "answers": [
+      "Het doel, de inhoud, het waarom van de regel en de sanctie bij overtreding",
+      "De norm, de kwalificatie, de boete en de naam van de wijkagent",
+      "De openingsuren, de dresscode, het alcoholpercentage en de entreeprijs"
+    ],
+    "explanation": "Een goede huisregel bevat het doel, de inhoud (gebod/verbod), het waarom (uitleg) en de sanctie bij overtreding. Norm en kwalificatie behoren tot een wettelijke regel, en openingstijden of entreeprijzen vormen geen volledige opbouw van een huisregel."
+  },
+  {
+    "id": "q046",
+    "chapter": "h3",
+    "question": "Een huisregel luidt: 'Het is verboden om te zingen of anderszins luidruchtig te zijn.' Welk onderdeel van de huisregel staat hier?",
+    "answers": [
+      "De inhoud van de regel",
+      "Het waarom van de regel",
+      "De sanctie bij overtreding"
+    ],
+    "explanation": "De tekst beschrijft concreet welk gedrag wel of niet mag (verbod om luidruchtig te zijn); dat is de inhoud van de regel. Het waarom legt uit omwille van wie de regel bestaat (bijv. om overlast te voorkomen), en de sanctie geeft de straf aan."
+  },
+  {
+    "id": "q047",
+    "chapter": "h3",
+    "question": "Waarom moeten huisregels als eerste bekend zijn bij alle medewerkers voordat ze naar gasten worden gecommuniceerd?",
+    "answers": [
+      "Zodat alle medewerkers de regels consequent en op dezelfde manier controleren en sanctioneren",
+      "Omdat de politie anders het huisreglement ongeldig verklaart",
+      "Zodat medewerkers zelf mogen bepalen welke gast welke straf krijgt"
+    ],
+    "explanation": "Handhaving werkt alleen effectief als alle medewerkers de huisregels kennen en dezelfde sancties opleggen, wat duidelijkheid schept voor gasten. De politie verklaart regels niet ongeldig als ze niet eerst intern zijn besproken, en willekeur per medewerker ondermijnt juist het beleid."
+  },
+  {
+    "id": "q048",
+    "chapter": "h3",
+    "question": "Uit welke drie stappen bestaat het handhaven van regels in de juiste volgorde?",
+    "answers": [
+      "Controleren, corrigeren en sanctioneren",
+      "Sanctioneren, waarschuwen en observeren",
+      "Vorderen, ontzeggen en aangifte doen"
+    ],
+    "explanation": "Handhaven verloopt via drie stappen: eerst controleren (rondlopen en observeren), dan corrigeren (bij lichte overtredingen aanspreken om te stoppen) en zo nodig sanctioneren (bij herhaling of zware overtreding). De andere volgordes slaan stappen over of keren ze om."
+  },
+  {
+    "id": "q049",
+    "chapter": "h3",
+    "question": "Wat is het tweeledige doel van het controleren van de huisregels?",
+    "answers": [
+      "Overtredingen preventief voorkomen en gepleegde overtredingen opsporen",
+      "Nieuwe gasten werven en de omzet per tafel verhogen",
+      "Alleen het uitdelen van schriftelijke ontzeggingen en het bellen van de burgemeester"
+    ],
+    "explanation": "Actief rondlopen en observeren zorgt dat overtredingen worden voorkomen (preventief) en opgespoord. Gasten werven en omzet verhogen horen bij marketing, en ontzeggingen horen bij de stap sanctioneren."
+  },
+  {
+    "id": "q050",
+    "chapter": "h3",
+    "question": "Welke set vragen hoort bij de zeven W's om tijdens het observeren de feiten vast te stellen?",
+    "answers": [
+      "Wie, Wat, Waar, Wanneer, Waarmee, Waartoe en Waarom",
+      "Wie, Welke, Waarvoor, Waartegen, Waaruit, Wanneer en Hoeveel",
+      "Wat, Waarheen, Waarlangs, Waarom, Waardoor, Wie en Wiens"
+    ],
+    "explanation": "De zeven W's zijn: Wie, Wat, Waar, Wanneer, Waarmee, Waartoe (gevolg) en Waarom. Vragen als 'Waarvoor', 'Waartegen' of 'Waarheen' maken geen deel uit van de zeven W's."
+  },
+  {
+    "id": "q051",
+    "chapter": "h3",
+    "question": "Wat is het verschil tussen de sanctie 'direct eruit' en 'direct eruit met ontzegging'?",
+    "answers": [
+      "Bij 'direct eruit' mag de gast op een later moment weer terugkomen; bij een ontzegging is de toegang voor bepaalde tijd verboden",
+      "Bij 'direct eruit' wordt automatisch de politie gebeld; bij een ontzegging mag de gast binnen blijven",
+      "Er is geen verschil; beide termen betekenen dat de gast nooit meer welkom is"
+    ],
+    "explanation": "Bij 'direct eruit' moet de gast nu vertrekken maar mag hij later terugkeren. Bij een ontzegging (opgelegd bij herhaling, geweld, misdrijf of drugsgebruik) mag de gast voor een bepaalde, passende periode het bedrijf niet meer in."
+  },
+  {
+    "id": "q052",
+    "chapter": "h3",
+    "question": "Waarom is een schriftelijke ontzegging beter dan alleen een mondelinge ontzegging?",
+    "answers": [
+      "Een schriftelijke ontzegging dient als bewijs, is moeilijk door de gast te ontkennen en kan met de politie worden gedeeld",
+      "Een mondelinge ontzegging is wettelijk verboden in Nederlandse horecabedrijven",
+      "Alleen met een schriftelijke ontzegging mag de ondernemer de gast eigenhandig boetes opleggen"
+    ],
+    "explanation": "Hoewel een mondelinge ontzegging wel mogelijk is, biedt een schriftelijke ontzegging duidelijk bewijs waarmee de politie geïnformeerd kan worden en die moeilijk te ontkennen is. Een ondernemer mag zelf nooit boetes opleggen."
+  },
+  {
+    "id": "q053",
+    "chapter": "h3",
+    "question": "Een medewerker wil een schriftelijke ontzegging opstellen en vraagt de gast om zijn identiteitsbewijs, maar de gast weigert. Wat geldt er?",
+    "answers": [
+      "De gast mag weigeren zijn ID te tonen aan horecapersoneel; de gegevens kunnen zo nodig via de politie worden achterhaald",
+      "De gast is wettelijk verplicht zijn ID af te geven aan elke horecamedewerker",
+      "De medewerker mag de gast fouilleren om het ID-bewijs zelf uit zijn zak te pakken"
+    ],
+    "explanation": "Alleen de politie (en BOA) kan het tonen van een ID wettelijk verplichten; een gast mag dit weigeren aan horecapersoneel (al mag je hem dan wel weigeren). Zelf fouilleren zonder toestemming is niet toegestaan; schakel zo nodig de politie in."
+  },
+  {
+    "id": "q054",
+    "chapter": "h3",
+    "question": "Hoe voer je de wettelijke vorderingsprocedure correct uit als een gast weigert het bedrijf vrijwillig te verlaten?",
+    "answers": [
+      "Je vordert tweemaal duidelijk en ondubbelzinnig dat de gast het bedrijf moet verlaten; blijft hij, dan pleegt hij huisvredebreuk",
+      "Je vraagt eenmaal vriendelijk of de gast wil vertrekken en geeft anders direct een geldboete",
+      "Je sluit de deuren af zodat de gast niet meer weg kan totdat de politie arriveert"
+    ],
+    "explanation": "Vorderen gebeurt door tweemaal duidelijk de formule uit te spreken ('Ik vorder u voor de eerste/tweede maal dit bedrijf te verlaten'). Blijft de gast daarna, dan pleegt hij huisvredebreuk (art. 138 Sr). Eén keer vrijblijvend vragen volstaat niet en opsluiten of beboeten is onwettig."
+  },
+  {
+    "id": "q055",
+    "chapter": "h3",
+    "question": "Onder welk wetsartikel valt huisvredebreuk en is het een overtreding of een misdrijf?",
+    "answers": [
+      "Artikel 138 van het Wetboek van Strafrecht; het is een misdrijf",
+      "Artikel 20 van de Alcoholwet; het is een lichte overtreding",
+      "Artikel 5 van de Arbowet; het is een bestuursrechtelijke boete"
+    ],
+    "explanation": "Huisvredebreuk is vastgelegd in artikel 138 van het Wetboek van Strafrecht (Sr) en is een misdrijf. Artikel 20 Alcoholwet gaat over de leeftijdsgrens voor alcohol en artikel 5 Arbowet over de RI&E."
+  },
+  {
+    "id": "q056",
+    "chapter": "h3",
+    "question": "Een collega dreigt in gesprek met een lastige gast de controle te verliezen en wordt emotioneel. Hoe pas je de methode 'gesprek overnemen' toe?",
+    "answers": [
+      "Je loopt rustig naar de gast toe, stelt jezelf voor en vraagt wat er aan de hand is",
+      "Je duwt je collega opzij en geeft de gast meteen een schriftelijke ontzegging",
+      "Je roept vanaf de andere kant van de bar dat de gast moet vertrekken"
+    ],
+    "explanation": "Bij het overnemen van een gesprek loop je rustig naar de gast toe, stel je jezelf voor en vraag je wat er aan de hand is, zodat het gesprek weer kalm en zakelijk verloopt. Direct ontzeggen of roepen vanaf een afstand werkt escalerend."
+  },
+  {
+    "id": "q057",
+    "chapter": "h3",
+    "question": "Waar moet je op letten bij het 'scheiden van partijen' tijdens een dreigend gevecht in de zaak?",
+    "answers": [
+      "Doe dit met minimaal twee medewerkers, maar als er een wapen in het spel is: blijf uit de buurt en bel direct de politie",
+      "Ga altijd alleen tussen de vechtende gasten staan om daadkracht te tonen",
+      "Pak eventuele wapens eerst zelf af en bel pas daarna de politie"
+    ],
+    "explanation": "Partijen scheiden doe je altijd met minimaal twee medewerkers voor eigen veiligheid. Zodra er wapens zijn, neem je geen risico: blijf op afstand en waarschuw direct de politie."
+  },
+  {
+    "id": "q058",
+    "chapter": "h3",
+    "question": "Welke functionaris vanuit de gemeente ondersteunt horecaondernemers bij het samenwerken met gemeente en politie?",
+    "answers": [
+      "De horecacoördinator",
+      "De vinoloog",
+      "De kansspelautoriteit-inspecteur"
+    ],
+    "explanation": "De horecacoördinator van de gemeente is het aanspreekpunt voor overleg tussen ondernemers, gemeente en politie over veiligheid en de APV. Een vinoloog is een wijndeskundige en de Kansspelautoriteit gaat over gokvergunningen."
+  },
+  {
+    "id": "q059",
+    "chapter": "h3",
+    "question": "Waarvoor staat de afkorting APV?",
+    "answers": [
+      "Algemene Plaatselijke Verordening",
+      "Algemene Politie Verklaring",
+      "Alcohol Preventie Verdrag"
+    ],
+    "explanation": "APV staat voor Algemene Plaatselijke Verordening, waarin een gemeente specifieke lokale regels vastlegt (zoals over sluitingstijden, terrassen of overlast op straat). De andere twee afkortingen bestaan niet."
+  },
+  {
+    "id": "q060",
+    "chapter": "h3",
+    "question": "Welke zes wettelijk geaccepteerde selectiecriteria (toegangscriteria) mogen worden gehanteerd bij het deurbeleid?",
+    "answers": [
+      "Huisregels, kleding, gedrag, kredietwaardigheid, getalscriterium en leeftijd",
+      "Afkomst, geloof, politieke voorkeur, kleding, leeftijd en gedrag",
+      "Kredietwaardigheid, geslacht, nationaliteit, getalscriterium en woonplaats"
+    ],
+    "explanation": "Gasten mogen uitsluitend worden geweigerd op objectieve criteria: huisregels (niet-discriminerend), kledingvoorschriften, gedrag, kredietwaardigheid, getalscriterium (vol is vol) en leeftijd. Weigeren op afkomst, geloof, geslacht, nationaliteit of politieke voorkeur is verboden discriminatie."
+  },
+  {
+    "id": "q061",
+    "chapter": "h3",
+    "question": "Wat houdt het 'getalscriterium' in bij het deurbeleid?",
+    "answers": [
+      "Het weigeren van gasten omdat het vooraf bepaalde maximum aantal bezoekers is bereikt",
+      "Het verplichten van gasten om een minimumbedrag aan consumpties af te rekenen",
+      "Het weigeren van groepen groter dan twee personen ongeacht de drukte"
+    ],
+    "explanation": "Het getalscriterium betekent dat je gasten de toegang mag weigeren wanneer het maximale bezoekersaantal in het pand (om veiligheidsredenen) is bereikt. Het gaat niet over bestedingsbedragen of een standaardverbod voor kleine groepjes."
+  },
+  {
+    "id": "q062",
+    "chapter": "h3",
+    "question": "Welke wetten verbieden discriminatie aan de deur van een horecabedrijf?",
+    "answers": [
+      "Artikel 1 van de Grondwet, de Algemene Wet Gelijke Behandeling (AWGB) en het Wetboek van Strafrecht",
+      "De Alcoholwet en de Arbowet",
+      "De Wet op de kansspelen en het Speelautomatenbesluit"
+    ],
+    "explanation": "Het discriminatieverbod is verankerd in artikel 1 van de Grondwet, de Algemene Wet Gelijke Behandeling en strafbaar gesteld in het Wetboek van Strafrecht. De Alcoholwet, Arbowet en WOK regelen andere onderwerpen."
+  },
+  {
+    "id": "q063",
+    "chapter": "h3",
+    "question": "Waar kan een gast die zich gediscrimineerd voelt aan de deur van een horecabedrijf een klacht indienen?",
+    "answers": [
+      "Bij het College voor de Rechten van de Mens (en eventueel aangifte bij de politie)",
+      "Bij de Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+      "Bij de Inspectie SZW"
+    ],
+    "explanation": "Slachtoffers van discriminatie kunnen terecht bij het College voor de Rechten van de Mens (en bij strafbare discriminatie aangifte doen bij de politie). De NVWA en Inspectie SZW behandelen geen discriminatieklachten van gasten."
+  },
+  {
+    "id": "q064",
+    "chapter": "h3",
+    "question": "In welk geval mag je een gast wél weigeren op grond van het criterium kredietwaardigheid?",
+    "answers": [
+      "Wanneer je weet of een redelijk vermoeden hebt dat de gast de bestelde consumpties niet kan betalen",
+      "Wanneer de gast aangeeft uitsluitend met pin te willen betalen",
+      "Wanneer de gast een goedkoop uitziende jas draagt"
+    ],
+    "explanation": "Kredietwaardigheid betekent dat je iemand mag weigeren als er een gegrond vermoeden is dat hij niet kan betalen (bijvoorbeeld uit eerdere ervaringen met wanbetaling). Alleen willen pinnen of het uiterlijk van een jas is geen bewijs van onvermogen tot betalen."
+  },
+  {
+    "id": "q065",
+    "chapter": "h4",
+    "question": "Wat zijn de vier belangrijkste oorzaken van risicogedrag door gasten in de horeca?",
+    "answers": [
+      "Gebrek aan gastgerichtheid, frustratietolerantie (frustratie van de klant), alcoholmisbruik en drugsgebruik",
+      "Hoge prijzen op de menukaart, slecht weer, te kleine tafels en felle verlichting",
+      "Alleen het niet kennen van de APV, te weinig parkeerplaatsen en late leveringen"
+    ],
+    "explanation": "De lesstof benoemt vier hoofdoorzaken van risicogedrag: gebrek aan gastgerichtheid (zoals negeren of arrogant gedrag), lage frustratietolerantie/frustratie van de klant, alcoholmisbruik en drugsgebruik. De overige opties zijn omgevingsfactoren of verzonnen oorzaken."
+  },
+  {
+    "id": "q066",
+    "chapter": "h4",
+    "question": "Een gast wordt aangesproken op het roken op een plek waar dat niet mag en zegt: 'Ik had het bordje niet gezien, en anderen hebben er toch geen last van?' Welk gedrag vertoont hij?",
+    "answers": [
+      "A1-gedrag (excuses verzinnen voor het gedrag)",
+      "A2-gedrag (het gedrag volledig ontkennen)",
+      "C-gedrag (persoonlijk gerichte agressie)"
+    ],
+    "explanation": "Smoesjes of excuses verzinnen voor een overtreding is A1-gedrag. Bij A2-gedrag ontkent de gast het gedrag helemaal ('ik heb helemaal niet gerookt'), en bij C-gedrag valt de gast de medewerker persoonlijk aan."
+  },
+  {
+    "id": "q067",
+    "chapter": "h4",
+    "question": "Een barman ziet dat een gast zijn jas op de grond gooit en hem later beticht van wangedrag, maar de gast zegt stellig: 'Dat heb ik helemaal niet gedaan, u verzint maar wat!' Welk gedrag is dit?",
+    "answers": [
+      "A2-gedrag (ontkennen van het gedrag)",
+      "A1-gedrag (excuses verzinnen)",
+      "B1-gedrag (kritiek op de huisregels)"
+    ],
+    "explanation": "Het glashard ontkennen van het eigen gedrag is A2-gedrag. Bij A1-gedrag geeft de gast het feit wel toe maar zoekt excuses, en bij B1-gedrag levert de gast kritiek op de regel zelf."
+  },
+  {
+    "id": "q068",
+    "chapter": "h4",
+    "question": "Een medewerker vraagt een 17-jarige gast om zijn ID bij een alcoholbestelling. De gast reageert: 'Waarom moet ik mijn legitimatiebewijs laten zien? Die regel slaat helemaal nergens op!' Welk gedrag vertoont de gast?",
+    "answers": [
+      "B1-gedrag (kritiek op de huisregels of wettelijke regels)",
+      "A1-gedrag (excuses verzinnen)",
+      "A2-gedrag (ontkennen van gedrag)"
+    ],
+    "explanation": "De gast heeft kritiek op de regel zelf ('dat slaat helemaal nergens op'), wat typerend is voor B1-gedrag. Er worden geen smoesjes verzonnen (A1) en het bestellen wordt niet ontkend (A2)."
+  },
+  {
+    "id": "q069",
+    "chapter": "h4",
+    "question": "Een gast wordt weggestuurd en zegt boos tegen de medewerker: 'Jij pakt altijd mij eruit, maar die gasten aan de bar mogen alles doen!' Welk gedrag is dit?",
+    "answers": [
+      "B2-gedrag (kritiek op de handhaving of opgelegde sanctie)",
+      "B1-gedrag (kritiek op het bestaan van de regel)",
+      "D-gedrag (dreigen met fysiek geweld)"
+    ],
+    "explanation": "Kritiek leveren op de manier waarop regels worden gehandhaafd of op een sanctie (meten met twee maten) is B2-gedrag. B1-gedrag richt zich op de inhoud van de regel zelf, en D-gedrag gaat over bedreiging of geweld."
+  },
+  {
+    "id": "q070",
+    "chapter": "h4",
+    "question": "In welke volgorde doorloop je de vier stappen om tegenwerkend gedrag (A/B-gedrag) om te buigen naar meewerkend gedrag?",
+    "answers": [
+      "Ruimte geven voor reactie, begrip tonen, argumenten geven en medewerking vragen",
+      "Argumenten geven, direct sanctioneren, begrip tonen en zwijgen",
+      "Gedrag negeren, tot de orde roepen, waarschuwen en de politie bellen"
+    ],
+    "explanation": "Om A/B-gedrag om te buigen geef je eerst ruimte voor de reactie, toon je begrip, geef je zakelijke argumenten (waarom de regel bestaat) en vraag je om medewerking. De andere volgordes slaan begrip over of horen bij C/D-gedrag."
+  },
+  {
+    "id": "q071",
+    "chapter": "h4",
+    "question": "Wat gebeurt er vaak als een medewerker bij A/B-gedrag te weinig ruimte geeft voor een reactie en onvoldoende begrip toont?",
+    "answers": [
+      "Het tegenwerkende gedrag kan escaleren naar agressief gedrag (C-gedrag)",
+      "De gast accepteert de sanctie sneller en biedt spontaan excuses aan",
+      "Het gedrag verandert automatisch in collectieve onschuld"
+    ],
+    "explanation": "Wanneer je bij A/B-gedrag geen ruimte geeft, geen begrip toont of slechte argumenten gebruikt, kan de frustratie oplopen en omslaan in persoonlijk gerichte agressie (C-gedrag). Het leidt vrijwel nooit tot spontane excuses, en collectieve onschuld hoort bij groepsgedrag."
+  },
+  {
+    "id": "q072",
+    "chapter": "h4",
+    "question": "Een meisje kijkt een medewerker boos aan en roept: 'Wat ben jij een hufter zeg!' Onder welke gedragscategorie valt dit?",
+    "answers": [
+      "C-gedrag (agressief gedrag, persoonlijk gericht)",
+      "B2-gedrag (kritiek op de handhaving)",
+      "D-gedrag (gewelddadig gedrag)"
+    ],
+    "explanation": "Uitschelden tast iemands integriteit aan en is persoonlijk tegen de medewerker gericht; dat is C-gedrag. Het is geen zakelijke kritiek op de handhaving (B2) en er wordt (nog) geen fysiek geweld gebruikt of mee gedreigd (D)."
+  },
+  {
+    "id": "q073",
+    "chapter": "h4",
+    "question": "Twee mannen aan de bar kijken een binnengekomen gast van Aziatische afkomst aan en een van hen zegt hardop: 'Wij hebben hier liever geen mensen zoals jij!' Welk gedrag is dit?",
+    "answers": [
+      "C-gedrag (agressief/intimiderend gedrag tegen de persoon)",
+      "A-gedrag (excuses verzinnen of ontkennen)",
+      "B-gedrag (kritiek op de huisregels)"
+    ],
+    "explanation": "Een ander persoonlijk aantasten in vrijheid of integriteit door treiteren, discriminerende opmerkingen of intimidatie is C-gedrag. Het heeft niets met excuses/ontkennen (A) of kritiek op huisregels/handhaving (B) te maken."
+  },
+  {
+    "id": "q074",
+    "chapter": "h4",
+    "question": "Wat valt onder 'seksuele intimidatie' als vorm van C-gedrag?",
+    "answers": [
+      "Iemand langdurig aanstaren, seksueel getinte opmerkingen maken of ongewenst aanraken/betasten",
+      "Een collega vragen om een gesprek over te nemen omdat de gast te luidruchtig is",
+      "Een gast weigeren omdat hij niet voldoet aan de kledingvoorschriften"
+    ],
+    "explanation": "Seksuele intimidatie omvat zowel verbaal als non-verbaal grensoverschrijdend gedrag zoals aanstaren, seksuele opmerkingen maken en ongewenst aanraken (bij grof lichamelijk contact zoals vastgrijpen kan het overgaan in D-gedrag). Collega's om overname vragen en kledingbeleid toepassen zijn normale werkhandelingen."
+  },
+  {
+    "id": "q075",
+    "chapter": "h4",
+    "question": "Een gast grijpt in een nachtclub een serveerster ruw beet en trekt haar tegen haar wil op zijn schoot. Hoe wordt dit gedrag geclassificeerd?",
+    "answers": [
+      "D-gedrag (gewelddadig gedrag / fysiek geweld)",
+      "B2-gedrag (kritiek op sancties)",
+      "A2-gedrag (ontkennen van gedrag)"
+    ],
+    "explanation": "Het ruw vastpakken en op schoot trekken van een medewerker is fysiek geweld en valt onder D-gedrag. B2-gedrag en A2-gedrag zijn vormen van verbaal tegenwerkend gedrag zonder geweld."
+  },
+  {
+    "id": "q076",
+    "chapter": "h4",
+    "question": "Wat is een 'trigger' bij risicogedrag van gasten?",
+    "answers": [
+      "De concrete aanleiding of reden waarom iemand op dat moment negatief gedrag vertoont",
+      "De verplichte waarschuwingssticker op een kansspelautomaat",
+      "Het noodmechanisme op een afroomkluis"
+    ],
+    "explanation": "Een trigger is de directe aanleiding die negatief of agressief gedrag uitlokt (bijvoorbeeld het aanspreken van een gast). De sticker op een gokautomaat en het mechanisme op een kluis hebben niets met het begrip trigger bij gedrag te maken."
+  },
+  {
+    "id": "q077",
+    "chapter": "h4",
+    "question": "Welke twee vormen vallen onder D-gedrag (gewelddadig gedrag) en in welk wetsartikel is bedreiging geregeld?",
+    "answers": [
+      "Dreigen met geweld (verbaal of fysiek, art. 285 Sr) en geweld gebruiken",
+      "Excuses verzinnen en kritiek geven op de huisregels (art. 20 Alcoholwet)",
+      "Uitschelden en collectieve onschuld veinzen (art. 5 Arbowet)"
+    ],
+    "explanation": "D-gedrag omvat (1) dreigen met geweld (verbale of fysieke bedreigingen zoals een vuist maken of wapen tonen, artikel 285 Sr) en (2) daadwerkelijk geweld gebruiken. De andere artikelen gaan over leeftijdscontrole en de RI&E."
+  },
+  {
+    "id": "q078",
+    "chapter": "h4",
+    "question": "Wanneer mag een horecamedewerker bij fysiek geweld (D-gedrag) zichzelf verdedigen?",
+    "answers": [
+      "Alleen als er sprake is van een directe aanval waartegen verdediging noodzakelijk en proportioneel is (noodweer)",
+      "Altijd vooraf, zodra een gast een grote mond geeft",
+      "Nooit; een medewerker mag zelfs bij een directe fysieke aanval op zijn leven niets doen"
+    ],
+    "explanation": "Als er fysiek geweld ontstaat tegen jou of een ander, mag je jezelf verdedigen onder de wettelijke voorwaarden van noodweer (proportioneel en noodzakelijk). Zelf vooraf geweld gebruiken bij verbaal gedrag is verboden, en helemaal niets mogen doen bij een fysieke aanval is eveneens onjuist."
+  },
+  {
+    "id": "q079",
+    "chapter": "h4",
+    "question": "Hoe kun je als horecaondernemer of leidinggevende het beste omgaan met een grote groep gasten om overlast te voorkomen?",
+    "answers": [
+      "Bij binnenkomst duidelijke afspraken maken, voldoende aandacht geven en de (in)formele leider onder vier ogen aanspreken",
+      "De groep volledig negeren zodat zij zich niet gecontroleerd voelen",
+      "De hele groep direct midden in de volle zaak publiekelijk terechtwijzen"
+    ],
+    "explanation": "Groepen hebben aandacht nodig en duidelijke afspraken bij binnenkomst; door de formele of informele leider onder vier ogen en met respect aan te spreken vergroot je de kans op medewerking zonder gezichtsverlies. Negeren of publiekelijk terechtwijzen werkt juist averechts."
+  },
+  {
+    "id": "q080",
+    "chapter": "h4",
+    "question": "Wat wordt bedoeld met 'collectieve onschuld' bij groepsgedrag?",
+    "answers": [
+      "Dat groepsleden samen ontkennen dat iemand van hen de regel heeft overtreden ('wij hebben niets gedaan')",
+      "Dat niemand in de groep meerderjarig is",
+      "Dat de hele groep vrijwillig een schadevergoeding betaalt"
+    ],
+    "explanation": "Bij collectieve onschuld dekt de groep elkaar en ontkent gezamenlijk het wangedrag (in tegenstelling tot collectieve schuld: 'wij hebben het allemaal gedaan'). Het heeft niets te maken met minderjarigheid of schadevergoeding."
+  },
+  {
+    "id": "q081",
+    "chapter": "h4",
+    "question": "Welke vier veelvoorkomende vormen van crimineel gedrag in de horeca worden in de lesstof onderscheiden?",
+    "answers": [
+      "Afpersing, overvallen, bedrog (fraude) en flessentrekkerij",
+      "A1-gedrag, A2-gedrag, B1-gedrag en B2-gedrag",
+      "Observeren, controleren, corrigeren en sanctioneren"
+    ],
+    "explanation": "De vier veelvoorkomende vormen van criminaliteit in de horeca zijn afpersing (incl. werken met een stroman), overvallen, bedrog/fraude en flessentrekkerij. A/B-gedrag is tegenwerkend gedrag (geen misdrijf) en observeren/corrigeren zijn handhavingsstappen."
+  },
+  {
+    "id": "q082",
+    "chapter": "h4",
+    "question": "Wat is 'flessentrekkerij'?",
+    "answers": [
+      "Ergens eten en/of drinken en vervolgens weggaan zonder te betalen",
+      "Het illegaal bijvullen van lege drankflessen met goedkopere drank",
+      "Het meenemen van lege bierflesjes vanaf het terras naar de openbare weg"
+    ],
+    "explanation": "Flessentrekkerij is een strafbaar feit waarbij iemand opzettelijk eten of drinken gebruikt in een horecazaak en vertrekt zonder te betalen. Flessen bijvullen of meenemen naar buiten valt niet onder dit specifieke begrip."
+  },
+  {
+    "id": "q083",
+    "chapter": "h4",
+    "question": "Wat is een 'stroman' in de context van afpersing en criminaliteit in de horeca?",
+    "answers": [
+      "Een tussenpersoon die wordt ingezet om (op papier) een horecazaak in bezit te krijgen voor criminelen",
+      "Een beveiligingspop bij de nooduitgang om inbrekers af te schrikken",
+      "Een beginnende portier die nog in opleiding is"
+    ],
+    "explanation": "Criminelen zetten soms een stroman (tussenpersoon zonder strafblad) in om een horecavergunning of bedrijf op naam te krijgen en wit te wassen of af te persen. De andere twee omschrijvingen zijn verzonnen."
+  },
+  {
+    "id": "q084",
+    "chapter": "h4",
+    "question": "Een horecaondernemer wordt ernstig afgeperst, maar durft uit angst voor represailles niet direct naar het politiebureau. Waar kan hij anoniem of vertrouwelijk advies/melding doen?",
+    "answers": [
+      "Bij De Vertrouwenslijn (www.devertrouwenslijn.nl), een advocaat of brancheorganisatie (en voor opvang bij Slachtofferhulp)",
+      "Bij het College voor de Rechten van de Mens",
+      "Bij de Landelijke Examencommissie (LEC)"
+    ],
+    "explanation": "Als je de politie niet rechtstreeks durft in te schakelen bij afpersing of criminaliteit, kun je terecht bij een advocaat, brancheorganisatie of anoniem bij De Vertrouwenslijn (en Slachtofferhulp voor ondersteuning). Het College gaat over discriminatie en de LEC over Sociale Hygiëne-examens."
+  },
+  {
+    "id": "q085",
+    "chapter": "h5",
+    "question": "Hoe bereid je een handhavingsgesprek met een gast correct voor (contact maken)?",
+    "answers": [
+      "Oogcontact maken, jezelf voorstellen, minimaal 1 meter afstand houden en de gast zo mogelijk afzonderen",
+      "Vanaf achter de bar schreeuwen zodat iedereen in de zaak het hoort",
+      "Binnen 30 centimeter voor de gast gaan staan om overwicht te tonen"
+    ],
+    "explanation": "Contact maken bestaat uit oogcontact zoeken, je voorstellen (naam en functie), minimaal 1 meter afstand houden (veiligheid) en de gast afzonderen van anderen (voorkomt gezichtsverlies). Schreeuwen of te dichtbij staan werkt bedreigend en escaleert."
+  },
+  {
+    "id": "q086",
+    "chapter": "h5",
+    "question": "Waarom is het bij een handhavingsgesprek belangrijk om zeker 1 meter afstand te bewaren tussen jou en de gast?",
+    "answers": [
+      "Zodat de gast zich niet bedreigd voelt én voor je eigen veiligheid (om een kopstoot of klap te voorkomen)",
+      "Zodat omstanders het gesprek beter kunnen verstaan",
+      "Omdat de Alcoholwet een minimale gespreksafstand van exact 1 meter voorschrijft"
+    ],
+    "explanation": "Minimaal 1 meter afstand voorkomt dat de gast zich in zijn persoonlijke ruimte bedreigd voelt en beschermt de medewerker tegen een onverwachte klap of kopstoot. Het is bedoeld om rust te bewaren (niet om omstanders te laten meeluisteren) en is een gesprekstechniek, geen wetsartikel."
+  },
+  {
+    "id": "q087",
+    "chapter": "h5",
+    "question": "Daan ziet een duidelijk dronken vrouw in zijn restaurant en vraagt haar mee te lopen naar een rustiger deel van de zaak onder het voorwendsel van een telefoontje. Waarom zondert hij haar af?",
+    "answers": [
+      "Om gezichtsverlies voor de vrouw (en onrust bij andere gasten) te voorkomen",
+      "Omdat hij haar in een aparte ruimte sneller zonder getuigen mag vastpakken",
+      "Omdat het wettelijk verplicht is dat dronken gasten altijd eerst telefoneren"
+    ],
+    "explanation": "Afzonderen voorkomt dat andere gasten meeluisteren en voorkomt gezichtsverlies voor de gast, waardoor zij minder snel in de verdediging schiet. Het heeft niets met vastpakken zonder getuigen of een telefoongesprek als plicht te maken."
+  },
+  {
+    "id": "q088",
+    "chapter": "h5",
+    "question": "Waarom nadert leidinggevende Daan een zittende gast aan tafel frontaal en blijft hij aan de andere kant van de tafel staan?",
+    "answers": [
+      "Om oogcontact te kunnen maken en goed overzicht te houden over de situatie en haar aandacht te trekken",
+      "Omdat de gast dan gedwongen is om direct af te rekenen",
+      "Omdat je volgens de Arbowet nooit naast een tafel mag staan"
+    ],
+    "explanation": "Frontaal naderen helpt om oogcontact te maken, de aandacht van de gast te trekken en overzicht te bewaren (en de tafel biedt een veilige afstand). Het heeft niets met afrekenen of een Arbowet-regel te maken."
+  },
+  {
+    "id": "q089",
+    "chapter": "h5",
+    "question": "Uit welke vijf stappen bestaat het gespreksmodel 'Nee-verkopen' in de juiste volgorde?",
+    "answers": [
+      "Gesprek openen (inzicht, regel, alternatief), ruimte geven voor reactie, ombuigen van reactie, waarschuwen en sanctioneren",
+      "Gedrag negeren, gedrag beschrijven, tot de orde roepen, gele kaart en rode kaart",
+      "Klacht aanhoren, excuses aanbieden, compenseren, waarschuwen en politie bellen"
+    ],
+    "explanation": "Het model Nee-verkopen verloopt via: (1) gesprek openen (inzicht tonen, regel aangeven, alternatief bieden), (2) ruimte geven voor reactie, (3) ombuigen (begrip, argumenten, medewerking vragen), (4) waarschuwen en (5) sanctioneren. De tweede optie is het model Agressie en geweld, de derde een mix met Klachten."
+  },
+  {
+    "id": "q090",
+    "chapter": "h5",
+    "question": "Uit welke drie onderdelen bestaat Stap 1 (gesprek openen) van het gespreksmodel 'Nee-verkopen'?",
+    "answers": [
+      "Inzicht tonen, de regel aangeven en een alternatief aanbieden (of 'nee' accepteren)",
+      "Gedrag beschrijven, de gast naar buiten sturen en de politie bellen",
+      "Vermoeden uitspreken, het ID innemen en direct waarschuwen"
+    ],
+    "explanation": "Bij Stap 1 van Nee-verkopen toon je eerst inzicht (je laat blijken dat je de wens van de gast begrijpt), geef je de regel aan en bied je een alternatief aan (zoals een alcoholvrij drankje). De andere opties passen bij sanctioneren of verborgen regelovertreding."
+  },
+  {
+    "id": "q091",
+    "chapter": "h5",
+    "question": "Een dronken gast dreigt de hele tent op zijn kop te zetten als de serveerster haar geen nieuwe sherry brengt. Welk gespreksmodel had de serveerster moeten toepassen?",
+    "answers": [
+      "Het gespreksmodel 'Nee-verkopen'",
+      "Het gespreksmodel 'Verborgen regelovertreding'",
+      "Het gespreksmodel 'Omgaan met klachten'"
+    ],
+    "explanation": "Omdat de gast een wens heeft (meer alcohol) die geweigerd moet worden (want schenken aan een dronken persoon is verboden), gebruik je het gespreksmodel 'Nee-verkopen'. Bij verborgen regelovertreding heb je een overtreding niet zelf gezien, en bij klachten meldt de gast een probleem."
+  },
+  {
+    "id": "q092",
+    "chapter": "h5",
+    "question": "Wanneer pas je het gespreksmodel 'Openlijke regelovertreding' toe?",
+    "answers": [
+      "Wanneer je zelf direct ziet of waarneemt dat een gast openlijk een (huis)regel overtreedt, zoals binnen roken",
+      "Wanneer je alleen een vermoeden hebt van drugsgebruik op het toilet zonder het te hebben gezien",
+      "Wanneer een gast ontevreden is over de wachttijd van zijn hoofdgerecht"
+    ],
+    "explanation": "Openlijke regelovertreding gebruik je als je zelf hebt geconstateerd dat iemand een regel overtreedt. Bij alleen aanwijzingen of een vermoeden geldt 'Verborgen regelovertreding', en bij ontevredenheid over service gebruik je 'Omgaan met klachten'."
+  },
+  {
+    "id": "q093",
+    "chapter": "h5",
+    "question": "Wat is de tweede stap in het gespreksmodel 'Openlijke regelovertreding'?",
+    "answers": [
+      "Ruimte geven voor een reactie van de gast",
+      "Direct een waarschuwing geven en consequenties schetsen",
+      "De politie bellen voor assistentie"
+    ],
+    "explanation": "Na Stap 1 (gesprek openen: gedrag beschrijven, regel aangeven, medewerking/alternatief vragen) volgt in Stap 2 altijd het ruimte geven voor een reactie, voordat je in Stap 3 gaat ombuigen. Direct waarschuwen of politie bellen slaat essentiële de-escalerende stappen over."
+  },
+  {
+    "id": "q094",
+    "chapter": "h5",
+    "question": "In welke situatie is het NIET verstandig om direct midden op de dansvloer het gesprek over een openlijke regelovertreding aan te gaan?",
+    "answers": [
+      "Als de muziek te hard staat zodat de gast je niet verstaat, of als het om een grote groep gaat die gevaar kan opleveren",
+      "Als het rustig is in de zaak en de gast alleen aan een tafeltje zit",
+      "Als je samen met een collega toezicht houdt bij de garderobe"
+    ],
+    "explanation": "Bij keiharde muziek (neem de gast eerst mee naar een rustiger plek) of bij een grote groep (onnodig risico; haal zo nodig collega's of de groepsleider apart) moet je eerst een veiliger/rustiger setting kiezen. In een rustige setting of met collega's bij de garderobe kun je juist prima het gesprek aangaan."
+  },
+  {
+    "id": "q095",
+    "chapter": "h5",
+    "question": "Waarin verschilt Stap 1 van 'Verborgen regelovertreding' van 'Openlijke regelovertreding'?",
+    "answers": [
+      "Bij verborgen regelovertreding beschrijf je de aanwijzingen, spreek je je vermoeden uit, geef je de regel aan én geef je direct een waarschuwing",
+      "Bij verborgen regelovertreding begin je altijd met het negeren van de gast",
+      "Bij verborgen regelovertreding bied je direct een gratis consumptie aan om de sfeer goed te houden"
+    ],
+    "explanation": "Omdat je de overtreding niet zelf hebt gezien (bijv. wietlucht op het toilet), noem je de aanwijzingen en jouw vermoeden, geef je de regel aan en waarschuw je direct dat herhaling leidt tot een sanctie (model heeft 4 stappen). Gedrag negeren hoort bij Agressie en geweld, en gratis drank past bij klachtencompensatie."
+  },
+  {
+    "id": "q096",
+    "chapter": "h5",
+    "question": "Hoeveel stappen telt het gespreksmodel 'Verborgen regelovertreding' en wat gebeurt er bij de laatste stap?",
+    "answers": [
+      "4 stappen; bij herhaling van de overtreding wordt direct een sanctie uitgevoerd",
+      "2 stappen; je biedt excuses aan en compenseert de gast",
+      "6 stappen; je laat de gast een formulier ondertekenen"
+    ],
+    "explanation": "Verborgen regelovertreding heeft 4 stappen: (1) gesprek openen incl. waarschuwing, (2) ruimte geven, (3) ombuigen + nogmaals waarschuwen, (4) bij herhaling direct sanctioneren. 2 stappen hoort bij Klachten, en 6 stappen bestaat niet in deze lesstof."
+  },
+  {
+    "id": "q097",
+    "chapter": "h5",
+    "question": "Wat is volgens het gespreksmodel 'Agressie en geweld' de allereerste reactie op een gast die persoonlijk begint te schelden of te provoceren (C-gedrag)?",
+    "answers": [
+      "Het provocerende gedrag in eerste instantie negeren en je niet laten provoceren",
+      "Een rake, grappige opmerking terugmaken zodat de andere gasten lachen",
+      "De gast onmiddellijk zonder waarschuwing naar buiten duwen"
+    ],
+    "explanation": "Stap 1 van het gespreksmodel Agressie en geweld is het negeren van de provocerende opmerkingen zodat je niet emotioneel reageert (daarna volgt pas gedrag beschrijven en tot de orde roepen). Terugschelden escaleert en direct duwen is onnodig geweld bij verbaal C-gedrag."
+  },
+  {
+    "id": "q098",
+    "chapter": "h5",
+    "question": "Wat is het verschil in aanpak binnen het gespreksmodel 'Agressie en geweld' tussen C-gedrag (agressie) en D-gedrag (geweld)?",
+    "answers": [
+      "Bij C-gedrag geef je eerst een waarschuwing ('gele kaart') en pas bij herhaling de sanctie; bij gewelddadig D-gedrag voer je direct een sanctie uit zonder waarschuwing",
+      "Bij D-gedrag vraag je altijd eerst om begrip en een reactie van de gast",
+      "Bij C-gedrag hoef je nooit tot de orde te roepen"
+    ],
+    "explanation": "Bij agressie (C-gedrag) volg je de stappen negeren, beschrijven, tot de orde roepen, waarschuwen (gele kaart) en bij herhaling sanctioneren (rode kaart). Bij fysiek geweld (D-gedrag) geef je geen waarschuwing meer maar voer je direct de sanctie uit (en schakel zo nodig portier/politie in)."
+  },
+  {
+    "id": "q099",
+    "chapter": "h5",
+    "question": "Uit welke twee hoofdstappen bestaat het gespreksmodel 'Omgaan met klachten'?",
+    "answers": [
+      "Stap 1: Klacht aanhoren (begrip tonen en excuses aanbieden); Stap 2: Klacht afhandelen (oplossing bieden en compenseren)",
+      "Stap 1: Onderzoeken of de gast liegt; Stap 2: De gast de deur wijzen",
+      "Stap 1: Gedrag negeren; Stap 2: Waarschuwing geven"
+    ],
+    "explanation": "Het klachtenmodel bestaat uit twee stappen: (1) aanhoren (begrip tonen, excuses aanbieden) en (2) afhandelen (oplossing aanbieden en bij een gegronde klacht zo nodig compenseren). De gast van liegen beschuldigen of negeren is foutief."
+  },
+  {
+    "id": "q100",
+    "chapter": "h5",
+    "question": "Welk gespreksmodel gebruik je wanneer na onderzoek blijkt dat een klacht van een gast ongegrond is (bijvoorbeeld de 'kapotte' tv werkt prima, maar de gast blijft een andere kamer eisen)?",
+    "answers": [
+      "Het gespreksmodel 'Nee-verkopen'",
+      "Het gespreksmodel 'Agressie en geweld'",
+      "Het gespreksmodel 'Verborgen regelovertreding'"
+    ],
+    "explanation": "Als een klacht onterecht/ongegrond blijkt en je de wens van de gast niet kunt inwilligen, leg je dat vriendelijk uit met behulp van het gespreksmodel 'Nee-verkopen'. Agressie en geweld en Verborgen regelovertreding zijn voor heel andere situaties."
+  },
+  {
+    "id": "q101",
+    "chapter": "h5",
+    "question": "Hoe beoordeel je een subjectieve klacht (bijvoorbeeld 'het ruikt niet lekker' of 'de wijn smaakt mij niet') bij het afwegen in het klachtenmodel?",
+    "answers": [
+      "Bij twijfel oordeel je in het voordeel van de gast om de goede betrekking te behouden",
+      "Je verklaart de klacht automatisch ongegrond omdat smaak niet meetbaar is",
+      "Je vraagt andere gasten aan de bar om te stemmen wie er gelijk heeft"
+    ],
+    "explanation": "Bij subjectieve klachten (en bij twijfel tussen gegrond en ongegrond) oordeel je zoveel mogelijk in het voordeel van de gast. Afwijzen omdat smaak niet meetbaar is of omstanders laten stemmen schaadt de gastvrijheid."
+  },
+  {
+    "id": "q102",
+    "chapter": "h5",
+    "question": "Wat doe je bij Stap 3 (ombuigen van de reactie) van de modellen Nee-verkopen, Openlijke en Verborgen regelovertreding wanneer de gast aangeeft alsnog mee te werken?",
+    "answers": [
+      "Je bedankt de gast voor de medewerking en sluit het gesprek positief af (je gaat niet door naar waarschuwen)",
+      "Je legt alsnog een voorwaardelijke ontzegging op voor een maand",
+      "Je blijft de gast herhalen dat hij eigenlijk fout zat"
+    ],
+    "explanation": "Zodra de gast na het ombuigen meewerkt, is het doel bereikt en sluit je het gesprek netjes af. Je gaat niet onnodig door naar Stap 4 (waarschuwen) en je wrijft het de gast niet verder in."
+  },
+  {
+    "id": "q103",
+    "chapter": "h5",
+    "question": "Een medewerker durft een gesprek met een bekende uit zijn vriendenkring die een regel overtreedt niet zelf te voeren. Wat is de juiste actie?",
+    "answers": [
+      "Het gesprek delegeren aan een collega of de leidinggevende",
+      "De overtreding van vrienden door de vingers zien",
+      "De vriend stiekem door de achterdeur naar buiten laten zonder iets te zeggen"
+    ],
+    "explanation": "Als je bang bent of als het om bekenden/vrienden gaat, mag en moet je het gesprek delegeren aan een collega of leidinggevende zodat regels voor iedereen gelijk worden gehandhaafd. Door de vingers zien ondermijnt de geloofwaardigheid."
+  },
+  {
+    "id": "q104",
+    "chapter": "h5",
+    "question": "In een nachtclub wordt een serveerster door een dronken gast ruw op schoot getrokken en zij rent huilend weg. Waarom moet de leidinggevende het gesprek met de gast overnemen en niet de serveerster laten teruggaan?",
+    "answers": [
+      "Omdat de serveerster emotioneel betrokken en angstig is (en fysiek in het nadeel); de leidinggevende neemt het gesprek over",
+      "Omdat alleen mannen boven de 21 jaar met gasten mogen praten",
+      "Omdat een serveerster nooit mag waarschuwen volgens het huisreglement"
+    ],
+    "explanation": "Wanneer een medewerker angstig, emotioneel betrokken of fysiek zwakker is, past de leidinggevende de methode 'overnemen van gesprekken' toe om de veiligheid en zakelijkheid te waarborgen. Het heeft niets met geslacht of een algemeen spreekverbod te maken."
+  },
+  {
+    "id": "q105",
+    "chapter": "h6",
+    "question": "Hoeveel alcohol bevat een drank minimaal op een temperatuur van 20 graden Celsius om wettelijk een 'alcoholhoudende drank' te zijn?",
+    "answers": [
+      "Ten minste 0,5% alcohol",
+      "Ten minste 2,5% alcohol",
+      "Ten minste 5,0% alcohol"
+    ],
+    "explanation": "Volgens de Alcoholwet is een alcoholhoudende drank elke drank die bij 20 °C meer dan / ten minste 0,5% alcohol bevat. Percentages vanaf 2,5% of 5,0% zijn onjuist (ook light-bieren tussen 0,5% en 5% vallen eronder)."
+  },
+  {
+    "id": "q106",
+    "chapter": "h6",
+    "question": "Waar ligt in de Alcoholwet de grens tussen zwak-alcoholhoudende drank en sterke drank?",
+    "answers": [
+      "Zwak-alcoholisch is van 0,5% tot 15% alcohol; sterke drank bevat 15% of meer alcohol",
+      "Zwak-alcoholisch is tot 10% alcohol; sterke drank begint bij 20% alcohol",
+      "Zwak-alcoholisch is alleen bier en wijn; elke mixdrank is sterke drank"
+    ],
+    "explanation": "Drank met minder dan 15% alcohol (0,5% tot 15%) is zwak-alcoholisch (zoals bier, wijn, mixdrankjes). Drank vanaf 15% alcohol (zoals jenever, whisky, wodka) is sterke drank. De grenzen 10%/20% en de aanname over mixdranken kloppen niet."
+  },
+  {
+    "id": "q107",
+    "chapter": "h6",
+    "question": "Welk maximaal alcoholpercentage ontstaat er bij het natuurlijke proces van gisting?",
+    "answers": [
+      "Maximaal ongeveer 15% alcohol",
+      "Maximaal ongeveer 40% alcohol",
+      "Maximaal ongeveer 98% alcohol"
+    ],
+    "explanation": "Bij gisting van granen of vruchtensuikers sterven gistcellen bij circa 15%, waardoor maximaal 15% alcohol ontstaat. Hogere percentages tot 40% of 98% worden bereikt door te distilleren (verdampen en opvangen van alcohol)."
+  },
+  {
+    "id": "q108",
+    "chapter": "h6",
+    "question": "Hoeveel pure alcohol bevat een Nederlands standaardglas bier (250 cc, 5%), wijn (100 cc, 12%) of sterke drank (35 cc, 35-40%) gemiddeld?",
+    "answers": [
+      "Ongeveer 10 gram pure alcohol per standaardglas",
+      "Ongeveer 25 gram pure alcohol per standaardglas",
+      "Sterke drank bevat drie keer zoveel pure alcohol per standaardglas als bier"
+    ],
+    "explanation": "Doordat de inhoud van het standaardglas kleiner is naarmate het alcoholpercentage hoger is, bevat elk standaardglas bier, wijn of sterke drank gemiddeld evenveel pure alcohol: circa 10 gram. 25 gram en de gedachte dat sterke drank in een standaardglas veel meer alcohol bevat zijn bekende misverstanden."
+  },
+  {
+    "id": "q109",
+    "chapter": "h6",
+    "question": "Welk bloedalcoholgehalte (BAG) bereikt een man en een vrouw gemiddeld na het drinken van één standaardglas alcohol?",
+    "answers": [
+      "Ongeveer 0,2 promille bij een man en 0,3 promille bij een vrouw",
+      "Ongeveer 0,5 promille bij een man en 0,5 promille bij een vrouw",
+      "Ongeveer 0,8 promille bij een man en 1,2 promille bij een vrouw"
+    ],
+    "explanation": "Eén standaardglas (10 gram alcohol) geeft gemiddeld 0,2‰ BAG bij mannen en 0,3‰ bij vrouwen, omdat vrouwen gemiddeld minder lichaamsvocht hebben. 0,5‰ is de verkeerslimiet en 0,8‰/1,2‰ past bij meerdere glazen."
+  },
+  {
+    "id": "q110",
+    "chapter": "h6",
+    "question": "Wat bepaalt vooral hoe hoog iemands Bloedalcoholgehalte (BAG) oploopt tijdens een avond uit?",
+    "answers": [
+      "De hoeveelheid alcohol die men per tijdseenheid drinkt (in combinatie met onder meer geslacht, gewicht en volle maag)",
+      "De mate van gewenning aan alcohol van de drinker",
+      "Het wel of niet roken van sigaretten tijdens het drinken"
+    ],
+    "explanation": "Het BAG hangt vooral af van hoeveel glazen alcohol per tijdseenheid worden gedronken (naast gewicht, geslacht en gevulde maag). Gewenning beïnvloedt wel hoe dronken iemand zich voelt, maar verlaagt het werkelijke BAG niet."
+  },
+  {
+    "id": "q111",
+    "chapter": "h6",
+    "question": "Welk orgaan breekt ongeveer 95% van de opgenomen alcohol af en hoe lang duurt de afbraak van één standaardglas gemiddeld?",
+    "answers": [
+      "De lever; ongeveer 1 tot 1,5 uur per standaardglas",
+      "De nieren; ongeveer 15 minuten per standaardglas",
+      "De maag; ongeveer 4 uur per standaardglas"
+    ],
+    "explanation": "De lever breekt circa 95% van de alcohol af met een vaste snelheid van ongeveer 1 tot 1,5 uur per standaardglas (de overige 5% verdwijnt via adem, zweet en urine). De nieren en maag spelen geen hoofdrol in de afbraak en 15 minuten of 4 uur klopt niet."
+  },
+  {
+    "id": "q112",
+    "chapter": "h6",
+    "question": "Welk effect heeft het drinken van meer dan één tot drie glazen alcoholhoudende drank op de hersenen?",
+    "answers": [
+      "Een verdovend effect",
+      "Een stimulerend effect",
+      "Een bewustzijnsverruimend effect"
+    ],
+    "explanation": "Alcohol is een verdovende stof: na enkele glazen overheerst de verdovende werking op de hersenen (remmingen verdwijnen, reactievermogen daalt). Alcohol is geen stimulerende of bewustzijnsverruimende drug."
+  },
+  {
+    "id": "q113",
+    "chapter": "h6",
+    "question": "Wat is volgens de Gezondheidsraad (zoals vermeld in de lesstof) de maximumnorm voor verantwoord alcoholgebruik?",
+    "answers": [
+      "Maximaal 1 glas per dag voor een vrouw en maximaal 2 glazen per dag voor een man",
+      "Maximaal 14 glazen in één weekend voor mannen en 7 op één avond voor vrouwen",
+      "Maximaal 4 glazen per dag voor zowel mannen als vrouwen"
+    ],
+    "explanation": "De norm in de lesstof is maximaal 1 glas per dag voor vrouwen en 2 glazen per dag voor mannen, en uitdrukkelijk per dag (dus niet opsparen tot 14 glazen op één avond). 4 glazen per dag valt al onder alcoholmisbruik."
+  },
+  {
+    "id": "q114",
+    "chapter": "h6",
+    "question": "Ewout drinkt alleen in het weekend 5 biertjes per avond om te ontspannen. Frits drinkt elke avond na het werk 3 biertjes om werkstress weg te drinken. Hennie drinkt elke avond 2 borrels voor het slapen. Wie gaat volgens de SVH-stof het minst goed om met alcohol?",
+    "answers": [
+      "Frits, omdat hij dagelijks drinkt met een negatieve reden (stress wegdrinken) en boven de dagelijks norm zit",
+      "Ewout, omdat hij in het weekend ontspant",
+      "Hennie, omdat twee glazen per dag voor een man precies de bovengrens is"
+    ],
+    "explanation": "Frits gebruikt alcohol dagelijks om problemen/stress te ontvluchten en zit met 3 glazen boven de dagelijkse maximumnorm voor mannen, wat wijst op misbruik/afhankelijkheidsrisico. Gelegenheidsdrinken voor ontspanning of binnen de norm blijven is minder risicovol dan stress wegdrinken."
+  },
+  {
+    "id": "q115",
+    "chapter": "h6",
+    "question": "Wanneer spreekt men in de lesstof van 'comazuipen'?",
+    "answers": [
+      "Als een jongvolwassene in 2 uur tijd meer dan 6 glazen drinkt, waardoor 0,8 promille of meer ontstaat",
+      "Als een volwassene één glas wijn bij het avondeten drinkt",
+      "Als iemand binnen 24 uur één alcoholvrij biertje drinkt"
+    ],
+    "explanation": "Comazuipen (bingedrinken met ernstige gevolgen) wordt omschreven als het drinken van meer dan 6 glazen binnen 2 uur door een jongvolwassene, resulterend in 0,8‰ of hoger. De andere twee situaties zijn volstrekt onschuldig."
+  },
+  {
+    "id": "q116",
+    "chapter": "h6",
+    "question": "Wat betekent het '1 + 1 = 3 effect' bij alcoholgebruik?",
+    "answers": [
+      "Dat het combineren van alcohol met drugs of bepaalde medicijnen het gezondheidsrisico onevenredig sterk vergroot",
+      "Dat je van één biertje en één wijntje automatisch drie glazen in je bloed hebt",
+      "Dat drie glazen bier altijd evenveel kosten als twee glazen wijn"
+    ],
+    "explanation": "Bij combinatiegebruik (alcohol + drugs/medicijnen) versterken de middelen elkaars schadelijke werking sterk, waardoor de risico's groter zijn dan de som der delen (1 + 1 = 3). De andere verklaringen zijn letterlijk maar onjuist."
+  },
+  {
+    "id": "q117",
+    "chapter": "h6",
+    "question": "Een jongeman zit met zijn ouders in een restaurant. De vader bestelt een biertje voor zichzelf én een biertje voor zijn zoon. Barman Bart twijfelt of de zoon 18 jaar is. Wat moet Bart doen?",
+    "answers": [
+      "De jongen om een geldig legitimatiebewijs vragen en uitleggen waarom hij dit vraagt",
+      "Het biertje gewoon serveren omdat de vader erbij zit en betaalt",
+      "De jongen zonder vragen een alcoholvrij biertje voorzetten"
+    ],
+    "explanation": "Ook als ouders erbij zijn of bestellen, blijft de ondernemer/medewerker verantwoordelijk voor de leeftijdscontrole (18+): vraag de jongen om zijn legitimatie en licht toe waarom. Ouders kunnen die verantwoordelijkheid niet overnemen, en zomaar iets anders brengen zonder gesprek is niet transparant."
+  },
+  {
+    "id": "q118",
+    "chapter": "h6",
+    "question": "Welke afspraak heeft het Centraal Bureau Levensmiddelenhandel (CBL) gemaakt over de leeftijdscontrole bij alcoholverkoop?",
+    "answers": [
+      "Iedereen die niet onmiskenbaar 25 jaar of ouder is, moet om een legitimatiebewijs worden gevraagd",
+      "Iedereen die ouder lijkt dan 16 jaar hoeft zich niet te legitimeren",
+      "Alleen op vrijdag- en zaterdagavond hoeft naar een ID te worden gevraagd"
+    ],
+    "explanation": "Om vergissingen te voorkomen hanteert het CBL (en veel horeca) de richtlijn dat iedereen die niet onmiskenbaar 25 jaar of ouder is, zijn ID moet tonen bij aankoop van alcohol. 16 jaar is te jong en leeftijdscontrole geldt op alle dagen."
+  },
+  {
+    "id": "q119",
+    "chapter": "h6",
+    "question": "Welke vier documenten zijn geldige legitimatiebewijzen voor de leeftijdscontrole bij alcoholverstrekking?",
+    "answers": [
+      "Paspoort, Nederlandse identiteitskaart, rijbewijs en een Nederlands reisdocument voor vreemdelingen",
+      "Paspoort, studentenkaart, bankpas en zwembadabonnement",
+      "Rijbewijs, zorgpas, OV-chipkaart met foto en werkgeversverklaring"
+    ],
+    "explanation": "De vier wettelijk geldige ID-documenten zijn paspoort, identiteitskaart (ID-kaart), rijbewijs en een Nederlands reisdocument voor vreemdelingen. Studentenkaarten, zorgpassen of OV-chipkaarten zijn geen geldige identiteitsbewijzen."
+  },
+  {
+    "id": "q120",
+    "chapter": "h6",
+    "question": "Mevrouw Koop heeft negen citroenbrandewijnen gedronken, beweegt ongecontroleerd, krijgt haar briefje van 10 euro pas bij de vierde poging in haar portemonnee en loopt wankel naar de uitgang. Welk wetsartikel heeft de bartender overtreden door haar te blijven schenken?",
+    "answers": [
+      "Artikel 151f van het Wetboek van Strafrecht (schenken aan iemand die kennelijk dronken is)",
+      "Artikel 5 van de Arbowet",
+      "Artikel 285 van het Wetboek van Strafrecht"
+    ],
+    "explanation": "Artikel 151f Sr stelt het als misdrijf strafbaar om alcohol te verstrekken aan iemand die in kennelijke staat van dronkenschap verkeert (of een minderjarige dronken te maken, of iemand met geweld tot drinken te dwingen). Artikel 5 Arbowet gaat over de RI&E en artikel 285 Sr over bedreiging."
+  },
+  {
+    "id": "q121",
+    "chapter": "h6",
+    "question": "Welke drie gedragingen zijn strafbaar gesteld als misdrijf in Artikel 151f van het Wetboek van Strafrecht?",
+    "answers": [
+      "Drank verstrekken aan een dronken persoon, een minderjarige (<18) dronken maken en iemand met geweld/bedreiging dwingen alcohol te drinken",
+      "Alcohol verkopen boven de 25% korting, geen bordje ophangen en terrasstoelen buiten laten staan",
+      "Een fooi aannemen, een consumptie weigeren en iemand om zijn rijbewijs vragen"
+    ],
+    "explanation": "Artikel 151f Sr verbiedt het schenken aan dronken personen, het dronken maken van personen onder de 18 jaar en het met geweld of dreiging dwingen om alcohol te drinken—alle drie zijn misdrijven. De andere opties betreffen bestuursrechtelijke regels of normale handelingen."
+  },
+  {
+    "id": "q122",
+    "chapter": "h6",
+    "question": "Wat is volgens de Wegenverkeerswet de maximale alcohollimiet voor een ervaren bestuurder (5 jaar of langer in bezit van rijbewijs)?",
+    "answers": [
+      "Maximaal 0,5 promille in het bloed (BAG) of 220 microgram per liter uitgeademde lucht (UGL)",
+      "Maximaal 0,2 promille in het bloed (BAG) of 88 microgram per liter uitgeademde lucht (UGL)",
+      "Maximaal 0,8 promille in het bloed (BAG) of 350 microgram per liter uitgeademde lucht (UGL)"
+    ],
+    "explanation": "Voor ervaren bestuurders geldt de grens van 0,5‰ BAG en 220 µg/l UGL. De strengere norm van 0,2‰ (88 µg/l) geldt voor beginnende bestuurders (korter dan 5 jaar rijbewijs), en 0,8‰ is altijd ruim boven de wettelijke limiet."
+  },
+  {
+    "id": "q123",
+    "chapter": "h6",
+    "question": "Hoeveel alcohol mag een beginnend bestuurder (minder dan 5 jaar in bezit van het rijbewijs) maximaal in bloed en adem hebben?",
+    "answers": [
+      "Maximaal 0,2 promille (BAG) en 88 microgram per liter uitgeademde lucht (UGL)",
+      "Maximaal 0,5 promille (BAG) en 220 microgram per liter uitgeademde lucht (UGL)",
+      "Maximaal 1,0 promille (BAG) en 440 microgram per liter uitgeademde lucht (UGL)"
+    ],
+    "explanation": "Beginnende bestuurders (korter dan 5 jaar het rijbewijs) vallen onder de strengere limiet van 0,2‰ BAG / 88 µg/l UGL—in de praktijk betekent dat helemaal niet drinken. 0,5‰ geldt voor ervaren bestuurders en 1,0‰ is zwaar strafbaar."
+  },
+  {
+    "id": "q124",
+    "chapter": "h6",
+    "question": "Hoe beoordeelt de Nederlandse wet de invloed van alcohol bij het veroorzaken van een dodelijk verkeersongeval?",
+    "answers": [
+      "Als een strafverzwarende omstandigheid",
+      "Als een strafverzachtende omstandigheid",
+      "Als juridisch niet van belang voor de strafmaat"
+    ],
+    "explanation": "Rijden onder invloed dat leidt tot een ernstig of dodelijk ongeval wordt door de wet als een verzwarende omstandigheid aangemerkt, wat leidt tot een hogere straf. Het is dus zeker geen verzachtende of irrelevante factor."
+  },
+  {
+    "id": "q125",
+    "chapter": "h6",
+    "question": "Wie is op gemeentelijk niveau verantwoordelijk voor de naleving van de Alcoholwet en wie voert de controles uit?",
+    "answers": [
+      "De burgemeester is verantwoordelijk; de controle wordt uitgevoerd door de BOA (Buitengewoon Opsporingsambtenaar) van de gemeente",
+      "De brandweercommandant is verantwoordelijk; de controle wordt uitgevoerd door de NVWA",
+      "De Inspectie SZW is verantwoordelijk; de controle wordt uitgevoerd door de Kansspelautoriteit"
+    ],
+    "explanation": "De burgemeester is binnen de gemeente verantwoordelijk voor de handhaving van de Alcoholwet en schakelt daarvoor gemeentelijke BOA's in. De NVWA handhaaft vooral de Tabakswet/voedselveiligheid, de Inspectie SZW de Arbowet en de Kansspelautoriteit gokvergunningen."
+  },
+  {
+    "id": "q126",
+    "chapter": "h6",
+    "question": "Welke instantie controleert vooraf gemelde alcoholreclames op grond van de Reclamecode voor alcoholhoudende dranken (RvA)?",
+    "answers": [
+      "De STIVA (Stichting Verantwoord Alcoholgebruik), waarbij reclames vijf werkdagen van tevoren gemeld moeten worden",
+      "Het College voor de Rechten van de Mens",
+      "De Landelijke Examencommissie (LEC)"
+    ],
+    "explanation": "Alcoholreclames moeten vijf werkdagen vooraf worden gemeld bij de STIVA en mogen geen positief imago aan drank koppelen of op jongerenzenders worden uitgezonden. Het College gaat over discriminatie en de LEC over Sociale Hygiëne."
+  },
+  {
+    "id": "q127",
+    "chapter": "h6",
+    "question": "Wat is een belangrijk preventief middel om in een horecazaak verantwoord alcoholgebruik te bevorderen?",
+    "answers": [
+      "Geen happy hours of meters bier aanbieden, alcoholvrije alternatieven serveren, zoute hapjes bieden en vragen wie de BOB is",
+      "Bier uitsluitend in kannen van twee liter serveren zodat gasten minder vaak naar de bar lopen",
+      "Gasten aansporen zo snel mogelijk te drinken vóór sluitingstijd"
+    ],
+    "explanation": "Verantwoord schenken bevorder je preventief door geen prijsstunts/meters bier te verkopen, niet te snel bij te schenken, alcoholvrije dranken aan te bieden en actief te vragen wie de BOB is. Kannen verkopen en haasten werken alcoholmisbruik juist in de hand."
+  },
+  {
+    "id": "q128",
+    "chapter": "h6",
+    "question": "Wat moet volgens artikel 20 lid 3 van de Alcoholwet duidelijk zichtbaar zijn bij de ingang van een horecagelegenheid of slijterij?",
+    "answers": [
+      "Een bord of sticker met de geldende leeftijdsgrenzen voor alcohol",
+      "De volledige jaarrekening van het horecabedrijf",
+      "Een kopie van het strafregister van alle bar medewerkers"
+    ],
+    "explanation": "De leeftijdsgrenzen (geen alcohol onder 18 jaar) moeten volgens artikel 20 lid 3 Alcoholwet zichtbaar bij de ingang zijn aangegeven. Jaarrekeningen en strafregisters hoeven daar natuurlijk niet te hangen."
+  },
+  {
+    "id": "q129",
+    "chapter": "h7",
     "question": "Welke van de onderstaande drugs heeft een stimulerende werking?",
-    "options": [
+    "answers": [
+      "XTC (net als cocaïne en speed)",
       "Alcohol",
-      "Wiet",
-      "XTC"
+      "Wiet"
     ],
-    "correct": 2,
-    "explanation": "XTC (MDMA) heeft een stimulerende (en deels bewustzijnsveranderende) werking.",
-    "wrongExplanations": [
-      "Onjuist. Alcohol is een verdovend middel.",
-      "Onjuist. Wiet is voornamelijk een bewustzijnsveranderend (en licht verdovend) middel.",
-      ""
-    ],
-    "moreInfo": "Stimulerend: cocaïne, speed, XTC (ook tabak & koffie). Verdovend: alcohol, GHB, slaapmiddelen. Bewustzijnsveranderend: hasj, wiet, XTC, LSD, paddo's."
+    "explanation": "XTC (MDMA), cocaïne en speed (amfetamine) hebben een stimulerende werking (geven energie; XTC is tevens bewustzijnsveranderend). Alcohol werkt verdovend en wiet is voornamelijk bewustzijnsveranderend (soms licht verdovend)."
   },
   {
-    "id": "q_12",
-    "chapter": "H7: Drugs",
-    "question": "Op welke lijst van de Opiumwet staat lachgas (distikstofmonoxide)?",
-    "options": [
-      "Lijst 1 (harddrugs)",
-      "Lijst 2 (softdrugs)",
-      "De Warenwet"
+    "id": "q130",
+    "chapter": "h7",
+    "question": "Welke soort drug is hoofdzakelijk een verdovende drug?",
+    "answers": [
+      "GHB (net als alcohol en slaapmiddelen)",
+      "Cocaïne",
+      "Speed (amfetamine)"
     ],
-    "correct": 1,
-    "explanation": "Lachgas viel voorheen onder de Warenwet, maar valt tegenwoordig onder Lijst 2 van de Opiumwet en is daarmee verboden.",
-    "wrongExplanations": [
-      "Onjuist. Lijst 1 bevat harddrugs zoals cocaïne, XTC, speed en GHB.",
-      "",
-      "Onjuist. Lachgas is uit de Warenwet gehaald en onder de Opiumwet (Lijst 2) geplaatst."
-    ],
-    "moreInfo": "De effecten van lachgas verdwijnen meestal binnen 5 minuten na het stoppen met inhaleren, maar het gebruik blijft illegaal onder de Opiumwet."
+    "explanation": "GHB is een verdovende drug (oorspronkelijk een narcosemiddel) met een groot risico op bewusteloosheid ('out gaan'). Cocaïne en speed zijn stimulerende middelen die juist oppeppend werken."
   },
   {
-    "id": "q_13",
-    "chapter": "H8: Tabak",
-    "question": "Welke bewering over rookruimtes in de horeca is juist?",
-    "options": [
-      "Rookruimtes zijn toegestaan mits er geen bediening komt",
-      "Rookruimtes zijn volledig verboden in de horeca",
-      "Rookruimtes zijn alleen toegestaan na 22.00 uur"
+    "id": "q131",
+    "chapter": "h7",
+    "question": "Waarvan wordt illegale GHB tegenwoordig vaak gemaakt en wat is het grootste directe risico bij overdosering?",
+    "answers": [
+      "Van onder andere schoonmaakmiddel en gootsteenontstopper; het grootste risico is bewusteloosheid ('out gaan') met kans op coma of ademstilstand",
+      "Van gedroogde hennepbladeren; het grootste risico is een onbedwingbare lachkick",
+      "Van gefermenteerde druivensuikers; het grootste risico is verhoogde alertheid"
     ],
-    "correct": 1,
-    "explanation": "De Hoge Raad oordeelde in 2019 dat rookruimtes in de horeca volledig verboden zijn.",
-    "wrongExplanations": [
-      "Onjuist. Die uitzondering gold vroeger, maar is afgeschaft na de uitspraak van de Hoge Raad.",
-      "",
-      "Onjuist. Het verbod geldt 24 uur per dag voor alle horeca-inrichtingen."
-    ],
-    "moreInfo": "Roken op een buitenterras is wel toegestaan als tenminste één zijde van het terras volledig open is. De NVWA controleert de naleving van de Tabakswet."
+    "explanation": "GHB wordt vaak vervaardigd uit chemische middelen zoals schoonmaakmiddel en gootsteenontstopper en kan bij verkeerde dosering snel leiden tot 'out gaan', coma, verstikking of hartstilstand. Hennepbladeren en druivensuikers horen bij cannabis en alcohol."
   },
   {
-    "id": "q_14",
-    "chapter": "H9: Gokken",
-    "question": "Wat is de maximale inzet per spel bij een kansspelautomaat in de horeca?",
-    "options": [
-      "€ 0,20",
-      "€ 0,50",
-      "€ 1,00"
+    "id": "q132",
+    "chapter": "h7",
+    "question": "Barkeeper Jan ziet dat een gast sterk verwijde pupillen heeft, onrustig is, snel praat en bijna voortdurend met zijn tanden knarst (strakke kaken). Welke drug heeft deze gast vermoedelijk gebruikt?",
+    "answers": [
+      "Speed (amfetamine) of XTC",
+      "Hasj",
+      "Heroïne"
     ],
-    "correct": 0,
-    "explanation": "Volgens de Wet op de kansspelen / Speelautomatenbesluit is de inzet beperkt tot maximaal € 0,20 per spel en de winst tot maximaal € 40,00.",
-    "wrongExplanations": [
-      "",
-      "Onjuist. € 0,50 overschrijdt de wettelijke maximuminzet voor horeca-automaten.",
-      "Onjuist. € 1,00 is niet toegestaan als inzet per spel in een hoogdrempelig horecabedrijf."
-    ],
-    "moreInfo": "Hoogdrempelige bedrijven (waar alcohol voor gebruik ter plaatse wordt geschonken) mogen maximaal 2 kansspelautomaten hebben met een aanwezigheidsvergunning van de gemeente."
+    "explanation": "Verwijde pupillen, onrust, veel energie en tandenknarsen/strakke kaken zijn klassieke kenmerken van stimulerende drugs zoals speed (amfetamine) of XTC. Hasj geeft juist rode ogen en ontspanning, en heroïne geeft vernauwde pupillen en sufheid."
   },
   {
-    "id": "q_15",
-    "chapter": "H10: Veiligheid & brand",
-    "question": "Welke bewering over verborgen camera's in een horecabedrijf is juist?",
-    "options": [
-      "De aanwezigheid van verborgen camera's moet duidelijk kenbaar worden gemaakt aan de gasten",
-      "De veiligheidsproblemen van horecabedrijven worden met verborgen camera's opgelost",
-      "Een erkend bedrijf moet jaarlijks de verborgen camera's controleren"
+    "id": "q133",
+    "chapter": "h7",
+    "question": "Wat is een belangrijk kenmerk van de werking van XTC (MDMA)?",
+    "answers": [
+      "Een wakker en energiek gevoel, behoefte aan intimiteit ('love drug'), verwijde pupillen en stijf gevoel in de kaken",
+      "Rode ogen, een sterke vreetkick en langzaam/slaperig gedrag",
+      "Binnen 5 minuten uitwerken zonder dat de lichaamstemperatuur verandert"
     ],
-    "correct": 0,
-    "explanation": "Uit privacywetgeving moet de aanwezigheid van camera's altijd duidelijk aan gasten kenbaar worden gemaakt (bijvoorbeeld met een sticker bij de deur).",
-    "wrongExplanations": [
-      "",
-      "Onjuist. Camera's zijn slechts een hulpmiddel en lossen veiligheidsproblemen niet zelfstandig op.",
-      "Onjuist. Er bestaat geen wettelijke verplichting om camera's jaarlijks door een erkend bedrijf te laten keuren."
-    ],
-    "moreInfo": "Zorg bij camerabeveiliging voor goede verlichting (minimaal 50 lux op 1 meter hoogte) zodat de beelden bruikbaar zijn."
+    "explanation": "XTC heeft zowel een stimulerende als een bewustzijnsveranderende werking en staat bekend als 'party-/love drug' met verwijde pupillen en kaakklem. Rode ogen en vreetkick horen bij hasj/wiet, en binnen 5 minuten uitwerken hoort bij lachgas."
   },
   {
-    "id": "q_16",
-    "chapter": "H10: Veiligheid & brand",
-    "question": "Hoe vaak moeten respectievelijk een brandslanghaspel en draagbare blustoestellen worden gekeurd?",
-    "options": [
-      "Beide elke 2 jaar",
-      "Brandslanghaspel elk jaar, blustoestel elke 2 jaar",
-      "Brandslanghaspel elke 2 jaar, blustoestel elk jaar"
+    "id": "q134",
+    "chapter": "h7",
+    "question": "Wat is een kenmerkend effect van het gebruik van hasj of wiet (cannabis)?",
+    "answers": [
+      "Versterking van de stemming, rode ogen, vreetkick en een lachkick (high/stoned)",
+      "Extreem veel energie en het urenlang willen dansen zonder dorst of honger",
+      "Directe spierverstijving door gootsteenontstopper"
     ],
-    "correct": 1,
-    "explanation": "Een brandslanghaspel moet jaarlijks worden gecontroleerd; een draagbaar blustoestel elke 2 jaar.",
-    "wrongExplanations": [
-      "Onjuist. Voor de brandslanghaspel geldt een strengere jaarlijkse keuring.",
-      "",
-      "Onjuist. De termijnen zijn precies omgedraaid."
+    "explanation": "Cannabis (hasj en wiet) versterkt de aanwezige stemming en veroorzaakt rode ogen, eetlust (vreetkick), slappe lach en een ontspannen of loom gevoel (high/stoned). Urenlang dansen hoort bij XTC/speed en gootsteenontstopper bij GHB."
+  },
+  {
+    "id": "q135",
+    "chapter": "h7",
+    "question": "Wanneer wordt Nederlandse wiet (Nederwiet) of hasj volgens de Opiumwet beschouwd als een harddrug (Lijst 1)?",
+    "answers": [
+      "Als het gehalte aan werkzame stof THC 15% of hoger is",
+      "Zodra iemand meer dan 1 gram op zak heeft",
+      "Alleen als de cannabis in een waterpijp wordt gerookt"
     ],
-    "moreInfo": "Vergeet ook de 4 O's van brand niet: Onwetendheid, Onverschilligheid, Onvoorzichtigheid en Opzet."
+    "explanation": "Cannabisproducten (hasj en wiet) met 15% of meer THC worden wettelijk als harddrug aangemerkt (Nederwiet zit vaak rond de 16%). De grens van 5 gram gaat over het gedoogbeleid voor bezit van softdrugs, en de manier van roken verandert de lijstindeling niet."
+  },
+  {
+    "id": "q136",
+    "chapter": "h7",
+    "question": "Wat bepaalt de onderverdeling van drugs in harddrugs (Lijst 1) en softdrugs (Lijst 2) in de Opiumwet?",
+    "answers": [
+      "De kracht van de werking en de mate van schadelijkheid (het gezondheids- en verslavingsrisico)",
+      "Alleen de verkoopprijs op straat",
+      "Het verschil tussen poedervorm en vloeibare vorm"
+    ],
+    "explanation": "De Opiumwet maakt onderscheid tussen middelen met een onaanvaardbaar risico (harddrugs, Lijst 1) en middelen met een minder groot risico (softdrugs, Lijst 2), gebaseerd op werkingskracht en schadelijkheid. Prijs of toedieningsvorm bepaalt de indeling niet."
+  },
+  {
+    "id": "q137",
+    "chapter": "h7",
+    "question": "Wat is het verschil tussen geestelijke afhankelijkheid en lichamelijke afhankelijkheid?",
+    "answers": [
+      "Bij geestelijke afhankelijkheid voelt iemand zich niet prettig zonder gebruik; bij lichamelijke afhankelijkheid treden ontwenningsverschijnselen op",
+      "Geestelijke afhankelijkheid komt alleen voor bij koffie; lichamelijke afhankelijkheid alleen bij wiet",
+      "Lichamelijke afhankelijkheid betekent dat je steeds minder van het middel nodig hebt"
+    ],
+    "explanation": "Geestelijke afhankelijkheid is het sterke psychische verlangen ('niet goed voelen zonder'); lichamelijke afhankelijkheid uit zich in fysieke ontwenningsverschijnselen (zoals bij alcohol of GHB) en tolerantie (steeds meer nodig hebben, niet minder)."
+  },
+  {
+    "id": "q138",
+    "chapter": "h7",
+    "question": "Wat betekent 'een hogere tolerantie' bij langdurig drugs- of alcoholgebruik?",
+    "answers": [
+      "Dat het lichaam gewend raakt aan de stof en iemand steeds meer nodig heeft voor hetzelfde effect",
+      "Dat de gebruiker na één slok al volledig onder invloed raakt",
+      "Dat het bedrijf meer drugsgebruik op het terras tolereert"
+    ],
+    "explanation": "Tolerantie (gewenning) betekent dat het lichaam zich aanpast zodat er steeds grotere hoeveelheden nodig zijn om hetzelfde effect te bereiken. De andere twee opties zijn omgekeerd of een verkeerde woordspeling."
+  },
+  {
+    "id": "q139",
+    "chapter": "h7",
+    "question": "Hoeveel gram softdrugs (hasj of wiet) en hoeveel hennepplanten worden in Nederland volgens het gedoogbeleid maximaal gedoogd voor eigen gebruik?",
+    "answers": [
+      "Maximaal 5 gram softdrugs en maximaal 5 hennepplanten",
+      "Maximaal 15 gram softdrugs en maximaal 10 hennepplanten",
+      "Maximaal 500 gram softdrugs per persoon"
+    ],
+    "explanation": "Het Nederlandse gedoogbeleid staat voor eigen gebruik maximaal 5 gram softdrugs en maximaal 5 hennepplanten thuis toe (het blijft technisch een strafbaar feit maar wordt niet vervolgd). 500 gram is de maximale handelsvoorraad van een coffeeshop, niet voor particulieren."
+  },
+  {
+    "id": "q140",
+    "chapter": "h7",
+    "question": "Hoeveel harddrugs voor eigen gebruik wordt in de praktijk volgens de lesstof doorgaans niet vervolgd (maar wel in beslag genomen/gedoogd)?",
+    "answers": [
+      "Maximaal 0,5 gram harddrugs (of 1 pil)",
+      "Maximaal 5 gram harddrugs",
+      "Maximaal 10 gram harddrugs"
+    ],
+    "explanation": "Voor harddrugs geldt een grens van maximaal 0,5 gram (eigen gebruik) waarbij meestal niet strafrechtelijk wordt vervolgd (wel inbeslagname). 5 gram is de gedoogde hoeveelheid voor softdrugs, niet voor harddrugs."
+  },
+  {
+    "id": "q141",
+    "chapter": "h7",
+    "question": "Waarvoor staan de letters in de AHOJ-GI-criteria voor coffeeshops?",
+    "answers": [
+      "Geen Afficheren, geen Harddrugs, geen Overlast, geen Jongeren (<18), geen Grote hoeveelheden (>5g/500g) en alleen Ingezetenen",
+      "Alleen Horeca, Openbaar, Jaarlijks gecontroleerd, Gratis toegang en Identificatie",
+      "Alcoholvrij, Huisregels, Opsporing, Jongeren vanaf 16, Groepskorting en Inspectie"
+    ],
+    "explanation": "Coffeeshops moeten zich houden aan de zes AHOJ-GI-criteria: geen Afficheren (reclame), geen Harddrugs, geen Overlast, geen Jongeren onder de 18, geen Grote hoeveelheden (>5 gram per persoon per dag of >500 gram voorraad) en het Ingezetenen-criterium. De andere opties zijn verzonnen."
+  },
+  {
+    "id": "q142",
+    "chapter": "h7",
+    "question": "Onder welke wet en lijst valt lachgas (distikstofmonoxide) tegenwoordig in Nederland?",
+    "answers": [
+      "Onder de Opiumwet, Lijst 2 (softdrugs), waardoor recreatief bezit en verkoop verboden en illegaal zijn",
+      "Onder de Warenwet, waardoor elke horecazaak ballonnen vrij mag verkopen",
+      "Onder de Tabaks- en rookwarenwet"
+    ],
+    "explanation": "Lachgas (distikstofmonoxide) viel vroeger onder de Warenwet, maar is verplaatst naar Lijst 2 van de Opiumwet, waarmee verkoop en recreatief gebruik verboden zijn. Het valt dus niet meer onder de Warenwet en ook niet onder de Tabakswet."
+  },
+  {
+    "id": "q143",
+    "chapter": "h7",
+    "question": "Hoelang houden de directe effecten van het inhaleren van lachgas uit een ballon meestal aan nadat men stopt met inhaleren?",
+    "answers": [
+      "De directe roes verdwijnt vaak binnen ongeveer 5 minuten",
+      "De directe roes houdt minimaal 6 tot 8 uur aan",
+      "De directe roes begint pas na 2 uur en duurt een hele dag"
+    ],
+    "explanation": "Lachgas geeft een kortdurende sterke roes waarvan de directe effecten meestal binnen vijf minuten na het stoppen verdwijnen. 6 tot 8 uur hoort eerder bij speed of LSD, en niet bij lachgas."
+  },
+  {
+    "id": "q144",
+    "chapter": "h7",
+    "question": "Wat bepaalt de Alcoholwet over gasten die onder invloed zijn van drugs in een horecabedrijf?",
+    "answers": [
+      "Zij mogen niet in de horecagelegenheid aanwezig zijn en moeten direct worden verwijderd (of aan de deur geweigerd)",
+      "Zij mogen binnen blijven zolang zij alleen frisdrank bestellen",
+      "Zij mogen binnen blijven mits zij hun drugs buiten hebben gebruikt"
+    ],
+    "explanation": "Onder de Alcoholwet is het verboden personen die kennelijk onder invloed van drugs (of alcohol) verkeren toe te laten; aanwezigen onder invloed moeten worden verwijderd. Frisdrank bestellen of drugs buiten gebruiken heft dit verbod niet op."
+  },
+  {
+    "id": "q145",
+    "chapter": "h7",
+    "question": "Welke concrete controlemaatregel in de horeca helpt het best om drugshandel ('dealen') binnen de zaak op te sporen?",
+    "answers": [
+      "Regelmatig de toiletten controleren en letten op gasten die steeds kort heen en weer lopen",
+      "Alleen aan het einde van de avond de kassa opmaken",
+      "De verlichting in het hele café zo donker mogelijk houden"
+    ],
+    "explanation": "Drugshandel en -gebruik vinden in de horeca vaak plaats op de toiletten; frequent controleren van toiletten en het observeren van opvallend heen-en-weer-loopgedrag is een effectieve reactieve maatregel. Donkere verlichting belemmert juist het overzicht en de kassa opmaken spoort geen dealers op."
+  },
+  {
+    "id": "q146",
+    "chapter": "h7",
+    "question": "Wat is de juiste sanctie in een horecabedrijf wanneer een gast betrapt wordt op drugsgebruik of drugsverkoop?",
+    "answers": [
+      "Direct uit de zaak verwijderen met een ontzegging van de toegang (en bij handel/misdrijf politie inschakelen)",
+      "Een waarschuwing geven en de gast nog één drankje laten opdrinken",
+      "De drugs innemen en zelf bewaren in de afroomkluis"
+    ],
+    "explanation": "Op grond van de Opiumwet en het handhavingsbeleid geldt bij drugsgebruik of -handel in de horeca de zware sanctie: direct eruit met ontzegging (en bij handel schakel je de politie in). Nog een drankje laten opdrinken is onverantwoord en zelf drugs bewaren is strafbaar."
+  },
+  {
+    "id": "q147",
+    "chapter": "h7",
+    "question": "Waarvoor staat de afkorting EHBD in de context van alcohol- en drugsincidenten?",
+    "answers": [
+      "Eerste Hulp bij Drugs- en Drankmisbruik",
+      "Eerste Handhaving bij Discotheekdeuren",
+      "Europese Horeca Beleidsdienst"
+    ],
+    "explanation": "EHBD staat voor Eerste Hulp bij Drugs- en Drankmisbruik: speciale cursussen om op de juiste manier eerste hulp te verlenen aan gasten met acute negatieve gevolgen van middelen. De andere twee afkortingen bestaan niet."
+  },
+  {
+    "id": "q148",
+    "chapter": "h7",
+    "question": "Welke twee veelgebruikte legale middelen uit het dagelijks leven vallen volgens de lesstof ook onder stimulerende drugs?",
+    "answers": [
+      "Tabak (nicotine) en koffie (cafeïne)",
+      "Slaapmiddelen en alcohol",
+      "Paddo's en LSD"
+    ],
+    "explanation": "Koffie (cafeïne) en tabak (nicotine) zijn legale middelen die stimulerend op het zenuwstelsel werken. Alcohol en slaapmiddelen zijn verdovend, en paddo's en LSD zijn bewustzijnsveranderend."
+  },
+  {
+    "id": "q149",
+    "chapter": "h8",
+    "question": "Van welke plant wordt tabak gemaakt?",
+    "answers": [
+      "Nicotiana tabacum",
+      "Cannabis sativa",
+      "Erythroxylum coca"
+    ],
+    "explanation": "Tabak wordt gemaakt van de bladeren van de tabaksplant Nicotiana tabacum. Cannabis sativa is de hennepplant (wiet/hasj) en Erythroxylum coca is de cocaplant (cocaïne)."
+  },
+  {
+    "id": "q150",
+    "chapter": "h8",
+    "question": "Welke stof in tabaksrook zorgt ervoor dat het hart sneller klopt, de bloeddruk stijgt en de gebruiker verslaafd raakt?",
+    "answers": [
+      "Nicotine",
+      "Teer",
+      "Koolmonoxide"
+    ],
+    "explanation": "Nicotine is de stimulerende en sterk verslavende stof in tabak die de hartslag en bloeddruk verhoogt. Teer beschadigt de trilhaartjes in de longen en koolmonoxide verdringt zuurstof in het bloed."
+  },
+  {
+    "id": "q151",
+    "chapter": "h8",
+    "question": "Hoe snel bereikt nicotine na een trekje van een sigaret de hersenen en hoe lang houdt de werking ongeveer aan?",
+    "answers": [
+      "Binnen 10 seconden in de hersenen; het werkt ongeveer 20 minuten",
+      "Na 15 minuten in de hersenen; het werkt ongeveer 6 uur",
+      "Pas na 1 uur in de hersenen; het werkt 24 uur"
+    ],
+    "explanation": "Nicotine bereikt razendsnel (binnen 10 seconden) de hersenen en werkt ongeveer 20 minuten, waardoor een roker vaak snel weer behoefte heeft aan een nieuwe sigaret. De andere tijden zijn veel te lang."
+  },
+  {
+    "id": "q152",
+    "chapter": "h8",
+    "question": "Welk schadelijk effect veroorzaakt koolmonoxide in tabaksrook?",
+    "answers": [
+      "Het verdringt zuurstof in het bloed, wat leidt tot een verminderde conditie en hart- en vaatziekten",
+      "Het plakt de trilhaartjes in de longen vast waardoor rokershoest ontstaat",
+      "Het zorgt alleen voor gele vingers en een droge mond zonder invloed op het bloed"
+    ],
+    "explanation": "Koolmonoxide bindt zich aan rode bloedcellen waardoor minder zuurstof wordt vervoerd, met een slechtere conditie en verhoogd risico op hart- en vaatziekten als gevolg. Het aantasten van trilhaartjes in de longen (rokershoest) wordt door teer veroorzaakt."
+  },
+  {
+    "id": "q153",
+    "chapter": "h8",
+    "question": "Welke stof in tabaksrook zorgt ervoor dat de trilhaartjes in de longen minder goed werken, wat leidt tot rokershoest?",
+    "answers": [
+      "Teer",
+      "Nicotine",
+      "Waterdamp"
+    ],
+    "explanation": "Teer slaat neer in de luchtwegen en legt de trilhaartjes lam, waardoor vuil niet goed wordt afgevoerd en rokershoest (en op termijn COPD/longkanker) ontstaat. Nicotine veroorzaakt de verslaving en hartslagstijging."
+  },
+  {
+    "id": "q154",
+    "chapter": "h8",
+    "question": "Hoeveel jaar leven rokers gemiddeld korter dan niet-rokers volgens de lesstof?",
+    "answers": [
+      "Gemiddeld 5 tot 10 jaar korter",
+      "Gemiddeld 1 tot 2 jaar korter",
+      "Gemiddeld 25 tot 30 jaar korter"
+    ],
+    "explanation": "Volgens de lesstof leven rokers gemiddeld 5 tot 10 jaar korter door risico's op COPD, kanker en hart- en vaatziekten. 1 tot 2 jaar is een onderschatting en 25 tot 30 jaar een overschatting."
+  },
+  {
+    "id": "q155",
+    "chapter": "h8",
+    "question": "Hoe wordt de elektronische sigaret (e-sigaret) in de Nederlandse wetgeving behandeld?",
+    "answers": [
+      "De e-sigaret valt als aanverwant product onder de Tabaks- en rookwarenwet (zelfde leeftijdsgrens 18+ en rookverbod)",
+      "De e-sigaret mag overal binnen in de horeca gebruikt worden omdat er geen teer in zit",
+      "De e-sigaret mag vrij worden verkocht aan jongeren vanaf 16 jaar"
+    ],
+    "explanation": "De e-sigaret valt als 'aanverwant product' onder de Tabaks- en rookwarenwet, zodat ook voor vapen het rookverbod in de horeca en de leeftijdsgrens van 18+ gelden. Binnen dampen en verkoop onder de 18 zijn dus verboden."
+  },
+  {
+    "id": "q156",
+    "chapter": "h8",
+    "question": "In welk jaar werd het wettelijk rookverbod in de Nederlandse horeca ingevoerd (volgend op de Tabakswet uit 1990)?",
+    "answers": [
+      "In 2008",
+      "In 1996",
+      "In 2021"
+    ],
+    "explanation": "De Tabakswet om roken te beperken werd in 1990 ingevoerd en het specifieke rookverbod in de horeca ging in 2008 van kracht. In 1996 werden de wettelijke eisen voor Sociale Hygiëne ingevoerd en in 2021 trad de Alcoholwet in werking."
+  },
+  {
+    "id": "q157",
+    "chapter": "h8",
+    "question": "Wat oordeelde de Hoge Raad op 27 september 2019 over aparte rookruimtes in de horeca?",
+    "answers": [
+      "Dat rookruimtes in de horeca volledig verboden zijn",
+      "Dat rookruimtes zijn toegestaan mits er geen personeel naar binnen gaat",
+      "Dat rookruimtes alleen na 22:00 uur geopend mogen zijn"
+    ],
+    "explanation": "Op 27 september 2019 oordeelde de Hoge Raad dat uitzonderingen voor rookruimtes in de horeca niet zijn toegestaan en rookruimtes geheel verboden zijn (ter bescherming van bezoekers en medewerkers). De andere twee opties zijn achterhaalde of onjuiste uitzonderingen."
+  },
+  {
+    "id": "q158",
+    "chapter": "h8",
+    "question": "Wanneer is roken op een buitenterras van een horecabedrijf volgens de Tabaks- en rookwarenwet toegestaan?",
+    "answers": [
+      "Als ten minste één zijde van het terras (of de bovenkant) volledig open is zodat rook kan verwaaien",
+      "Alleen als het terras aan alle vier de zijden volledig is afgesloten met glazen wanden en een dak",
+      "Roken is op geen enkel buitenterras toegestaan"
+    ],
+    "explanation": "Op een buitenterras mag worden gerookt mits het geen volledig afgesloten ruimte is: minimaal één zijde moet volledig open zijn (en het terras mag niet aan het binnengedeelte verbonden zijn zonder afsluiting). Een rondom afgesloten serre geldt als binnenruimte waar een rookverbod geldt."
+  },
+  {
+    "id": "q159",
+    "chapter": "h8",
+    "question": "Welke regels gelden voor de verkoop van tabak en het aanbieden van tabaksproducten in de horeca?",
+    "answers": [
+      "Verkoop alleen aan personen van 18 jaar en ouder; gratis verstrekking is verboden en automaten vereisen ontgrendeling na leeftijdscontrole",
+      "Tabak mag als relatiegeschenk gratis worden uitgedeeld aan vaste gasten boven de 21 jaar",
+      "Sigarettenautomaten mogen vrij toegankelijk blijven zonder controle door medewerkers"
+    ],
+    "explanation": "Tabak mag alleen aan 18+ verkocht worden na leeftijdscontrole, mag nooit gratis worden verstrekt en sigarettenautomaten moesten voorzien zijn van verplichte ontgrendeling door personeel (inmiddels is tabaksverkoop in horeca en via automaten verder aan banden gelegd). Gratis uitdelen of onbeheerde verkoop is verboden."
+  },
+  {
+    "id": "q160",
+    "chapter": "h8",
+    "question": "Welke overheidsinstantie controleert bij horecaondernemingen de naleving van de Tabaks- en rookwarenwet?",
+    "answers": [
+      "De Nederlandse Voedsel- en Warenautoriteit (NVWA)",
+      "De gemeente-BOA namens de burgemeester",
+      "De Kansspelautoriteit"
+    ],
+    "explanation": "De NVWA houdt toezicht op de naleving van de Tabaks- en rookwarenwet en kan boetes opleggen bij overtredingen van het rookverbod. Gemeente-BOA's handhaven de Alcoholwet/APV en de Kansspelautoriteit houdt toezicht op kansspelen."
+  },
+  {
+    "id": "q161",
+    "chapter": "h8",
+    "question": "Wat is het voornaamste doel van het rookverbod in de horeca volgens de Tabakswet?",
+    "answers": [
+      "Het beschermen van medewerkers en bezoekers tegen (meeroken van) tabaksrook",
+      "Het verhogen van de drankomzet op het buitenterras",
+      "Het besparen op schoonmaakkosten van asbakken"
+    ],
+    "explanation": "Het wettelijke rookverbod is ingevoerd om werknemers en gasten een rookvrije omgeving te bieden en te beschermen tegen de schadelijke gevolgen van meeroken. Omzet of schoonmaak is geen wettelijk doel."
+  },
+  {
+    "id": "q162",
+    "chapter": "h8",
+    "question": "Welke preventieve maatregelen horen bij een goed rookbeleid in de horeca?",
+    "answers": [
+      "Duidelijke huisregels opstellen over roken, gasten bij binnenkomst informeren, asbakken alleen op het open terras plaatsen en medewerkers instrueren",
+      "Binnen een paar asbakken neerzetten voor het geval gasten na middernacht willen roken",
+      "Medewerkers vrijlaten zelf te bepalen wanneer zij binnen roken na sluitingstijd"
+    ],
+    "explanation": "Preventief rookbeleid betekent duidelijke huisregels en zichtbare rookverbodbordjes, geen asbakken binnen (alleen op het toegestane terras) en heldere afspraken met medewerkers (ook medewerkers mogen niet binnen roken). Asbakken binnen zetten nodigt juist uit tot overtreding."
+  },
+  {
+    "id": "q163",
+    "chapter": "h8",
+    "question": "Je ruikt sigarettenrook op het herentoilet waar twee gasten naar buiten komen, maar je hebt niemand daadwerkelijk zien roken. Welk gespreksmodel pas je toe?",
+    "answers": [
+      "Het gespreksmodel 'Verborgen regelovertreding'",
+      "Het gespreksmodel 'Omgaan met klachten'",
+      "Het gespreksmodel 'Nee-verkopen'"
+    ],
+    "explanation": "Omdat je de overtreding niet zelf hebt gezien maar wel sterke aanwijzingen hebt (rooklucht), gebruik je het model 'Verborgen regelovertreding' (aanwijzingen en vermoeden benoemen, regel aangeven en waarschuwen). De andere twee modellen passen bij klachten of het weigeren van een verzoek."
+  },
+  {
+    "id": "q164",
+    "chapter": "h8",
+    "question": "Wat is volgens de lesstof een geestelijk effect van roken (nicotine)?",
+    "answers": [
+      "Een gevoel van ontspanning, tijdelijk verhoogde concentratie en geestelijke afhankelijkheid",
+      "Hallucinaties en het zien van kleuren zoals bij LSD",
+      "Onmiddellijke bewusteloosheid binnen vijf minuten"
+    ],
+    "explanation": "Nicotine geeft geestelijk een kort gevoel van ontspanning en verhoogde concentratie, maar leidt snel tot geestelijke afhankelijkheid. Hallucinaties horen bij bewustzijnsveranderende drugs (LSD/paddo's) en bewusteloosheid bij GHB of extreem alcoholgebruik."
+  },
+  {
+    "id": "q165",
+    "chapter": "h9",
+    "question": "Wat is het verschil tussen 'short-odd' en 'long-odd' kansspelen?",
+    "answers": [
+      "Bij short-odd kansspelen (zoals gokkasten in de horeca) volgt de uitslag heel snel na de inzet; bij long-odd kansspelen (zoals een loterij) zit er veel tijd tussen",
+      "Short-odd kansspelen zijn alleen voor jongeren onder de 18; long-odd alleen voor volwassenen",
+      "Short-odd kansspelen zijn altijd gratis; long-odd kansspelen kosten minimaal € 40 per spel"
+    ],
+    "explanation": "Horecakansspelautomaten zijn 'short-odd kansspelen': er zit maar heel korte tijd tussen inzet en uitslag, wat het verslavingsrisico vergroot. Bij 'long-odd kansspelen' zoals een maandelijkse loterij duurt het lang voordat de uitslag bekend is."
+  },
+  {
+    "id": "q166",
+    "chapter": "h9",
+    "question": "Welke maximale inzet per spel en maximale winst gelden voor kansspelautomaten in een horecabedrijf?",
+    "answers": [
+      "Maximaal € 0,20 inzet per spel en maximaal € 40,00 winst",
+      "Maximaal € 1,00 inzet per spel en maximaal € 100,00 winst",
+      "Maximaal € 0,50 inzet per spel en onbeperkte winst"
+    ],
+    "explanation": "Voor kansspelautomaten in de horeca geldt wettelijk een maximuminzet van € 0,20 per spel en een maximumwinst van € 40,00 per spel (om grote financiële verliezen en verslaving te beperken). De hogere bedragen horen niet bij horeca-automaten."
+  },
+  {
+    "id": "q167",
+    "chapter": "h9",
+    "question": "Welke vier soorten gokspelers onderscheidt de SVH-lesstof?",
+    "answers": [
+      "Recreatieve speler, licht-risicospeler, gemiddeld-risicospeler en probleemspeler",
+      "Beginnende speler, gevorderde speler, meesterspeler en beroepsspeler",
+      "A-speler, B-speler, C-speler en D-speler"
+    ],
+    "explanation": "De lesstof onderscheidt vier typen spelers: de recreatieve speler (vooraf limiet en tijd, voor ontspanning), de licht-risicospeler, de gemiddeld-risicospeler en de probleemspeler (liegt over gokken, leent geld, geïrriteerd). De andere indelingen bestaan niet in de WOK-theorie."
+  },
+  {
+    "id": "q168",
+    "chapter": "h9",
+    "question": "Wat wordt bedoeld met het 'tunneleffect' bij een gokverslaafde?",
+    "answers": [
+      "De speler gaat zo op in het spel dat hij geen enkele aandacht meer heeft voor zijn omgeving",
+      "De speler loopt na winst direct via de nooduitgang naar buiten",
+      "De speelautomaat schakelt zichzelf uit na twee uur onafgebroken spelen"
+    ],
+    "explanation": "Bij verslaafd gokken ontstaat een tunneleffect: de speler verliest alle aandacht voor de mensen en gebeurtenissen om zich heen en ziet alleen nog de automaat. De andere opties zijn verzonnen."
+  },
+  {
+    "id": "q169",
+    "chapter": "h9",
+    "question": "Welke gedragingen wijzen bij een gast op problematisch gokgedrag of gokverslaving?",
+    "answers": [
+      "Meestal alleen zijn, direct bij binnenkomst gaan spelen, schelden/schoppen tegen de kast, geen contact maken en punten laten staan bij vertrek",
+      "Gezellig met een groep vrienden één potje biljarten en daarna eten",
+      "Vooraf € 5,00 budget afspreken en na 15 minuten vrolijk stoppen"
+    ],
+    "explanation": "Signalen van gokverslaving zijn onder andere sociaal isolement, meteen gaan gokken, lang doorspelen, agressie richting de automaat (schelden/schoppen), dek spelen en punten laten staan zodat niemand anders op de kast kan. De andere opties tonen sociaal of recreatief spelgedrag."
+  },
+  {
+    "id": "q170",
+    "chapter": "h9",
+    "question": "Wat is het hoofddoel van de Wet op de kansspelen (WOK)?",
+    "answers": [
+      "Het tegengaan van gokverslaving en het beschermen van consumenten tegen oneerlijk spel en criminaliteit",
+      "Het verplichten van elk café om minimaal twee gokkasten te plaatsen",
+      "Het bevorderen van gokken onder jongeren vanaf 16 jaar"
+    ],
+    "explanation": "De Wet op de kansspelen (WOK) is gericht op het voorkomen en tegengaan van gokverslaving, consumentenbescherming en het weren van illegaliteit. Er bestaat geen verplichting om gokkasten te plaatsen en onder de 18 jaar is gokken verboden."
+  },
+  {
+    "id": "q171",
+    "chapter": "h9",
+    "question": "Hoeveel kansspelautomaten mogen er maximaal staan in een hoogdrempelige horecazaak (en hoeveel in een laagdrempelige)?",
+    "answers": [
+      "Maximaal 2 kansspelautomaten in een hoogdrempelig bedrijf en 0 in een laagdrempelig bedrijf",
+      "Maximaal 4 kansspelautomaten in zowel hoog- als laagdrempelige bedrijven",
+      "Maximaal 1 kansspelautomaat in een snackbar en 5 in een café"
+    ],
+    "explanation": "Alleen in hoogdrempelige inrichtingen (café/restaurant waar alcohol ter plaatse wordt geschonken en niet als bijzaak geldt) mogen maximaal 2 kansspelautomaten staan. In laagdrempelige zaken (zoals een snackbar of lunchroom) zijn kansspelautomaten niet toegestaan (0)."
+  },
+  {
+    "id": "q172",
+    "chapter": "h9",
+    "question": "Wanneer wordt een horecabedrijf volgens de Wet op de kansspelen als 'hoogdrempelig' aangemerkt?",
+    "answers": [
+      "Als het een geldig café- of restaurantbedrijf met alcoholvergunning is waar het bezoek vooral gericht is op drank of maaltijden ter plaatse (18+)",
+      "Als er voor de ingang letterlijk een hoge stenen drempel ligt",
+      "Als de onderneming uitsluitend koffie en broodjes zonder alcohol verkoopt"
+    ],
+    "explanation": "Hoogdrempelig betekent dat een bezoeker niet zomaar naar binnen loopt om te gokken: het gaat om bedrijven met een Alcoholwetvergunning waar alcohol ter plaatse wordt verstrekt (café/restaurant). Een broodjeszaak zonder alcohol is laagdrempelig."
+  },
+  {
+    "id": "q173",
+    "chapter": "h9",
+    "question": "Welke twee vergunningen zijn nodig om een kansspelautomaat in een hoogdrempelig horecabedrijf te mogen exploiteren, en wie geeft ze af?",
+    "answers": [
+      "Een aanwezigheidsvergunning (afgegeven door de gemeente/burgemeester) en een exploitatievergunning (afgegeven door de Kansspelautoriteit)",
+      "Een omgevingsvergunning (afgegeven door de brandweer) en een drankvergunning (afgegeven door de NVWA)",
+      "Alleen een mondelinge toestemming van de wijkagent"
+    ],
+    "explanation": "De exploitant (vaak de automatenverhuurder) heeft een exploitatievergunning van de Kansspelautoriteit nodig, en de horecaondernemer moet beschikken over een aanwezigheidsvergunning van de gemeente (burgemeester). De brandweer, NVWA en wijkagent geven deze gokvergunningen niet af."
+  },
+  {
+    "id": "q174",
+    "chapter": "h9",
+    "question": "Is een gemeentelijke aanwezigheidsvergunning ook verplicht voor behendigheidsautomaten (zoals een flipperkast of dartautomaat)?",
+    "answers": [
+      "Nee, voor behendigheidsspellen is geen aanwezigheidsvergunning verplicht",
+      "Ja, voor elke flipperkast zijn exact dezelfde vergunningen nodig als voor een gokkast",
+      "Alleen als de flipperkast meer dan € 40,00 per uur verbruikt"
+    ],
+    "explanation": "Voor behendigheidsautomaten (zoals een flipperkast of videospel waarbij geen geld/prijzen via toeval worden gewonnen) is geen vergunning op grond van de WOK verplicht. Vergunningplicht geldt alleen voor kansspelautomaten."
+  },
+  {
+    "id": "q175",
+    "chapter": "h9",
+    "question": "Welke van de volgende teksten moet volgens het Speelautomatenbesluit 2000 verplicht aan de voorkant van een kansspelautomaat staan?",
+    "answers": [
+      "'Voorkom gokverslaving – speel met mate', 'Spelen onder de 18 jaar is niet toegestaan', 'Speel bewust' en dat het toevalskarakter niet te beïnvloeden is",
+      "'Hoe langer u speelt, hoe groter de kans dat de kast uitbetaalt'",
+      "'Alleen toegestaan voor leden van het Register Sociale Hygiëne'"
+    ],
+    "explanation": "Het Speelautomatenbesluit 2000 schrijft vier waarschuwings-/informatieteksten op de voorkant van de automaat voor: het toevalskarakter is niet te beïnvloeden, voorkom gokverslaving – speel met mate, spelen onder 18 jaar is niet toegestaan, en speel bewust. Suggesties over verhoogde winkans zijn misleidend en verboden."
+  },
+  {
+    "id": "q176",
+    "chapter": "h9",
+    "question": "Wat is de minimumleeftijd om in een horecabedrijf op een kansspelautomaat te mogen spelen?",
+    "answers": [
+      "18 jaar en ouder",
+      "16 jaar en ouder",
+      "21 jaar en ouder"
+    ],
+    "explanation": "Spelen op een kansspelautomaat is verboden voor personen jonger dan 18 jaar; personeel moet bij twijfel de leeftijd controleren en minderjarigen bij de automaat wegsturen. 16 jaar is te jong en 21 jaar geldt voor leidinggevenden in de Alcoholwet, niet voor spelers."
+  },
+  {
+    "id": "q177",
+    "chapter": "h9",
+    "question": "Welk positief effect kan een kansspelautomaat voor een horecaondernemer hebben (mits verantwoord beheerd)?",
+    "answers": [
+      "Dat de aanwezigheid van een automaat omzetverhogend kan werken (en voor vermaak zorgt)",
+      "Dat gasten gegarandeerd rustiger worden en minder alcohol drinken",
+      "Dat het bedrijf wordt vrijgesteld van de Alcoholwet"
+    ],
+    "explanation": "Een kansspelautomaat is bedoeld ter vermaak en kan voor de ondernemer extra inkomsten/omzet opleveren. Het maakt de sfeer niet automatisch rustiger (kan juist frustratie geven) en biedt geen enkele vrijstelling van de Alcoholwet."
+  },
+  {
+    "id": "q178",
+    "chapter": "h9",
+    "question": "Welke preventieve maatregelen kan een leidinggevende nemen om problematisch gokgedrag tegen te gaan?",
+    "answers": [
+      "De automaat in het zicht van de bar plaatsen, geen geld meer wisselen voor een speler, leeftijd controleren en huisregels/speellimieten hanteren",
+      "De gokkast in een donkere kelder buiten het zicht zetten zodat andere gasten niet gestoord worden",
+      "Extra wisselgeld klaarleggen en geld uitlenen aan vaste spelers"
+    ],
+    "explanation": "Door de automaat in het zicht te plaatsen houd je toezicht op wie en hoe lang er speelt; daarnaast stop je met geld wisselen bij overmatig spelen, controleer je op 18+ en stel je huisregels op. De kast verstoppen of geld wisselen/uitlenen verergert gokproblemen."
+  },
+  {
+    "id": "q179",
+    "chapter": "h9",
+    "question": "Hoe spreek je een gast die agressief of scheldend gedrag vertoont bij de kansspelautomaat volgens het gespreksmodel aan?",
+    "answers": [
+      "Maak oogcontact en spreek hem aan, beschrijf het gedrag ('u bent aan het schelden'), geef de huisregel aan en vraag om medewerking (met eventuele sancties)",
+      "Zet ongemerkt de stekker van de automaat uit zonder iets tegen de gast te zeggen",
+      "Geef hem wat gratis munten zodat hij weer rustig verder kan spelen"
+    ],
+    "explanation": "Je maakt contact (bij geen reactie oogcontact zoeken en opnieuw aanspreken), beschrijft het gedrag, noemt de huisregel en vraagt om medewerking onder benoeming van sancties. Stiekem de stekker eruit trekken of gratis munten geven werkt escalerend of moedigt de verslaving aan."
+  },
+  {
+    "id": "q180",
+    "chapter": "h9",
+    "question": "Wat is kenmerkend voor een 'probleemspeler' in tegenstelling tot een 'recreatieve speler'?",
+    "answers": [
+      "Een probleemspeler liegt over zijn gokgedrag, leent geld om te gokken en reageert regelmatig geïrriteerd",
+      "Een probleemspeler spreekt vooraf precies een budget en stoptijd af",
+      "Een probleemspeler speelt uitsluitend samen met vrienden op een flipperkast"
+    ],
+    "explanation": "Een probleemspeler heeft de controle verloren: hij liegt over gokken, leent geld en is prikkelbaar/verslaafd. Vooraf budget en speeltijd afspreken kenmerkt juist de recreatieve speler, en flipperen is een behendigheidsspel."
+  },
+  {
+    "id": "q181",
+    "chapter": "h10",
+    "question": "Wat is er per 1 juli 2021 veranderd met betrekking tot de oude bouwkundige inrichtingseisen uit het Besluit eisen inrichtingen Drank- en Horecawet (zoals 35 m² en 2,40 m plafondhoogte)?",
+    "answers": [
+      "Het Besluit eisen inrichtingen DHW is ingetrokken; sindsdien gelden de bouwkundige eisen uit het Bouwbesluit (besluit bouwwerken)",
+      "De minimale vloeroppervlakte voor cafés is verhoogd naar 100 m²",
+      "Er gelden helemaal geen bouw- of brandveiligheidseisen meer voor horecabedrijven"
+    ],
+    "explanation": "Met de Alcoholwet (1 juli 2021) is het Besluit eisen inrichtingen DHW vervallen en gelden voortaan de eisen uit het Bouwbesluit. De eis is niet verhoogd naar 100 m² en brand- en bouweisen blijven uiteraard van kracht."
+  },
+  {
+    "id": "q182",
+    "chapter": "h10",
+    "question": "Wat is het verschil tussen 'overzicht', 'doorzicht' en 'toezicht' als ruimtelijke voorzieningen in een horecabedrijf?",
+    "answers": [
+      "Overzicht = de ruimte binnen goed kunnen overzien; Doorzicht = zicht van binnen naar buiten (en buiten naar binnen); Toezicht = actieve controle door medewerkers",
+      "Overzicht = de jaarbegroting; Doorzicht = glazen deuren bij de toiletten; Toezicht = alleen camerabeelden terugkijken",
+      "Alle drie betekenen exact hetzelfde, namelijk het plaatsen van een portier bij de deur"
+    ],
+    "explanation": "Overzicht gaat over het kunnen zien van de hele gastenruimte, doorzicht over het zicht tussen binnen en buiten (entree/omgeving) en toezicht over de actieve taak van medewerkers om gasten in de gaten te houden en aan te spreken. De andere opties zijn onjuist."
+  },
+  {
+    "id": "q183",
+    "chapter": "h10",
+    "question": "Welke minimale lichtsterkte wordt als richtlijn voor goede verlichting in een horecabedrijf gehanteerd?",
+    "answers": [
+      "Minimaal 50 lux op één meter boven de vloer",
+      "Minimaal 5 lux op plafondhoogte",
+      "Minimaal 500 lux op de bar"
+    ],
+    "explanation": "De richtlijn voor voldoende zicht en veiligheid in een horecazaak is minimaal 50 lux gemeten op één meter boven de vloer (plus goede buitenverlichting). 5 lux is veel te donker om mensen of camerabeelden te herkennen en 500 lux is kantoorverlichting."
+  },
+  {
+    "id": "q184",
+    "chapter": "h10",
+    "question": "Waar moet de kassa in een horecabedrijf bij voorkeur geplaatst zijn om diefstal en overvallen te voorkomen?",
+    "answers": [
+      "Achter een receptie of bar/balie die is afgesloten (bijvoorbeeld met een hekje) en niet makkelijk bereikbaar voor gasten",
+      "Vlak naast de open buitendeur zodat gasten snel kunnen afrekenen bij het weggaan",
+      "In het midden van de gastenruimte op een losse tafel"
+    ],
+    "explanation": "Om diefstal uit de kassalade te voorkomen moet de kassa achter een afgesloten receptie of bar staan waar gasten niet zomaar bij kunnen. Plaatsing bij de buitendeur of midden in de zaak maakt grijpdiefstal juist heel makkelijk."
+  },
+  {
+    "id": "q185",
+    "chapter": "h10",
+    "question": "Wat is het verschil tussen een afroomkluis en een gecombineerde kluis (combikluis)?",
+    "answers": [
+      "Een afroomkluis naast de kassa dient om briefgeld af te storten en heeft twee sleutels nodig om te openen; een combikluis heeft naast een afstortgleuf ook een zware kluisdeur met tijdslot en vertragingsmechanisme",
+      "Een afroomkluis mag altijd open blijven staan; een combikluis is alleen voor sleutels van gasten",
+      "Een afroomkluis wordt alleen gebruikt voor de moedersleutel; een combikluis alleen voor sieraden"
+    ],
+    "explanation": "Met een afroomkluis stort je contant geld direct weg en voor de cassette zijn twee verschillende sleutels nodig. Een combikluis combineert een afstortgleuf met een zware kluisdeur voorzien van een tijdslot en vertragingsmechanisme tegen overvallen."
+  },
+  {
+    "id": "q186",
+    "chapter": "h10",
+    "question": "Welke regels en afspraken gelden rondom de 'moedersleutel' van een horecabedrijf of hotel?",
+    "answers": [
+      "Er moet altijd een medewerker met de moedersleutel aanwezig zijn bij incidenten of brand; geef deze sleutel nooit aan een gast",
+      "De moedersleutel mag bij drukte aan vaste gasten worden uitgeleend voor de toiletten",
+      "De moedersleutel wordt buiten bij de voordeur in een open bakje bewaard"
+    ],
+    "explanation": "Omdat de moedersleutel alle deuren in het pand opent, is deze onmisbaar bij brand of noodgevallen maar mag zij uit veiligheidsoverwegingen nooit in handen van gasten komen of onbeheerd blijven."
+  },
+  {
+    "id": "q187",
+    "chapter": "h10",
+    "question": "Welke uitspraak over cameratoezicht (verborgen of zichtbare camera's) in een horecabedrijf is juist?",
+    "answers": [
+      "De aanwezigheid van camera's moet duidelijk kenbaar worden gemaakt aan de gasten (bijvoorbeeld met een sticker bij de deur), en de beeldkwaliteit moet door goede verlichting regelmatig worden gecontroleerd",
+      "Camera's mogen altijd volledig stiekem zonder enige melding aan gasten gebruikt worden om problemen op te lossen",
+      "Een erkend bedrijf moet eenmaal per jaar de camera's wettelijk keuren zoals een brandslanghaspel"
+    ],
+    "explanation": "Gasten moeten duidelijk geïnformeerd worden over cameratoezicht (kenbaarheidsplicht, bijv. sticker op de deur) en de ondernemer moet zorgen voor goede verlichting en beeldkwaliteit. Heimelijk filmen zonder melding is verboden en er bestaat geen jaarlijkse wettelijke keuring zoals bij brandslanghaspels."
+  },
+  {
+    "id": "q188",
+    "chapter": "h10",
+    "question": "Wat is een belangrijk voordeel van persoonsbeveiliging (mobiel overvalalarm) bij een nachtportier?",
+    "answers": [
+      "Het werkt als een stil alarm bij dreiging en slaat automatisch alarm als de portier onwel wordt of op de grond valt",
+      "Het maakt een oorverdovend sirenegeluid zodat een gewapende overvaller in paniek raakt",
+      "Het vergrendelt automatisch alle nooduitgangen van het hotel"
+    ],
+    "explanation": "Een persoonsbeveiligingssysteem (alarmknop / man-down) op het lichaam laat toe stil alarm te slaan en alarmeert automatisch wanneer de medewerker op de grond valt. Een harde sirene bij een overval kan juist paniek/geweld uitlokken en nooduitgangen mogen nooit vergrendeld worden."
+  },
+  {
+    "id": "q189",
+    "chapter": "h10",
+    "question": "Onder welke wet valt een gecertificeerde horecaportier en aan welke eisen moet hij voldoen?",
+    "answers": [
+      "De Wet particuliere beveiligingsorganisaties en recherchebureaus (WPBR): minimaal 18 jaar, in dienst bij een erkende organisatie, diploma SVH-horecaportier of mbo-beveiliger en gescreend door de politie",
+      "De Alcoholwet: minimaal 21 jaar en alleen een verklaring Sociale Hygiëne nodig",
+      "De Wet op de kansspelen: een aanwezigheidsvergunning van de Kansspelautoriteit"
+    ],
+    "explanation": "Horecaportiers vallen onder de WPBR en moeten 18+ zijn, werken voor een erkende beveiligingsorganisatie (of bedrijfsbeveiliging), het juiste diploma hebben en goedgekeurd/gescreend zijn door de politie. Zij vallen niet onder de WOK en hebben andere eisen dan de 21-jarigen in de Alcoholwet."
+  },
+  {
+    "id": "q190",
+    "chapter": "h10",
+    "question": "Is een nachtportier in een hotel wettelijk verplicht?",
+    "answers": [
+      "Nee, een nachtportier is niet wettelijk verplicht, maar veel hotels zetten hem in voor de veiligheid (soms met belrondes met collega-hotels)",
+      "Ja, elk logiesverstrekkend bedrijf met meer dan twee kamers moet verplicht een nachtportier hebben",
+      "Alleen als het hotel een eigen zwembad heeft"
+    ],
+    "explanation": "Een nachtportier is een personele veiligheidsvoorziening die veel hotels vrijwillig inzetten om de veiligheid van gasten te vergroten (vaak met persoonsbeveiliging en belrondes), maar hij is niet wettelijk verplicht."
+  },
+  {
+    "id": "q191",
+    "chapter": "h10",
+    "question": "Welke drie kerntaken heeft een Bedrijfshulpverlener (BHV'er) volgens de Arbowet?",
+    "answers": [
+      "1. Eerste hulp verlenen (EHBO), 2. Een beginnende brand beperken en bestrijden, en 3. Alarmeren en evacueren bij calamiteiten",
+      "1. ID-bewijzen controleren, 2. Afroomkluis legen en 3. Huisregels ophangen",
+      "1. De politie vervangen bij gevechten, 2. De boekhouding bijhouden en 3. Blusmiddelen zelf keuren"
+    ],
+    "explanation": "De drie wettelijke kerntaken van de BHV'er zijn EHBO verlenen (inclusief eventueel gebruik van een AED), beginnende brand beperken/bestrijden en mensen alarmeren/evacueren. De andere taken horen bij portiers, administratie of erkende keuringsbedrijven."
+  },
+  {
+    "id": "q192",
+    "chapter": "h10",
+    "question": "Waarvoor dient een AED in een horecabedrijf?",
+    "answers": [
+      "Als Automatische Externe Defibrillator om in te zetten bij een hartstilstand",
+      "Als Automatische Entree Detector om wapens bij de deur op te sporen",
+      "Als Alarm Eenheid voor Diefstal om de kassa te beveiligen"
+    ],
+    "explanation": "AED staat voor Automatische Externe Defibrillator, een levensreddend apparaat dat een elektrische schok kan toedienen bij een hartstilstand. Wapendetectie gebeurt met poortjes of handscanners en diefstalalarm is een overval-/inbraakalarm."
+  },
+  {
+    "id": "q193",
+    "chapter": "h10",
+    "question": "Welke drie elementen zijn noodzakelijk voor het ontstaan van brand (de branddriehoek)?",
+    "answers": [
+      "Zuurstof, brandbare stof en een ontstekingsbron (ontbrandingsbron)",
+      "Water, elektriciteit en koolmonoxide",
+      "Rook, vuurwerk en een open raam"
+    ],
+    "explanation": "Voor het ontstaan van een brand zijn altijd drie elementen nodig: zuurstof, een brandbare stof en voldoende temperatuur/ontstekingsbron. Door één van deze drie weg te nemen dooft de brand."
+  },
+  {
+    "id": "q194",
+    "chapter": "h10",
+    "question": "Waarvoor staan de '4 O's' als belangrijkste menselijke oorzaken van brand?",
+    "answers": [
+      "Onwetendheid, Onverschilligheid, Onvoorzichtigheid en Opzet",
+      "Onderhoud, Overzicht, Ontzegging en Opleiding",
+      "Ongeluk, Ouderdom, Overmacht en Onweer"
+    ],
+    "explanation": "De 4 O's van brandoorzaken zijn Onwetendheid (apparatuur verkeerd gebruiken), Onverschilligheid (peuken laten smeulen), Onvoorzichtigheid (kaarsen/versiering bij lampen) en Opzet (brandstichting). De andere twee rijtjes horen niet bij de 4 O's."
+  },
+  {
+    "id": "q195",
+    "chapter": "h10",
+    "question": "Vanaf hoeveel personen heb je een omgevingsvergunning voor brandveilig gebruik nodig bij een horecabedrijf dat nachtverblijf biedt?",
+    "answers": [
+      "Bij nachtverblijf voor meer dan 10 personen (dus vanaf 11 personen)",
+      "Alleen vanaf 50 personen of meer",
+      "Al vanaf 2 personen"
+    ],
+    "explanation": "Biedt een horecabedrijf (zoals een hotel of pension) bedrijfsmatig nachtverblijf aan meer dan 10 personen (11 of meer), dan is een omgevingsvergunning voor brandveilig gebruik verplicht. De brandweer controleert of het pand aan de eisen voldoet."
+  },
+  {
+    "id": "q196",
+    "chapter": "h10",
+    "question": "Hoe vaak moet een brandslanghaspel volgens de voorschriften door een erkend bedrijf gekeurd worden?",
+    "answers": [
+      "Minimaal eenmaal per jaar (1× per jaar)",
+      "Minimaal eenmaal per twee jaar (1× per 2 jaar)",
+      "Minimaal eenmaal per vijf jaar (1× per 5 jaar)"
+    ],
+    "explanation": "Een brandslanghaspel moet elk jaar (1× per jaar) worden gecontroleerd door een erkend bedrijf. Draagbare blustoestellen (zoals schuim- of poederblussers) moeten minimaal eenmaal per twee jaar gekeurd worden."
+  },
+  {
+    "id": "q197",
+    "chapter": "h10",
+    "question": "Hoe vaak moeten draagbare brandblustoestellen door een erkend bedrijf worden gecontroleerd?",
+    "answers": [
+      "Minimaal eenmaal per twee jaar (1× per 2 jaar)",
+      "Tweemaal per jaar (2× per jaar)",
+      "Eenmaal per tien jaar (1× per 10 jaar)"
+    ],
+    "explanation": "Draagbare/overige brandblusmiddelen moeten minimaal eenmaal per twee jaar (1× per 2 jaar) door een erkend bedrijf worden gekeurd, in tegenstelling tot de brandslanghaspel die jaarlijks gekeurd moet worden."
+  },
+  {
+    "id": "q198",
+    "chapter": "h10",
+    "question": "Welke punten controleer je bij de dagelijkse brandcontrole in een horecabedrijf?",
+    "answers": [
+      "Of nooduitgangen geopend (ontgrendeld) zijn, vluchtroutes vrij zijn, brandwerende deuren gesloten zijn, vluchtrouteaanduiding zichtbaar is en blusmiddelen aanwezig zijn",
+      "Alleen of de muziekinstallatie niet te hard staat voor de buren",
+      "Of alle nooduitgangen 's avonds stevig op het nachtslot zitten tegen zwartlopers"
+    ],
+    "explanation": "Dagelijkse brandcontrole houdt in: nooduitgangen ontsloten (nooit op slot tijdens openingstijden!), vluchtroutes vrij van obstakels, brandwerende deuren dicht, verlichte vluchtwegbordjes zichtbaar en blusmiddelen bereikbaar. Nooduitgangen op slot draaien is levensgevaarlijk."
+  },
+  {
+    "id": "q199",
+    "chapter": "h10",
+    "question": "Wat staat er beschreven in het bedrijfsnoodplan en wie moet dit kennen?",
+    "answers": [
+      "Hoe er gehandeld moet worden bij brand of andere calamiteiten (zoals ontruiming en taken); alle medewerkers moeten dit kennen",
+      "De inkoopprijzen van dranken en de marges op gerechten; alleen de accountant hoeft dit te kennen",
+      "Alleen de openingstijden van het terras tijdens de zomermaanden"
+    ],
+    "explanation": "Een bedrijfsnoodplan legt vast hoe bij brand of calamiteiten moet worden gehandeld (alarmeren, blussen, evacueren) en moet bij iedere medewerker bekend zijn zodat iedereen weet wat te doen. Het gaat niet over inkoopprijzen of terrastijden."
+  },
+  {
+    "id": "q200",
+    "chapter": "h10",
+    "question": "Welke gegevens moet je zo volledig mogelijk doorgeven wanneer je 112 belt voor een brandmelding?",
+    "answers": [
+      "Je naam, naam en adres van het bedrijf, wat voor bedrijf het is, hoe het bereikbaar is, wat voor brand/situatie er is en of er nog mensen binnen zijn",
+      "Alleen de naam van het bedrijf en vervolgens direct ophangen om naar buiten te rennen",
+      "Alleen de datum van de laatste keuring van de brandslanghaspel"
+    ],
+    "explanation": "Bij een 112-brandmelding geef je zoveel mogelijk relevante informatie door: jouw naam, bedrijfsnaam, aard en adres van het bedrijf, bereikbaarheid, wat er brandt, huidige situatie en of er mensen aanwezig zijn. Ophangen zonder adres of situatie belemmert de hulpdiensten."
+  },
+  {
+    "id": "q201",
+    "chapter": "h1",
+    "question": "Welke instantie controleert of de leidinggevende die op de Alcoholwetvergunning vermeld staat daadwerkelijk in het bedrijf aanwezig is?",
+    "answers": [
+      "De gemeente (via gemeentelijke toezichthouders/BOA's)",
+      "De politie",
+      "De brandweer"
+    ],
+    "explanation": "De gemeente verleent de alcoholvergunning en controleert via gemeentelijke toezichthouders/BOA's of een op de vergunning vermelde leidinggevende aanwezig is. De politie treedt op bij strafbare feiten/openbare orde en de brandweer controleert brandveiligheid."
+  },
+  {
+    "id": "q202",
+    "chapter": "h1",
+    "question": "Patrick is eigenaar van Henri's Brasserie in Roosendaal. Hij heeft een nieuw T-shirt laten ontwerpen voor zijn medewerkers, voorzien van het bedrijfslogo: de poort boven de ingang. Welke 'P' van de bedrijfsformule wordt hiermee bedoeld?",
+    "answers": [
+      "De P van presentatie",
+      "De P van personeel",
+      "De P van promotie"
+    ],
+    "explanation": "Herkenbare bedrijfskleding met het bedrijfslogo bepaalt de zichtbare uitstraling van het horecabedrijf en valt daarom in deze examencasus onder de P van presentatie. De P van personeel gaat over opleidingsniveau, houding en omgangsvormen, en promotie over reclame- en communicatiemiddelen richting de doelgroep."
+  },
+  {
+    "id": "q203",
+    "chapter": "h1",
+    "question": "Achmed wil een bedrijfspand huren in het centrum van een middelgrote plaats, in een drukke winkelstraat met beperkte parkeergelegenheid. Overdag is er veel winkelend publiek, 's avonds is de straat vrijwel verlaten. Komend jaar start nieuwbouw voor jonge gezinnen. Welk bedrijfstype kan Achmed hier het beste beginnen?",
+    "answers": [
+      "Een voedselverstrekkend bedrijf",
+      "Een drankverstrekkend bedrijf",
+      "Een logiesverstrekkend bedrijf"
+    ],
+    "explanation": "Overdag druk winkelend publiek en een wijk met jonge gezinnen passen goed bij een voedselverstrekkend bedrijf (zoals een lunchroom of cafetaria). Een drankverstrekkend bedrijf (café) is minder geschikt omdat de straat 's avonds verlaten is, en voor een logiesverstrekkend bedrijf (hotel) zijn de parkeermogelijkheden te beperkt."
+  },
+  {
+    "id": "q204",
+    "chapter": "h1",
+    "question": "Een eigenaar van een horecazaak werkt zelf nooit op de werkvloer en heeft twee leidinggevenden van 22 jaar in dienst die allebei staan ingeschreven in het Register Sociale Hygiëne. Wat geldt sinds 1 juli 2021 onder de Alcoholwet?",
+    "answers": [
+      "De eigenaar hoeft niet in het Register Sociale Hygiëne te staan, maar wordt nog wel getoetst op strafrechtelijk verleden; de leidinggevenden in loondienst krijgen geen strafrechtelijke toets meer",
+      "Zowel de eigenaar als de twee leidinggevenden worden uitgebreid getoetst op strafrechtelijk verleden én moeten alle drie achter de bar meewerken",
+      "Alleen de leidinggevenden in loondienst worden getoetst op strafrechtelijk verleden; de eigenaar is daarvan vrijgesteld"
+    ],
+    "explanation": "Op grond van artikel 8.4 Alcoholwet hoeft een eigenaar die niet op de werkvloer werkt niet in het Register Sociale Hygiëne te staan, en sinds 1 juli 2021 vindt de strafrechtelijke toets alleen nog plaats bij de eigenaar (niet meer bij leidinggevenden in loondienst). De andere twee opties draaien deze regels precies om."
+  },
+  {
+    "id": "q205",
+    "chapter": "h1",
+    "question": "Welke twee groepen minderjarigen vormen sinds 1 juli 2021 een uitdrukkelijke wettelijke uitzondering op de strafbaarstelling in de Alcoholwet?",
+    "answers": [
+      "16- en 17-jarige testkopers in het kader van toezicht en 14- en 15-jarige vmbo-leerlingen tijdens een erkende horecastage",
+      "16- en 17-jarige leerlingen tijdens een bijbaan in het weekend en 14- en 15-jarige bezoekers onder begeleiding van een 18-jarige vriend",
+      "17-jarige studenten in een studentensociëteit en 15-jarige vrijwilligers achter een sportkantinebar"
+    ],
+    "explanation": "De Alcoholwet (1 juli 2021) maakt uitsluitend een uitzondering voor 16- en 17-jarige testkopers in opdracht van toezichthouders en voor 14- en 15-jarige vmbo-leerlingen in het kader van een horecastage. Reguliere weekendbaantjes onder de 16, begeleiding door iemand onder de 21 of vrijwilligerswerk van 15-jarigen achter de bar zijn niet vrijgesteld."
+  },
+  {
+    "id": "q206",
+    "chapter": "h1",
+    "question": "Wat kan voor een horecaondernemer een directe reden zijn om zijn gastvrijheidsformule bij te stellen?",
+    "answers": [
+      "Veranderingen in de wet",
+      "Veranderingen in het interne handhavingsbeleid",
+      "Veranderingen in de eigen huisregels"
+    ],
+    "explanation": "Externe factoren zoals veranderingen in de wetgeving (bijvoorbeeld de Alcoholwet of het rookverbod) dwingen een ondernemer om zijn gastvrijheids- of bedrijfsformule aan te passen. Huisregels en handhavingsbeleid zijn juist uitwerkingen die voortkomen uit de gekozen formule en de wet, niet andersom."
+  },
+  {
+    "id": "q207",
+    "chapter": "h2",
+    "question": "Wanneer is er volgens de communicatietheorie pas sprake van 'effectieve communicatie'?",
+    "answers": [
+      "Als de ontvanger de boodschap heeft begrepen en dit laat merken, antwoord geeft aan de zender én de opdracht van de zender uitvoert",
+      "Zodra de zender zijn boodschap luid en duidelijk heeft uitgesproken, ongeacht de reactie",
+      "Wanneer een gast na een klacht zonder verder overleg een tegoedbon krijgt toegestuurd"
+    ],
+    "explanation": "Communicatie is pas effectief als aan alle drie de criteria bij de ontvanger is voldaan: begrip tonen, terugkoppeling/antwoord geven en handelen volgens de boodschap. Alleen zenden zonder controle op begrip of zonder opvolging is geen effectieve communicatie."
+  },
+  {
+    "id": "q208",
+    "chapter": "h3",
+    "question": "Huisregels kunnen voortkomen uit het handhaven van wettelijke bepalingen, het realiseren van een efficiënte bedrijfsvoering of het veilig stellen van de bedrijfsformule. Waaruit is de huisregel afkomstig die het verbiedt om petjes te dragen in de gastenruimte?",
+    "answers": [
+      "Uit het veilig stellen van de bedrijfsformule",
+      "Uit het handhaven van de wettelijke bepalingen",
+      "Uit het realiseren van een efficiënte bedrijfsvoering"
+    ],
+    "explanation": "Een kledingvoorschrift zoals het verbieden van petjes (of sportkleding) beschermt de gewenste uitstraling en doelgroep van de zaak en komt dus voort uit de bedrijfsformule (met name Presentatie). Er bestaat geen wet die petjes verbiedt en het heeft ook geen betrekking op logistieke efficiëntie."
+  },
+  {
+    "id": "q209",
+    "chapter": "h3",
+    "question": "Wat is volgens de exameneisen de allereerste stap die een medewerker moet nemen bij het corrigeren van een gast?",
+    "answers": [
+      "Voorbereiden (inschatten van de situatie, de overtreden regel en het doel)",
+      "Oogcontact maken",
+      "Zichzelf voorstellen"
+    ],
+    "explanation": "Voordat je daadwerkelijk op de gast afstapt om oogcontact te maken en jezelf voor te stellen, moet je je eerst voorbereiden: nagaan welke regel is overtreden, welk doel je hebt en of het veilig en verstandig is om direct op te treden. Pas daarna volgen oogcontact maken en voorstellen."
+  },
+  {
+    "id": "q210",
+    "chapter": "h3",
+    "question": "Kees is vorige week verwijderd met een ontzegging van één maand en loopt toch weer de discotheek binnen. De leidinggevende neemt Kees apart en vordert hem mondeling tweemaal te vertrekken. Kees scheldt hem uit en weigert te gaan. Wat doet de leidinggevende fout bij het uitvoeren van de vorderingsprocedure?",
+    "answers": [
+      "Hij neemt Kees apart (zonder getuigen/collega's erbij)",
+      "Hij waarschuwt voor het vorderen de politie niet vooraf",
+      "Hij vordert alleen mondeling in plaats van per aangetekende brief"
+    ],
+    "explanation": "Bij een vordering tegen een gast die al een ontzegging overtreedt, moet je jezelf niet zonder collega's of getuigen met hem apart afzonderen—zowel voor je eigen veiligheid als voor het bewijs. Vorderen gebeurt mondeling (niet per brief) en je hoeft de politie niet vóór het vorderen al te waarschuwen."
+  },
+  {
+    "id": "q211",
+    "chapter": "h3",
+    "question": "Wat moet de leidinggevende in de casus van Kees (hij weigert na tweemaal vorderen de discotheek te verlaten en scheldt) het beste direct doen?",
+    "answers": [
+      "De ontzegging verlengen en de politie informeren",
+      "Kees eigenhandig hardhandig uit de zaak verwijderen en de ontheffing verlengen",
+      "Kees laten blijven tot hij vanzelf afkoelt zodat de sfeer in de zaal rustig blijft"
+    ],
+    "explanation": "Omdat Kees na tweemaal vorderen weigert te vertrekken pleegt hij huisvredebreuk (een misdrijf) naast agressief C-gedrag; de leidinggevende verlengt de ontzegging (het gaat om een ontzegging, geen 'ontheffing') en schakelt de politie in. Zelf fysiek verwijderen zonder noodzaak brengt groot risico mee en laten blijven ondermijnt elke handhaving."
+  },
+  {
+    "id": "q212",
+    "chapter": "h3",
+    "question": "Onder welke wet valt het vergrijp dat Kees pleegt door na een officiële vordering het horecabedrijf niet te verlaten (huisvredebreuk)?",
+    "answers": [
+      "Onder het Wetboek van Strafrecht",
+      "Onder het Wetboek van Strafvordering",
+      "Onder de Alcoholwet"
+    ],
+    "explanation": "Huisvredebreuk is een strafbaar feit (misdrijf, art. 138) en staat daarom in het Wetboek van Strafrecht. Het Wetboek van Strafvordering regelt hoe opsporing en rechtszaken verlopen (zoals fouilleren), en de Alcoholwet gaat over alcoholverstrekking."
+  },
+  {
+    "id": "q213",
+    "chapter": "h3",
+    "question": "Welke wet regelt het onderzoeken van lichaam en kleding (fouilleren) en onder welke voorwaarde mag een portier iemands jas of tas bekijken?",
+    "answers": [
+      "Het Wetboek van Strafvordering regelt onderzoek aan lichaam en kleding; een horecaportier mag alleen oppervlakkig controleren/kijken met uitdrukkelijke toestemming van de gast",
+      "Het Wetboek van Strafrecht geeft elke portier het recht om gasten tegen hun wil volledig te fouilleren",
+      "De Alcoholwet verplicht portiers om elke gast onder de 25 jaar zonder toestemming te fouilleren"
+    ],
+    "explanation": "Wettelijk onderzoek aan lichaam en kleding is voorbehouden aan de politie op grond van het Wetboek van Strafvordering. Een horecaportier mag gasten niet tegen hun wil fouilleren: hij mag alleen vragen om medewerking (toestemming) als toegangsvoorwaarde; weigert de gast, dan wordt toegang geweigerd."
+  },
+  {
+    "id": "q214",
+    "chapter": "h3",
+    "question": "Welke juridische mogelijkheid heeft een gast om bezwaar te maken als hij het niet eens is met de sanctie 'direct eruit met een ontzegging'?",
+    "answers": [
+      "De mogelijkheid om beroep aan te tekenen bij de rechtbank (civiele rechter)",
+      "De mogelijkheid om bezwaar in te dienen bij de lokale politie",
+      "De mogelijkheid om beroep aan te tekenen bij het Bedrijfschap Horeca en Catering"
+    ],
+    "explanation": "Een horecaontzegging is een privaatrechtelijke maatregel van de ondernemer; als een gast die wil aanvechten, kan hij naar de rechtbank (civiele rechter) stappen. De politie neemt geen ontzeggingsberoepen in behandeling en het Bedrijfschap Horeca en Catering bestaat niet meer en is geen beroepsinstantie."
+  },
+  {
+    "id": "q215",
+    "chapter": "h4",
+    "question": "Waarin hoort binnen een horecabedrijf precies beschreven te staan hoe een werknemer moet reageren op agressie van een gast?",
+    "answers": [
+      "In het handhavingsbeleid (als onderdeel van het sociaal-hygiënisch beleid)",
+      "In de bedrijfsformule (de 6 P's)",
+      "In de Algemene Plaatselijke Verordening (APV)"
+    ],
+    "explanation": "Het handhavingsbeleid legt vast hoe medewerkers regels controleren, corrigeren en reageren op risicogedrag of agressie. De 6 P's van de bedrijfsformule beschrijven de marktpositionering en de APV bevat gemeentelijke verordeningen voor de openbare ruimte."
+  },
+  {
+    "id": "q216",
+    "chapter": "h5",
+    "question": "Een restaurantmanager ziet dat een serveerster een duidelijk dronken vrouw toch sherry brengt omdat de vrouw dreigde 'de hele tent op zijn kop te zetten'. Hoe kan de manager nu het beste optreden?",
+    "answers": [
+      "Door samen met de serveerster de vrouw te naderen met als doel 'direct eruit'",
+      "Door alleen naar de vrouw te lopen en haar een kop sterke koffie aan te bieden zodat ze nuchter wordt",
+      "Door de vrouw te vertellen dat er telefoon is om haar alleen mee naar achteren te lokken"
+    ],
+    "explanation": "De gast is al duidelijk dronken en heeft gedreigd met overlast; verdere alcohol is verboden en koffie maakt iemand niet nuchter (de lever heeft tijd nodig). De manager treedt daarom samen met zijn collega op (veiligheid en duidelijkheid naar de gast) met als doel directe verwijdering ('direct eruit')."
+  },
+  {
+    "id": "q217",
+    "chapter": "h6",
+    "question": "Hoe zit het met de Alcoholwet rondom kortingsacties in de horeca zelf (consumptie ter plaatse) vergeleken met alcohol voor thuisgebruik?",
+    "answers": [
+      "Voor thuisgebruik geldt landelijk maximaal 25% korting; voor de horeca mogen gemeenten zelf prijsacties van 24 uur of korter (zoals happy hours) met meer dan 40% korting beperken of verbieden",
+      "Voor zowel de horeca als supermarkten geldt één landelijk verbod op elke korting boven de 10%",
+      "In de horeca mogen gemeenten geen enkele beperking opleggen aan happy hours zolang de korting onder de 50% blijft"
+    ],
+    "explanation": "De Alcoholwet maakt een belangrijk onderscheid: thuisgebruik (supermarkt/slijterij) kent het landelijke maximum van 25% korting, terwijl gemeenten de bevoegdheid hebben gekregen om kortdurende acties (24 uur of korter) in de horeca met meer dan 40% korting (zoals piekuren/happy hours) te verbieden."
+  },
+  {
+    "id": "q218",
+    "chapter": "h6",
+    "question": "Hoe moet een barmedewerker volgens de SVH-richtlijnen omgaan met een gast waarvan bekend is dat hij aan alcohol verslaafd is?",
+    "answers": [
+      "Door de verslaafde gast gewoon op zijn concrete gedrag (en het niet meer schenken bij dronkenschap) aan te spreken, net als andere gasten",
+      "Door bij andere gasten aan de bar begrip te vragen voor het gedrag van de verslaafde gast",
+      "Door de verslaafde gast nooit aan te spreken maar stiekem water in zijn borrel te doen"
+    ],
+    "explanation": "Een medewerker blijft professioneel en spreekt ook een verslaafde gast gewoon zakelijk op zijn gedrag aan (en weigert alcohol bij dronkenschap of overlast). Andere gasten om begrip vragen schendt de privacy en voorkomt de overlast niet, en stiekem water schenken is onprofessioneel."
+  },
+  {
+    "id": "q219",
+    "chapter": "h6",
+    "question": "Een man van gemiddeld postuur drinkt in 2 uur tijd 6 standaardglazen bier en stapt direct daarna in de auto. Wat is bij benadering zijn BAG en hoeveel groter is het risico op een ongeval bij een hoog promillage (0,8 / 1,4 / 1,8 promille)?",
+    "answers": [
+      "Circa 0,9 à 1,0 promille (ruim boven de 0,5‰ limiet); bij 0,8‰ is de ongevalskans 2× zo groot, bij 1,4‰ 9× en bij 1,8‰ 17× zo groot",
+      "Circa 0,4 promille (nog toegestaan); de ongevalskans verdubbelt pas vanaf 2,0 promille",
+      "Circa 2,5 promille; elk standaardglas stijgt bij mannen met 0,5 promille"
+    ],
+    "explanation": "Zes glazen geven bij een man circa 6 × 0,2‰ = 1,2‰, waarvan in 2 uur ongeveer 0,2–0,3‰ wordt afgebroken (~0,9–1,0‰, ver boven de 0,5‰ grens). Volgens de lesstof stijgt de ongevalskans bij 0,8‰ naar 2×, bij 1,4‰ naar 9× en bij 1,8‰ naar 17×."
+  },
+  {
+    "id": "q220",
+    "chapter": "h9",
+    "question": "Wat wordt in de lesstof bedoeld wanneer een gokspeler 'dek speelt' en 'nummers afdekt' op een kansspelautomaat?",
+    "answers": [
+      "Het zijn typische signalen van een gokverslaafde / risicospeler die de automaat volledig voor zichzelf claimt en zoekt naar controle",
+      "Het is een verplichte onderhoudsprocedure die de monteur eenmaal per maand uitvoert",
+      "Het is de officiële benaming voor een recreatieve speler die met één muntje op twee kasten tegelijk speelt"
+    ],
+    "explanation": "Dek spelen (op dezelfde machine blijven hangen, punten laten staan bij vertrek) en nummers afdekken (bijgelovig of om het spelverloop te verbergen voor anderen) zijn kenmerkende gedragingen van problematisch gokgedrag en gokverslaving. Het heeft niets met onderhoud of recreatief spelen te maken."
   }
 ]
