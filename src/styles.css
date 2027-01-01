@@ -1,0 +1,319 @@
+@tailwind base;
+
+@font-face {
+  font-family: 'Bitter';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/bitter-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/source-sans-3-latin.woff2') format('woff2');
+}
+
+:root {
+  --white: #ffffff;
+  --coaster: #f4f0e4;
+  --blue-tint: #eef3fa;
+  --blue-soft: #dbe6f4;
+  --blue-border: #93b0da;
+  --blue: #1d4f9e;
+  --blue-hover: #173f80;
+  --dark-blue: #143566;
+  --navy: #12233f;
+  --line: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--white);
+  color: var(--navy);
+}
+
+/* Sticky Dark Blue Header */
+.app-header {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+h1, h2, h3 {
+  font-family: 'Bitter', Georgia, serif;
+  text-wrap: balance;
+}
+
+/* Intro: continues the header over the full window width */
+.intro {
+  background-color: var(--navy);
+  color: var(--white);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Beer coaster with tally marks: the pass mark, and your exam score */
+.coaster {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  background-color: var(--coaster);
+  border: 1px solid var(--line);
+  outline: 2px solid var(--blue);
+  outline-offset: -11px;
+  color: var(--navy);
+  transform: rotate(-5deg);
+}
+.coaster-tally {
+  width: 8.5rem;
+  height: auto;
+}
+.coaster-tally path {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.coaster-tally .is-open {
+  opacity: 0.18;
+}
+
+@media (max-width: 639px) {
+  .coaster {
+    width: 10rem;
+    height: 10rem;
+    gap: 0.25rem;
+    outline-offset: -8px;
+  }
+  .coaster-tally {
+    width: 6.75rem;
+  }
+}
+
+/* Panels: only for things you act on or read as one unit */
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* Buttons (strictly Blue / Dark Blue / White) */
+.btn-primary {
+  background-color: var(--blue);
+  color: var(--white);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--blue-hover);
+}
+.btn-primary:disabled,
+.btn-dark:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-dark {
+  background-color: var(--navy);
+  color: var(--white);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+.btn-dark:hover:not(:disabled) {
+  background-color: var(--dark-blue);
+}
+
+.btn-secondary {
+  background-color: var(--white);
+  color: var(--navy);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--blue-tint);
+  border-color: var(--blue);
+  color: var(--dark-blue);
+}
+
+/* Option buttons (strict white + dark-blue + blue palette) */
+.option-btn {
+  width: 100%;
+  text-align: left;
+  background-color: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  color: var(--navy);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background-color: var(--blue-tint);
+}
+.option-btn.opt-correct {
+  background-color: var(--blue-soft);
+  border: 2px solid var(--blue);
+  color: var(--navy);
+}
+.option-btn.opt-wrong {
+  background-color: var(--navy);
+  border: 2px solid var(--navy);
+  color: var(--white);
+}
+.option-btn.opt-wrong .opt-letter {
+  background-color: var(--white);
+  color: var(--navy);
+  border-color: var(--white);
+}
+.option-btn.opt-correct .opt-letter {
+  background-color: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+.option-btn.opt-muted {
+  opacity: 0.58;
+}
+
+/* Flashcards */
+.flashcard-scene {
+  perspective: 1000px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.4rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* Ultra-small screen adjustments (280px - 340px) */
+@media (max-width: 340px) {
+  .container-pad {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  .card-pad {
+    padding: 0.85rem !important;
+  }
+  .title-xs {
+    font-size: 1.2rem !important;
+    line-height: 1.25 !important;
+  }
+  .text-xs-tight {
+    font-size: 0.8125rem !important;
+  }
+}
+
+/* Selected answer in an exam without direct feedback */
+.option-btn[aria-pressed='true'] {
+  border-color: var(--blue);
+  background-color: var(--blue-soft);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.option-btn[aria-pressed='true'] .opt-letter {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+/* Small toggle buttons (tabs and filters) */
+.tab-btn {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 0.875rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background-color: var(--white);
+  color: var(--navy);
+}
+.tab-btn:hover {
+  background-color: var(--blue-tint);
+}
+.tab-btn[aria-pressed='true'] {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+/* Question overview in the exam */
+.nav-dot {
+  height: 2.25rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.nav-dot.is-answered {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+.nav-dot[aria-current='true'] {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.app-header :focus-visible {
+  outline-color: var(--white);
+}
+h2:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@tailwind components;
+@tailwind utilities;

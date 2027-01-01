@@ -4,15 +4,15 @@ Een interactieve Progressive Web App (PWA) om te oefenen voor het officiële Soc
 
 ## Functionaliteiten
 
-### 1. Vier oefen- en leermodi
-* **Proefexamen (40 vragen):** Simuleert het officiële SVH-examen met 40 willekeurige meerkeuzevragen (A/B/C). Bij **28 goed (70%)** ben je geslaagd. Na afloop krijg je een filterbaar eindoverzicht (*Alle vragen* / *Alleen foute*).
-* **Oneindige modus:** Oefen doorlopend zonder directe herhaling. Met **Slim oefenen** krijgen nieuwe en eerder fout beantwoorde vragen automatisch voorrang.
-* **Oefenen per hoofdstuk:** Kies gericht een van de 10 hoofdstukken (H1 t/m H10) om zwakke onderdelen te trainen.
-* **Leermodus & flashcards:** Uitgebreide, doorzoekbare en op hoofdstuk filterbare samenvatting van alle lesstof, aangevuld met interactieve flashcards om kernbegrippen en wetsartikelen uit je hoofd te leren.
+### 1. Oefen- en leermodi
+* **Proefexamen:** 40 vragen in 40 minuten, evenredig verdeeld over de hoofdstukken. Bij **29 goed** ben je geslaagd, net als bij het [computerexamen van de SVH](https://www.svh.nl/Specialisaties/Sociale-Hygiene-Computerexamens/). Je kunt terugbladeren en antwoorden wijzigen; de uitslag met uitleg en score per hoofdstuk volgt na het inleveren. Liever direct uitleg na elke vraag? Dat is een vinkje op het startscherm.
+* **Oneindige modus:** Oefen doorlopend. Met **Slim oefenen** komen fouten, nieuwe vragen en vragen die aan herhaling toe zijn vaker terug.
+* **Oefenen per hoofdstuk:** Kies een van de 10 hoofdstukken.
+* **Mijn fouten:** Oefen de vragen die je fout had, tot je ze twee keer achter elkaar goed hebt.
+* **Leermodus & flashcards:** Doorzoekbare samenvatting van de lesstof en flashcards met kernbegrippen.
 
-### 2. Uitgebreide feedback bij elke vraag
-* **Directe foutenuitleg:** Bij een fout antwoord zie je niet alleen wat het juiste antwoord is, maar ook waarom jouw gekozen optie onjuist is.
-* **Knop “Meer informatie”:** Klap na elk antwoord (en in het eindoverzicht van het proefexamen) extra achtergrondinformatie open met een vergelijking van de verschillende antwoorden.
+### 2. Uitleg bij elke vraag
+Bij elke vraag lees je waarom het juiste antwoord klopt en waarom de andere antwoorden niet kloppen.
 
 ### 3. Vragenbank (220 unieke vragen)
 Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
@@ -28,33 +28,47 @@ Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
 * **H10:** Inrichting, veiligheid, camera’s, BHV (3 kerntaken), brandpreventie, keuringstermijnen & 112
 
 ### 4. Lokale voortgang (`localStorage`)
-* Houdt per unieke vraag automatisch bij hoe vaak je deze hebt gezien, goed had en fout had (`svh_quiz_stats_v1`).
-* Live statusbadge bij elke vraag en een totaaloverzicht op het startscherm.
-* Veilige in-app resetknop om je statistieken op elk moment te wissen.
+* Per vraag wordt bijgehouden hoe vaak je die goed en fout had en wanneer die weer aan de beurt is (`svh_quiz_stats_v1`).
+* Een lopende quiz blijft bewaard als je de pagina ververst of sluit (`svh_quiz_session_v1`).
+* Het startscherm toont je voortgang per hoofdstuk. Je kunt alle statistieken wissen.
 
 ### 5. Progressive Web App (PWA) & offline gebruik
-* Voorzien van inline SVG-favicon, Apple touch-icon, `manifest.json` en een Service Worker (`sw.js`).
 * Installeerbaar op het beginscherm van Android (Chrome) en iPhone/iPad (Safari).
+* Werkt na één bezoek volledig offline. Met internet krijg je altijd de nieuwste versie.
 
 ---
 
 ## Bestandsstructuur
 ```text
 .
-├── index.html          # Gedeelde paginalay-out en styling
-├── app.js              # Applicatielogica en laden van de weergaven
-├── views/
-│   ├── home.html       # Startpagina
-│   ├── quiz.html       # Quiz
-│   ├── results.html    # Resultaten
-│   └── study.html      # Leermodus en flashcards
-├── questions.json      # Een JSON met alle vragen en antwoorden
-├── README.md           # Documentatie
-├── manifest.json       # Informatie over de app voor browsers
-└── sw.js               # Service Worker voor offline caching
+├── index.html          # Gedeelde paginalay-out
+├── views/              # HTML per weergave (home, quiz, results, study)
+├── js/
+│   ├── main.js         # Start de app en laadt de gegevens
+│   ├── logic.js        # Quizlogica zonder DOM (examen samenstellen, score, herhaling)
+│   ├── quiz.js, results.js, home.js, study.js   # Eén module per weergave
+│   └── router.js, storage.js, pwa.js, ui.js, tally.js   # Navigatie, opslag, PWA en hulpfuncties
+├── questions.json      # Alle vragen; het eerste antwoord is steeds het juiste
+├── data/               # Theoriekaarten en flashcards
+├── src/styles.css      # Bron van de styling (Tailwind)
+├── styles.css          # Gegenereerde styling; niet met de hand aanpassen
+├── sw.js               # Service worker voor offline gebruik
+└── test/               # Automatische tests
 ```
 
-De navigatie gebruikt URL-fragmenten (`#home`, `#quiz`, `#results` en `#study`), zodat terug- en vooruitnavigatie werkt zonder server-side routing. De bestanden blijven geschikt voor GitHub Pages.
+## Ontwikkelen
+De site heeft geen bouwstap nodig om te draaien en is geschikt voor GitHub Pages. Node.js is alleen nodig voor de styling en de tests.
+
+```bash
+npm install
+npx playwright install chromium   # eenmalig, voor de browsertests
+npm start                         # http://localhost:8000
+npm run build:css                 # na het wijzigen van CSS-klassen of src/styles.css
+npm test
+```
+
+* **Vragen toevoegen:** zet in `questions.json` het juiste antwoord vooraan; de app husselt de antwoorden. Maak de antwoorden ongeveer even lang. De tests controleren of de lengte het juiste antwoord niet verraadt.
+* **Bestanden toevoegen:** zet nieuwe bestanden ook in de lijst in `sw.js`, anders werken ze niet offline. Ook dit wordt getest.
 
 ## Licentie & disclaimer
 Deze oefentoets is uitsluitend bedoeld als educatief hulpmiddel ter voorbereiding op het SVH-examen Sociale Hygiëne. Controleer voor de meest actuele wet- en regelgeving altijd de officiële publicaties van de overheid en de exameninstantie (SVH / LEC).
