@@ -1,7 +1,8 @@
 import { $, el, toggle, state } from './ui.js';
 import { navigate, registerView } from './router.js';
 import { saveStats } from './storage.js';
-import { CHAPTERS, chapterProgress, isMistake } from './logic.js';
+import { tally } from './tally.js';
+import { CHAPTERS, EXAM, chapterProgress, isMistake } from './logic.js';
 import { sessionLabel, startQuiz } from './quiz.js';
 
 function renderHome() {
@@ -31,18 +32,17 @@ function renderHome() {
   $('chapterProgressList').replaceChildren(...chapterProgress(questions, stats).map(ch => {
     const pct = ch.total ? (ch.mastered / ch.total) * 100 : 0;
     const row = el('li');
-    const btn = el('button', 'w-full text-left rounded-xl p-2.5 hover:bg-blue-50');
+    const btn = el('button', 'w-full text-left py-3 grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_8rem_11rem] items-center gap-x-4 gap-y-1.5 hover:bg-blue-50');
     btn.type = 'button';
-    const top = el('span', 'flex items-baseline justify-between gap-3 text-xs');
-    top.append(
-      el('span', 'font-semibold text-slate-900', `${ch.id}: ${ch.name}`),
-      el('span', 'text-slate-700 whitespace-nowrap', `${ch.mastered}/${ch.total} beheerst${ch.accuracy === null ? '' : ` • ${ch.accuracy}% goed`}`)
-    );
-    const track = el('span', 'block w-full h-2 mt-1.5 bg-blue-100 rounded-full overflow-hidden');
-    const bar = el('span', 'block h-full bg-blue-600 rounded-full');
+    const track = el('span', 'order-last sm:order-none col-span-2 sm:col-span-1 block h-1.5 bg-blue-100');
+    const bar = el('span', 'block h-full bg-blue-600');
     bar.style.width = `${pct}%`;
     track.append(bar);
-    btn.append(top, track);
+    btn.append(
+      el('span', 'text-base font-semibold text-slate-900', `${ch.id}: ${ch.name}`),
+      track,
+      el('span', 'text-sm text-slate-600 text-right', `${ch.mastered}/${ch.total} beheerst${ch.accuracy === null ? '' : `, ${ch.accuracy}% goed`}`)
+    );
     btn.addEventListener('click', () => startQuiz('chapter', ch.id));
     row.append(btn);
     return row;
@@ -51,6 +51,7 @@ function renderHome() {
 
 export function setupHome() {
   CHAPTERS.forEach(ch => $('selectChapter').append(new Option(`${ch.id}: ${ch.name}`, ch.id)));
+  $('passTally').append(tally(EXAM.passMark, EXAM.questions));
   registerView('home', renderHome);
 
   $('btnHomeLogo').addEventListener('click', () => navigate('home'));

@@ -85,6 +85,7 @@ test('exam: no feedback, answers can change, and results follow after handing in
   await page.click('#btnConfirmSubmit');
   assert.equal(await page.textContent('#resScoreHeadline'), '29 / 40 goed (73%)');
   assert.match(await page.textContent('#resStatusBadge'), /Geslaagd/);
+  assert.equal(await page.locator('#resTally path:not(.is-open)').count(), 29);
   await page.click('#btnFilterWrong');
   assert.equal(await page.locator('#resultsList > div').count(), 11);
   await page.goBack();
@@ -196,7 +197,7 @@ test('the app works offline after one visit, including styling', async () => {
   await page.reload();
   await page.waitForSelector('#viewHome:not(.hidden)');
   assert.deepEqual(await visibleViews(), ['viewHome']);
-  assert.equal(await page.$eval('.app-header', h => getComputedStyle(h).backgroundColor), 'rgb(15, 23, 42)');
+  assert.equal(await page.$eval('.app-header', h => getComputedStyle(h).backgroundColor), 'rgb(18, 35, 63)');
   await page.click('#btnStartExam');
   assert.equal(await page.locator('.option-btn').count(), 3);
 });
@@ -213,7 +214,7 @@ test('the service worker caches every file of the app', async () => {
   const sw = await readFile(`${ROOT}sw.js`, 'utf8');
   for (const dir of ['js', 'views', 'data', 'icons', 'fonts']) {
     for (const file of await readdir(ROOT + dir)) {
-      if (file !== 'LICENSE') assert.ok(sw.includes(`'./${dir}/${file}'`), `${dir}/${file} is missing in sw.js`);
+      if (!file.startsWith('LICENSE')) assert.ok(sw.includes(`'./${dir}/${file}'`), `${dir}/${file} is missing in sw.js`);
     }
   }
 });

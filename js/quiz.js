@@ -65,7 +65,7 @@ function renderQuiz() {
   $('qChapterBadge').textContent = q.chapter;
   const st = state.stats[q.id];
   $('qStatsBadge').textContent = st
-    ? `Gezien: ${st.seen}× • Goed: ${st.correct}× • Fout: ${st.wrong}×`
+    ? `${st.seen}× gezien, ${st.correct}× goed, ${st.wrong}× fout`
     : 'Nieuwe vraag';
   toggle('qStatsBadge', !blind);
   $('qText').textContent = q.question;
@@ -73,10 +73,10 @@ function renderQuiz() {
   const showAnswer = session.feedback && item.selected !== null;
   const correct = correctPosition(item);
   $('qOptions').replaceChildren(...item.order.map((answerIndex, i) => {
-    const btn = el('button', 'option-btn p-3.5 flex items-start gap-3 text-sm sm:text-[15px] text-xs-tight');
+    const btn = el('button', 'option-btn p-3.5 flex items-start gap-3 text-base');
     btn.type = 'button';
     btn.append(
-      el('span', 'opt-letter inline-flex items-center justify-center w-6 h-6 rounded-lg border border-slate-300 bg-blue-50 font-bold text-xs text-slate-900 shrink-0 mt-0.5', letter(i)),
+      el('span', 'opt-letter inline-flex items-center justify-center w-6 h-6 rounded border border-slate-300 bg-blue-50 font-bold text-sm text-slate-900 shrink-0 mt-0.5', letter(i)),
       el('span', 'flex-1 leading-snug pt-0.5', q.answers[answerIndex])
     );
     if (blind) btn.setAttribute('aria-pressed', String(item.selected === i));
@@ -97,11 +97,11 @@ function renderFeedback(q, item, visible) {
   if (!visible) return;
   const ok = isItemCorrect(item);
   const right = letter(correctPosition(item));
-  $('qFeedback').className = `rounded-xl border-2 p-4 space-y-2.5 bg-white ${ok ? 'border-blue-600' : 'border-slate-900'}`;
-  $('qFeedbackTitle').className = `text-sm font-bold ${ok ? 'text-blue-700' : 'text-slate-900'}`;
+  $('qFeedback').className = `rounded border-2 p-4 space-y-2.5 bg-white ${ok ? 'border-blue-600' : 'border-slate-900'}`;
+  $('qFeedbackTitle').className = `text-base font-bold ${ok ? 'text-blue-700' : 'text-slate-900'}`;
   $('qFeedbackTitle').textContent = ok
-    ? `✓ Juist — Optie ${right} is het goede antwoord`
-    : `✗ Onjuist — Je koos ${letter(item.selected)}, het juiste antwoord is ${right}`;
+    ? `✓ Juist, ${right} is het goede antwoord`
+    : `✗ Onjuist. Je koos ${letter(item.selected)}, het juiste antwoord is ${right}`;
   $('qExplanation').textContent = q.explanation;
   toggle('qExplanationBox', Boolean(q.explanation));
 }
@@ -113,7 +113,7 @@ function renderControls(blind, showAnswer) {
   toggle('btnPrevQuestion', blind);
   $('btnPrevQuestion').disabled = session.index === 0;
   toggle('btnNextQuestion', blind ? !last : showAnswer);
-  $('btnNextQuestion').textContent = last ? 'Bekijk resultaat →' : 'Volgende vraag →';
+  $('btnNextQuestion').textContent = last ? 'Bekijk resultaat' : 'Volgende vraag';
   toggle('btnFinishInfinite', session.mode === 'infinite' && session.items.some(i => i.selected !== null));
   toggle('submitConfirmBar', false);
   toggle('examNav', blind);

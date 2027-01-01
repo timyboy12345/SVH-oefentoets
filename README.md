@@ -47,7 +47,7 @@ Alle 10 hoofdstukken uit de SVH Sociale Hygiëne-stof komen aan bod:
 │   ├── main.js         # Start de app en laadt de gegevens
 │   ├── logic.js        # Quizlogica zonder DOM (examen samenstellen, score, herhaling)
 │   ├── quiz.js, results.js, home.js, study.js   # Eén module per weergave
-│   └── router.js, storage.js, pwa.js, ui.js     # Navigatie, opslag, PWA en hulpfuncties
+│   └── router.js, storage.js, pwa.js, ui.js, tally.js   # Navigatie, opslag, PWA en hulpfuncties
 ├── questions.json      # Alle vragen; het eerste antwoord is steeds het juiste
 ├── data/               # Theoriekaarten en flashcards
 ├── src/styles.css      # Bron van de styling (Tailwind)

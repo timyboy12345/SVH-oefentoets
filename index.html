@@ -7,7 +7,7 @@
   <meta name="description" content="Oefen gratis voor de officiële SVH oefentoets en Sociale hygiëne oefentoets. Maak een proefexamen van 40 vragen, oefen per hoofdstuk of gebruik de leermodus met flashcards." />
 
   <!-- PWA Meta Tags -->
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#12233f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -26,13 +26,13 @@
   <header class="app-header sticky top-0 z-40 w-full">
     <div class="max-w-4xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 container-pad">
       <button type="button" id="btnHomeLogo" class="flex items-center gap-2.5 text-left min-w-0">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-xs tracking-wide shrink-0">SVH</span>
-        <span class="font-bold text-sm sm:text-base text-white truncate">SVH Oefentoets</span>
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-white text-slate-900 font-extrabold text-xs shrink-0">SVH</span>
+        <span class="font-display font-bold text-base text-white truncate">SVH Oefentoets</span>
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="offlineBadge" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-900 text-white border border-blue-400">Offline</span>
-        <button type="button" id="btnInstallNav" class="hidden text-xs font-semibold px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition">
+        <span id="offlineBadge" class="hidden text-sm text-blue-100">Offline</span>
+        <button type="button" id="btnInstallNav" class="hidden text-sm font-semibold px-3 py-1.5 rounded border border-white/40 hover:bg-white/10 text-white">
           Installeer app
         </button>
       </div>
@@ -48,14 +48,10 @@
     <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white mt-8">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 text-center text-xs text-slate-600 space-y-1">
-      <div>SVH Oefentoets &amp; Sociale Hygiëne Oefentoets &bull; Voortgang wordt lokaal opgeslagen op dit apparaat.</div>
-      <div>
-        <a href="https://github.com/timyboy12345/SVH-oefentoets" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-medium">
-          Bekijk op GitHub (timyboy12345/SVH-oefentoets)
-        </a>
-      </div>
+  <footer class="border-t border-slate-300 mt-10">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-5 text-sm text-slate-600 flex flex-wrap justify-between gap-x-6 gap-y-1 container-pad">
+      <span>Je voortgang staat alleen op dit apparaat.</span>
+      <a href="https://github.com/timyboy12345/SVH-oefentoets" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline underline-offset-2">Broncode op GitHub</a>
     </div>
   </footer>
 

@@ -1,7 +1,7 @@
 <section id="viewStudy" class="hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" id="btnQuitStudy" class="btn-secondary text-xs px-3 py-1.5">
-          &larr; Terug naar overzicht
+        <button type="button" id="btnQuitStudy" class="btn-secondary text-sm px-3 py-1.5">
+          Terug naar overzicht
         </button>
         <div class="flex items-center gap-1.5">
           <button type="button" id="tabTheory" aria-pressed="true" class="tab-btn">Theoriekaarten</button>
@@ -12,8 +12,8 @@
       <!-- Theory Tab -->
       <div id="studyTheoryPane" class="space-y-3">
         <div class="card p-4 card-pad flex flex-col sm:flex-row gap-2.5">
-          <input type="search" id="studySearch" aria-label="Zoek in de theorie" placeholder="Zoek op onderwerp (bijv. A1, Alcoholwet, lachgas, BHV, 50 lux, 112)..." class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
-          <select id="studyChapterFilter" aria-label="Filter op hoofdstuk" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
+          <input type="search" id="studySearch" aria-label="Zoek in de theorie" placeholder="Zoek, bijvoorbeeld lachgas of BHV" class="flex-1 rounded border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600" />
+          <select id="studyChapterFilter" aria-label="Filter op hoofdstuk" class="rounded border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
             <option value="ALL">Alle hoofdstukken (H1–H10)</option>
           </select>
         </div>
@@ -23,7 +23,7 @@
       <!-- Flashcards Tab -->
       <div id="studyFlashcardsPane" class="hidden space-y-4">
         <div class="card p-5 card-pad space-y-4">
-          <div class="flex items-center justify-between text-xs text-slate-700">
+          <div class="flex items-center justify-between text-sm text-slate-700">
             <span id="fcCounter" class="font-semibold text-slate-900">Kaart 1</span>
             <span>Tik op de kaart om om te draaien</span>
           </div>
@@ -31,19 +31,19 @@
           <button type="button" class="flashcard-scene block w-full select-none" id="flashcardBox">
             <span class="flashcard-inner block" id="flashcardInner">
               <span class="flashcard-face" id="fcFrontFace">
-                <span id="fcTag" class="text-[11px] font-bold uppercase tracking-wide text-blue-700 mb-2"></span>
+                <span id="fcTag" class="text-base font-bold text-blue-700 mb-2"></span>
                 <span id="fcFront" class="text-base sm:text-lg font-bold text-slate-900 text-center"></span>
               </span>
               <span class="flashcard-face flashcard-back" id="fcBackFace">
-                <span class="text-[11px] font-bold uppercase tracking-wide text-blue-300 mb-2">Uitleg</span>
-                <span id="fcBack" class="text-sm sm:text-[15px] text-white leading-relaxed text-center"></span>
+                <span class="text-base font-bold text-blue-300 mb-2">Uitleg</span>
+                <span id="fcBack" class="text-base text-white leading-relaxed text-center"></span>
               </span>
             </span>
           </button>
 
           <div class="flex items-center justify-between gap-2">
-            <button type="button" id="btnFcPrev" class="btn-secondary flex-1 py-2.5 text-sm">&larr; Vorige</button>
-            <button type="button" id="btnFcNext" class="btn-primary flex-1 py-2.5 text-sm">Volgende &rarr;</button>
+            <button type="button" id="btnFcPrev" class="btn-secondary flex-1 py-2.5 text-base">Vorige</button>
+            <button type="button" id="btnFcNext" class="btn-primary flex-1 py-2.5 text-base">Volgende</button>
           </div>
         </div>
       </div>

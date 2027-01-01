@@ -21,14 +21,14 @@ function renderTheory() {
   $('theoryCards').replaceChildren(...cards.map(c => {
     const card = el('article', 'card p-5 card-pad space-y-3.5');
     card.append(
-      el('span', 'inline-block text-[11px] font-bold uppercase tracking-wide text-white bg-slate-900 px-2.5 py-0.5 rounded-full', c.chapter),
-      el('h3', 'text-base font-bold text-slate-900', c.title)
+      el('span', 'text-sm font-bold text-blue-700', c.chapter),
+      el('h3', 'text-xl font-bold text-slate-900 !mt-1', c.title.replace(/^H\d+: /, ''))
     );
     c.sections.forEach(s => {
-      const list = el('ul', 'space-y-1.5 text-sm text-slate-800 leading-relaxed text-xs-tight list-disc pl-5 marker:text-blue-600');
+      const list = el('ul', 'space-y-1.5 text-base text-slate-800 list-disc pl-5 marker:text-blue-600');
       list.append(...s.items.map(item => el('li', '', item)));
       const section = el('div', 'space-y-1.5');
-      section.append(el('h4', 'text-xs font-bold uppercase tracking-wide text-blue-800 border-b border-blue-100 pb-1', s.heading), list);
+      section.append(el('h4', 'text-base font-bold text-slate-900', s.heading), list);
       card.append(section);
     });
     return card;
